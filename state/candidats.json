@@ -263,12 +263,26 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=FFaCmIC0_IE",
-   "vues": 3,
+   "vues": 52,
    "likes": 0,
    "duree_s": 358,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.24
+   "note": 1.58
+  },
+  "m7IAGUAg8UM": {
+   "statut": "ecarte",
+   "vu_utc": "2026-12-16T19:18:44Z",
+   "titre": "Qui va faire le show cette année ? RDV le 2 janvier pour le savoir 🍿#basketball #edit",
+   "publie": "2026-12-16T18:12:51+00:00",
+   "chaine": "@LNBofficiel",
+   "sport": "basket",
+   "poids": 1.2,
+   "url": "https://www.youtube.com/watch?v=m7IAGUAg8UM",
+   "vues": 648,
+   "likes": 33,
+   "duree_s": 26,
+   "live": false
   }
  },
  "chaines": {
