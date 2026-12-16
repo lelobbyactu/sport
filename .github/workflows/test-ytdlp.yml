@@ -1,0 +1,20 @@
+# Test : YouTube laisse-t-il GitHub Actions télécharger ? (à lancer à la main)
+name: test-ytdlp
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "Lien YouTube", required: true, default: "https://www.youtube.com/watch?v=jNQXAC9IVRw"}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: pip install -q -U yt-dlp
+      - name: Téléchargement direct
+        env: {URL: "${{ inputs.url }}"}
+        run: |
+          yt-dlp --no-playlist -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b" -o v.mp4 "$URL" && ls -la v.mp4 || echo "ÉCHEC direct"
+      - name: Variante client android/tv
+        env: {URL: "${{ inputs.url }}"}
+        run: |
+          yt-dlp --no-playlist --extractor-args "youtube:player_client=tv,android_vr" -o v2.mp4 "$URL" && ls -la v2.mp4 || echo "ÉCHEC variante"

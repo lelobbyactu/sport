@@ -1,0 +1,31 @@
+# Le Lobby SPORT — production : Gemini choisit les actions, yt-dlp télécharge, ffmpeg monte, Telegram pour valider.
+name: production
+on:
+  schedule: [{cron: "15 6,12,17 * * *"}]   # 7 h 15, 13 h 15, 18 h 15 Paris (hiver)
+  workflow_dispatch:
+    inputs:
+      video: {description: "ID YouTube à monter (facultatif)", required: false, default: ""}
+      n: {description: "Nombre de vidéos", required: false, default: "2"}
+permissions: {contents: write}
+concurrency: {group: production, cancel-in-progress: false}
+jobs:
+  produire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "scripts\nstate\nconfig.json", sparse-checkout-cone-mode: false}
+      - name: Outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -U yt-dlp pillow numpy
+      - name: Production
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VIDEO: ${{ inputs.video }}
+          N: ${{ inputs.n }}
+        run: |
+          git sparse-checkout add posts
+          if [ -n "$VIDEO" ]; then python3 scripts/produire.py --video "$VIDEO"; else python3 scripts/produire.py --n "${N:-2}"; fi

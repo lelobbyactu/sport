@@ -1,0 +1,21 @@
+# Le Lobby SPORT — clics Telegram, publication aux créneaux via Zernio, envoi des posts à valider. Sans IA.
+name: bot
+on:
+  schedule: [{cron: "*/10 * * * *"}]
+  workflow_dispatch:
+    inputs:
+      cmd: {description: "tout | lire | publier | envoyer", required: false, default: "tout"}
+permissions: {contents: write}
+concurrency: {group: bot, cancel-in-progress: false}
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          CMD: ${{ inputs.cmd }}
+        run: python3 scripts/bot.py "${CMD:-tout}"

@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Le Lobby SPORT — validation Telegram et publication Zernio, SANS IA (GitHub Actions toutes les 10 min).
+
+  bot.py envoyer     -> envoie à Alix les posts « a_valider » pas encore envoyés (vidéo + légende + boutons)
+  bot.py lire        -> lit les clics (getUpdates) : ✅ Poster | ❌ Non | 🎨 Effet raté ; /start donne l'id du chat
+  bot.py publier [--essai]  -> à un créneau (config creneaux_paris), publie le post validé le mieux noté via Zernio
+  bot.py tout        -> lire + publier + envoyer + ménage
+
+Secrets : TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ZERNIO_API_KEY. Pas de Worker : on interroge Telegram (getUpdates).
+"""
+import datetime as dt, json, os, subprocess, sys, time, uuid
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as C
+
+TG = "https://api.telegram.org"
+ZR = "https://zernio.com/api/v1"
+OFFSET = f"{C.ROOT}/state/telegram.json"
+
+
+def tg(method, fields, files=None):
+    url = f"{TG}/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}"
+    if files:
+        b = uuid.uuid4().hex; parts = []
+        for k, v in fields.items():
+            v = json.dumps(v) if isinstance(v, (dict, list)) else v
+            parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+        for k, (name, content, mime) in files.items():
+            parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{name}"\r\nContent-Type: {mime}\r\n\r\n'.encode() + content + b"\r\n")
+        parts.append(f"--{b}--\r\n".encode())
+        code, j, _ = C.http("POST", url, b"".join(parts), {"Content-Type": f"multipart/form-data; boundary={b}"}, timeout=300)
+    else:
+        code, j, _ = C.http("POST", url, json.dumps(fields).encode(), {"Content-Type": "application/json"})
+    if code != 200 or not j.get("ok"): raise RuntimeError(f"Telegram {method} : {code} {j.get('description', '')}")
+    return j["result"]
+
+
+def chat(): return os.environ.get("TELEGRAM_CHAT_ID", "")
+
+def say(text):
+    if chat():
+        try: tg("sendMessage", {"chat_id": chat(), "text": text[:4000], "disable_web_page_preview": True})
+        except Exception as e: print("message non envoyé :", e)
+
+
+def num(x): return x["id"][:4]
+def update(pid, fields, msg):
+    def f(data):
+        x = next(i for i in data["posts"] if i["id"] == pid); x.update(fields); return dict(x)
+    return C.transact(C.POSTS, f, msg)
+
+
+# ---------- envoyer ----------
+def clavier(n):
+    return {"inline_keyboard": [[{"text": "✅ Poster", "callback_data": f"ok:{n}"}, {"text": "❌ Non", "callback_data": f"non:{n}"}],
+                                [{"text": "🎨 Effet raté", "callback_data": f"effet:{n}"}, {"text": "🏷️ Titre nul", "callback_data": f"titre:{n}"}]]}
+
+def envoyer():
+    if not chat(): return print("TELEGRAM_CHAT_ID manquant : envoie /start au bot")
+    posts = C.load(C.POSTS, {"posts": []})["posts"]
+    for x in [p for p in posts if p["status"] == "a_valider" and not p.get("telegram_msg")]:
+        path = f"{C.ROOT}/posts/{x['id']}/{x['id']}.mp4"
+        if not os.path.exists(path): print("vidéo absente :", path); continue
+        exp = C.parse(x["expires_utc"]).astimezone(C.PARIS).strftime("%d/%m %H:%M")
+        cap = (f"🏀 #{num(x)} · {x['action']['type']} · {x['action'].get('joueur', '')} · Gemini {x['action'].get('note')}/10\n"
+               f"Source : {x['source']['titre']}\nÀ valider avant le {exp} (Paris)\n\n{x['legende']}")[:1024]
+        with open(path, "rb") as f: video = f.read()
+        r = tg("sendVideo", {"chat_id": chat(), "caption": cap, "supports_streaming": "true", "reply_markup": clavier(num(x))},
+               {"video": (f"{x['id']}.mp4", video, "video/mp4")})
+        update(x["id"], {"telegram_msg": r["message_id"], "envoi_utc": C.iso(C.now())}, f"bot: envoi {x['id']}")
+
+
+# ---------- lire les clics ----------
+def lire():
+    st = C.load(OFFSET, {"offset": 0})
+    ups = tg("getUpdates", {"offset": st["offset"], "timeout": 0, "allowed_updates": ["message", "callback_query"]})
+    if not ups: return
+    for u in ups:
+        if "message" in u and u["message"].get("text", "").startswith("/start"):
+            cid = u["message"]["chat"]["id"]
+            if not chat():
+                tg("sendMessage", {"chat_id": cid, "text": f"Salut ! Ton identifiant de chat : {cid}\nColle-le à Claude pour finir de me brancher."})
+            continue
+        q = u.get("callback_query")
+        if not q or str(q["message"]["chat"]["id"]) != chat(): continue
+        action, n = (q.get("data") or ":").split(":", 1)
+        posts = C.load(C.POSTS, {"posts": []})["posts"]
+        x = next((p for p in posts if p["id"].startswith(n + "-")), None)
+        if not x: tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": "Post introuvable"}); continue
+        statut, texte = {"ok": ("valide", "✅ Validé : part au prochain créneau"),
+                         "non": ("refuse", "❌ Écarté"),
+                         "effet": ("refuse", "🎨 Noté : effet raté, je corrige la recette"),
+                         "titre": ("refuse", "🏷️ Noté : titre à revoir")}.get(action, (None, None))
+        if not statut: continue
+        if x["status"] not in ("a_valider", "valide"):
+            tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": f"Déjà {x['status']}"}); continue
+        update(x["id"], {"status": statut, "decision": action, "decision_utc": C.iso(C.now())}, f"bot: #{n} {action}")
+        if action in ("effet", "titre"):
+            def f(d): d.setdefault("retours", []).append({"post": x["id"], "type": x["action"]["type"], "retour": action,
+                                                         "date": C.iso(C.now())})
+            C.transact(f"{C.ROOT}/state/retours.json", f, f"bot: retour {action} #{n}")
+        tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": texte})
+        try: tg("editMessageReplyMarkup", {"chat_id": chat(), "message_id": q["message"]["message_id"],
+                                           "reply_markup": {"inline_keyboard": [[{"text": texte, "callback_data": "x:0"}]]}})
+        except Exception: pass
+    def f(d): d["offset"] = ups[-1]["update_id"] + 1
+    C.transact(OFFSET, f, "bot: offset telegram")
+
+
+# ---------- publier ----------
+def zr(method, path, body=None, headers=None):
+    h = {"Authorization": f"Bearer {os.environ['ZERNIO_API_KEY']}", "Content-Type": "application/json", **(headers or {})}
+    code, j, _ = C.http(method, f"{ZR}{path}", json.dumps(body).encode() if body is not None else None, h)
+    return code, j
+
+def creneau_actuel(c, t):
+    p = t.astimezone(C.PARIS)
+    for s in c["creneaux_paris"]:
+        hh, mm = map(int, s.split(":")); debut = p.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if debut <= p < debut + dt.timedelta(minutes=c["creneau_fenetre_min"]): return f"{p.date()} {s}"
+    return None
+
+def publier(essai=False):
+    c, t = C.cfg(), C.now(); slot = creneau_actuel(c, t)
+    posts = C.load(C.POSTS, {"posts": []})["posts"]
+    for x in posts:   # expirations
+        if x["status"] in ("a_valider", "valide") and C.parse(x["expires_utc"]) < t:
+            update(x["id"], {"status": "expire"}, f"bot: {x['id']} expiré")
+    if not slot and not essai: return print("hors créneau")
+    if any(p.get("creneau") == slot for p in posts): return print("créneau déjà servi")
+    jour = t.astimezone(C.PARIS).date().isoformat()
+    if sum(1 for p in posts if (p.get("creneau") or "").startswith(jour)) >= c["max_posts_jour"]: return print("plafond du jour")
+    prets = sorted((p for p in posts if p["status"] == "valide" and C.parse(p["expires_utc"]) > t),
+                   key=lambda p: -float(p["action"].get("note", 0)))
+    if not prets: return print("aucun post validé")
+    x = prets[0]; acc = c["zernio_accounts"]
+    plats = [k for k in ("instagram", "tiktok") if acc.get(k)]
+    url = f"{C.RAW}/posts/{x['id']}/{x['id']}.mp4"
+    body = {"content": x["legende"], "publishNow": True, "mediaItems": [{"type": "video", "url": url}],
+            "platforms": [{"platform": p, "accountId": acc[p], **({"platformSpecificData": {"contentType": "reels",
+                          "instagramThumbnail": url.replace(".mp4", "_cover.jpg")}} if p == "instagram" else {})} for p in plats]}
+    if "tiktok" in plats:
+        body["tiktokSettings"] = {"privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True, "allow_duet": True,
+                                  "allow_stitch": True, "content_preview_confirmed": True, "express_consent_given": True}
+    if essai: return print(json.dumps(body, ensure_ascii=False, indent=1))
+    if not plats: return say("⚠️ Comptes Zernio de Le Lobby SPORT pas encore configurés : rien publié.")
+    code, j = zr("POST", "/posts", body, {"Idempotency-Key": str(uuid.uuid5(uuid.NAMESPACE_URL, f"sport/{x['id']}"))})
+    if code not in (200, 201):
+        return say(f"⚠️ #{num(x)} : Zernio a refusé ({code}) {str(j)[:300]}")
+    update(x["id"], {"status": "publie", "creneau": slot, "publie_utc": C.iso(t),
+                     "zernio_id": (j.get("post") or j).get("_id") or (j.get("post") or j).get("id")}, f"bot: publié {x['id']}")
+    say(f"🚀 #{num(x)} en ligne : {x['titre']}")
+
+
+def menage():
+    """Supprime les mp4 de plus de 3 jours (les couvertures et fiches restent)."""
+    t = C.now(); posts = C.load(C.POSTS, {"posts": []})["posts"]; rm = []
+    for x in posts:
+        f = f"{C.ROOT}/posts/{x['id']}/{x['id']}.mp4"
+        if os.path.exists(f) and (t - C.parse(x["cree_utc"])).days >= 3 and x["status"] != "a_valider":
+            os.remove(f); rm.append(f)
+    if rm: C.commit(f"ménage: {len(rm)} vidéos", ["posts"])
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "tout"
+    if cmd in ("lire", "tout"): lire()
+    if cmd in ("publier", "tout"): publier("--essai" in sys.argv)
+    if cmd in ("envoyer", "tout"): envoyer()
+    if cmd == "tout": menage()

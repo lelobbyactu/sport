@@ -1,0 +1,23 @@
+{
+  "_doc": "Réglages de Le Lobby SPORT. Seule source pour les chaînes suivies, seuils, créneaux et comptes Zernio.",
+  "chaines": [
+    {"handle": "@NBA", "sport": "basket", "filtre": "highlights", "poids": 1.0},
+    {"handle": "@spurs", "sport": "basket", "filtre": "highlights|wemby|wembanyama", "poids": 1.3},
+    {"handle": "@LNBofficiel", "sport": "basket", "filtre": "", "poids": 1.2}
+  ],
+  "subreddits": ["nba"],
+  "fraicheur_h": 36,
+  "duree_min_s": 60,
+  "duree_max_s": 1200,
+  "gemini_model": "gemini-flash-latest",
+  "actions_par_video": 2,
+  "videos_par_session": 2,
+  "note_min_action": 7,
+  "creneaux_paris": ["12:30", "18:00", "21:00"],
+  "creneau_fenetre_min": 50,
+  "max_posts_jour": 3,
+  "expiration_h": 30,
+  "zernio_accounts": {"instagram": "", "tiktok": ""},
+  "hashtags": "#NBA #basket #Wemby",
+  "da": {"fond": "#111114", "accent": "#00FF88", "texte": "#FFFFFF"}
+}

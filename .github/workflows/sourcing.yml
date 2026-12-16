@@ -1,0 +1,16 @@
+# Le Lobby SPORT — sourcing YouTube (RSS + API) + Reddit, sans IA.
+name: sourcing
+on:
+  schedule: [{cron: "7,37 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: sourcing, cancel-in-progress: false}
+jobs:
+  sourcing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "scripts\nstate\nconfig.json", sparse-checkout-cone-mode: false}
+      - run: python3 scripts/sourcing.py
+        env: {YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}"}
