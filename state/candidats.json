@@ -9,12 +9,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
-   "vues": 122452,
-   "likes": 1124,
+   "vues": 140858,
+   "likes": 1244,
    "duree_s": 908,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.65
+   "note": 1.69
   },
   "vRX9vIsr50w": {
    "statut": "erreur",
@@ -218,6 +218,20 @@
    "vues": 7848,
    "likes": 213,
    "duree_s": 17,
+   "live": false
+  },
+  "oh536OJ3usQ": {
+   "statut": "ecarte",
+   "vu_utc": "2026-12-16T14:29:36Z",
+   "titre": "RDV le 2 janvier à l’Accor Arena 📺🍿#basketball #event #rapfr",
+   "publie": "2026-12-16T14:10:04+00:00",
+   "chaine": "@LNBofficiel",
+   "sport": "basket",
+   "poids": 1.2,
+   "url": "https://www.youtube.com/watch?v=oh536OJ3usQ",
+   "vues": 240,
+   "likes": 10,
+   "duree_s": 19,
    "live": false
   }
  },
