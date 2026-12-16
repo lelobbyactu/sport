@@ -1,33 +1,44 @@
-# Test : téléchargement YouTube via Cloudflare WARP depuis GitHub Actions (à lancer à la main).
+# Test : contournements du blocage YouTube depuis GitHub Actions (à lancer à la main).
 name: test-ytdlp
 on:
   workflow_dispatch:
     inputs:
-      chaine: {description: "Chaîne YouTube", required: true, default: "https://www.youtube.com/@NBA/videos"}
+      id: {description: "ID YouTube", required: true, default: "hbsKKP82kXg"}
 jobs:
-  warp:
+  clients:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: {fail-fast: false, matrix: {pot: ["non", "oui"]}}
+    strategy: {fail-fast: false, matrix: {reseau: ["direct", "warp"]}}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "scripts", sparse-checkout-cone-mode: false}
-      - name: WARP + outils
+      - name: Outils
         run: |
-          bash scripts/warp.sh
+          if [ "${{ matrix.reseau }}" = warp ]; then bash scripts/warp.sh; fi
           sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q -U "yt-dlp[default]"
           curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; echo "$HOME/.deno/bin" >> $GITHUB_PATH
-      - name: Serveur PO token
-        if: matrix.pot == 'oui'
-        run: docker run -d -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider && pip install -q bgutil-ytdlp-pot-provider && sleep 8
-      - name: Liste des dernières vidéos + extraits de 20 s
-        env: {CH: "${{ inputs.chaine }}"}
+      - name: Clients YouTube
+        env: {ID: "${{ inputs.id }}"}
         run: |
-          P="--proxy socks5://127.0.0.1:40000"
-          IDS=$(yt-dlp $P --flat-playlist -I 1:3 --print id "$CH" 2>&1 | tail -3)
-          echo "IDS: $IDS"; deno --version | head -1
-          yt-dlp $P -F "https://www.youtube.com/watch?v=$(echo $IDS | cut -d' ' -f1)" 2>&1 | tail -12
-          for ID in $IDS; do
-            yt-dlp $P -q --no-playlist -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b" --download-sections "*60-80" -o "$ID.mp4" "https://www.youtube.com/watch?v=$ID" 2>&1 | tail -2
-            if [ -s "$ID.mp4" ]; then echo "RESULTAT $ID OK $(ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 $ID.mp4) $(stat -c %s $ID.mp4)"; else echo "RESULTAT $ID ECHEC"; fi
+          P=""; [ "${{ matrix.reseau }}" = warp ] && P="--proxy socks5://127.0.0.1:40000"
+          for C in tv tv_simply web_embedded mweb web_safari android_vr ios; do
+            rm -f c.mp4
+            yt-dlp $P -q --no-warnings --extractor-args "youtube:player_client=$C" -f "b[height<=1080]/bv*+ba" --download-sections "*60-70" -o c.mp4 "https://www.youtube.com/watch?v=$ID" 2>&1 | tail -1 | cut -c1-120
+            [ -s c.mp4 ] && echo "RESULTAT ${{ matrix.reseau }} $C OK $(stat -c %s c.mp4)" || echo "RESULTAT ${{ matrix.reseau }} $C ECHEC"
+          done
+  services:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Instances Cobalt et Invidious publiques
+        env: {ID: "${{ inputs.id }}"}
+        run: |
+          curl -s -m 20 https://instances.cobalt.best/api/instances.json -o cob.json || true
+          for H in $(python3 -c "import json;d=json.load(open('cob.json'));print(' '.join(i['api'] for i in d if i.get('online') and (i.get('services') or {}).get('youtube')) )" 2>/dev/null | tr ' ' '\n' | head -8); do
+            r=$(curl -s -m 30 -X POST "https://$H/" -H "Accept: application/json" -H "Content-Type: application/json" -d "{\"url\":\"https://www.youtube.com/watch?v=$ID\",\"videoQuality\":\"1080\"}")
+            echo "RESULTAT COBALT $H $(echo "$r" | cut -c1-160)"
+          done
+          curl -s -m 20 "https://api.invidious.io/instances.json?sort_by=health" -o inv.json || echo "liste invidious indisponible"
+          for H in $(python3 -c "import json;print(' '.join(i[0] for i in json.load(open('inv.json')) if i[1].get('api') and i[1].get('type')=='https')[:8])" 2>/dev/null); do
+            code=$(curl -s -L -m 40 -o i.mp4 -w "%{http_code}" "https://$H/latest_version?id=$ID&itag=18&local=true"); echo "RESULTAT INVIDIOUS $H http=$code taille=$(stat -c %s i.mp4 2>/dev/null)"
           done
