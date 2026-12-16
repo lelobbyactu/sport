@@ -1,20 +1,67 @@
-# Test : YouTube laisse-t-il GitHub Actions télécharger ? (à lancer à la main)
+# Test : contournements du blocage YouTube depuis GitHub Actions (à lancer à la main).
 name: test-ytdlp
 on:
   workflow_dispatch:
     inputs:
       url: {description: "Lien YouTube", required: true, default: "https://www.youtube.com/watch?v=jNQXAC9IVRw"}
 jobs:
-  test:
+  warp:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Cloudflare WARP (mode proxy SOCKS)
+        run: |
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq cloudflare-warp
+          sleep 3
+          warp-cli --accept-tos registration new
+          warp-cli --accept-tos mode proxy
+          warp-cli --accept-tos connect
+          sleep 6; warp-cli --accept-tos status
+          curl -s --socks5-hostname 127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace | grep -E "ip=|warp="
       - run: pip install -q -U yt-dlp
-      - name: Téléchargement direct
+      - name: yt-dlp via WARP
         env: {URL: "${{ inputs.url }}"}
         run: |
-          yt-dlp --no-playlist -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b" -o v.mp4 "$URL" && ls -la v.mp4 || echo "ÉCHEC direct"
-      - name: Variante client android/tv
+          yt-dlp --proxy socks5://127.0.0.1:40000 --no-playlist -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b" --download-sections "*0-15" -o w.mp4 "$URL" && ls -la w.mp4 && echo "RESULTAT WARP OK" || echo "RESULTAT WARP ECHEC"
+  potoken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Serveur PO token (bgutil)
+        run: docker run -d --name bgutil -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider && sleep 8
+      - run: pip install -q -U yt-dlp bgutil-ytdlp-pot-provider
+      - name: yt-dlp + PO token
         env: {URL: "${{ inputs.url }}"}
         run: |
-          yt-dlp --no-playlist --extractor-args "youtube:player_client=tv,android_vr" -o v2.mp4 "$URL" && ls -la v2.mp4 || echo "ÉCHEC variante"
+          yt-dlp --no-playlist -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b" --download-sections "*0-15" -o p.mp4 "$URL" && ls -la p.mp4 && echo "RESULTAT POT OK" || echo "RESULTAT POT ECHEC"
+  warp_potoken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: WARP
+        run: |
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq cloudflare-warp
+          sleep 3; warp-cli --accept-tos registration new; warp-cli --accept-tos mode proxy; warp-cli --accept-tos connect; sleep 6
+      - run: docker run -d --name bgutil -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider && sleep 8
+      - run: pip install -q -U yt-dlp bgutil-ytdlp-pot-provider
+      - name: yt-dlp WARP + PO token
+        env: {URL: "${{ inputs.url }}"}
+        run: |
+          yt-dlp --proxy socks5://127.0.0.1:40000 --no-playlist -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b" --download-sections "*0-15" -o wp.mp4 "$URL" && ls -la wp.mp4 && echo "RESULTAT WARP+POT OK" || echo "RESULTAT WARP+POT ECHEC"
+  invidious:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Instances Invidious publiques (proxy vidéo)
+        env: {URL: "${{ inputs.url }}"}
+        run: |
+          ID=$(echo "$URL" | sed -E 's/.*(v=|youtu.be\/)([A-Za-z0-9_-]{11}).*/\2/')
+          for H in $(curl -s "https://api.invidious.io/instances.json?sort_by=health" | python3 -c "import sys,json;print(' '.join(i[0] for i in json.load(sys.stdin) if i[1].get('api') and i[1].get('type')=='https')[:10])"); do
+            code=$(curl -s -L -m 40 -o "inv_$H.mp4" -w "%{http_code}" "https://$H/latest_version?id=$ID&itag=18&local=true")
+            size=$(stat -c %s "inv_$H.mp4" 2>/dev/null || echo 0)
+            echo "RESULTAT INVIDIOUS $H http=$code taille=$size"
+          done
