@@ -9,12 +9,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
-   "vues": 176832,
-   "likes": 1435,
+   "vues": 193893,
+   "likes": 1523,
    "duree_s": 908,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.75
+   "note": 1.78
   },
   "vRX9vIsr50w": {
    "statut": "erreur",
@@ -243,12 +243,12 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=z6hSpzirXHM",
-   "vues": 4,
-   "likes": 0,
+   "vues": 12,
+   "likes": 1,
    "duree_s": 347,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.35
+   "note": 1.39
   },
   "FFaCmIC0_IE": {
    "statut": "nouveau",
@@ -264,7 +264,7 @@
    "duree_s": 358,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.31
+   "note": 1.25
   }
  },
  "chaines": {
