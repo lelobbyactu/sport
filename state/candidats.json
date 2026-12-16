@@ -237,7 +237,7 @@
    "live": false
   },
   "z6hSpzirXHM": {
-   "statut": "nouveau",
+   "statut": "erreur",
    "vu_utc": "2026-12-16T16:14:08Z",
    "titre": "Châlons-Reims vs Blois | Élite 2 26/27 - Journée 14",
    "publie": "2026-12-16T15:54:18+00:00",
@@ -250,7 +250,9 @@
    "duree_s": 347,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.39
+   "note": 1.39,
+   "erreur": "yt-dlp : ERROR: [youtube] z6hSpzirXHM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  ht",
+   "actions": []
   },
   "FFaCmIC0_IE": {
    "statut": "nouveau",
