@@ -9,12 +9,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
-   "vues": 155780,
-   "likes": 1343,
+   "vues": 176832,
+   "likes": 1435,
    "duree_s": 908,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.72
+   "note": 1.75
   },
   "vRX9vIsr50w": {
    "statut": "erreur",
@@ -233,6 +233,38 @@
    "likes": 10,
    "duree_s": 19,
    "live": false
+  },
+  "z6hSpzirXHM": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-16T16:14:08Z",
+   "titre": "Châlons-Reims vs Blois | Élite 2 26/27 - Journée 14",
+   "publie": "2026-12-16T15:54:18+00:00",
+   "chaine": "@LNBofficiel",
+   "sport": "basket",
+   "poids": 1.2,
+   "url": "https://www.youtube.com/watch?v=z6hSpzirXHM",
+   "vues": 4,
+   "likes": 0,
+   "duree_s": 347,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 1.35
+  },
+  "FFaCmIC0_IE": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-16T16:14:08Z",
+   "titre": "Denain vs Poitiers | Élite 2 26/27 - Journée 14",
+   "publie": "2026-12-16T15:53:55+00:00",
+   "chaine": "@LNBofficiel",
+   "sport": "basket",
+   "poids": 1.2,
+   "url": "https://www.youtube.com/watch?v=FFaCmIC0_IE",
+   "vues": 3,
+   "likes": 0,
+   "duree_s": 358,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 1.31
   }
  },
  "chaines": {
