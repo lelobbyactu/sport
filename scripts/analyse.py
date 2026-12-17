@@ -59,6 +59,15 @@ def analyser(url, n=None):
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3,
                                  "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
     model = c.get("gemini_model", "gemini-flash-latest")
+    for essai_json in range(2):                          # Gemini rend parfois un JSON cassé : on redemande une fois
+        try: return _analyser(body, model)
+        except json.JSONDecodeError as e:
+            print("JSON Gemini illisible :", e)
+            if essai_json: raise
+
+
+def _analyser(body, model):
+    c = C.cfg()
     for essai in range(4):
         code, j, _ = C.http("POST", f"{API}/{model}:generateContent", json.dumps(body).encode(),
                             {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=600)
