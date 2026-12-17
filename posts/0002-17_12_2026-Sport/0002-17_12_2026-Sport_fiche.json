@@ -1,0 +1,36 @@
+{
+ "id": "0002-17_12_2026-Sport",
+ "status": "a_valider",
+ "titre": "SCOTTIE BARNES DÉCOLLE EN CONTRE-ATTAQUE",
+ "legende": "Transition parfaite pour Toronto conclue par un énorme alley-oop à deux mains de Scottie Barnes. Est-il le franchise player indiscutable des Raptors ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 234.0,
+  "fin": 239.2,
+  "impact": 237.5,
+  "replays": [],
+  "reaction": [
+   239.3,
+   242.5
+  ],
+  "type": "alley-oop",
+  "joueur": "Scottie Barnes",
+  "note": 8.5,
+  "titre": "SCOTTIE BARNES DÉCOLLE EN CONTRE-ATTAQUE",
+  "mot": "DÉCOLLE",
+  "legende": "Transition parfaite pour Toronto conclue par un énorme alley-oop à deux mains de Scottie Barnes. Est-il le franchise player indiscutable des Raptors ?"
+ },
+ "montage": {
+  "duree": 11.6,
+  "impact_affine": 237.25,
+  "segments": 3,
+  "format": "bande"
+ },
+ "source": {
+  "id": "C32hiBVURPY",
+  "titre": "SPURS at RAPTORS | FULL GAME HIGHLIGHTS | December 16, 2026",
+  "url": "https://www.youtube.com/watch?v=C32hiBVURPY",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-17T06:27:13Z",
+ "expires_utc": "2026-12-18T12:27:13Z"
+}

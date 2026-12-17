@@ -1,0 +1,36 @@
+{
+ "id": "0001-17_12_2026-Sport",
+ "status": "a_valider",
+ "titre": "STEPHON CASTLE DÉTRUIT LE CERCLE",
+ "legende": "Le rookie des Spurs attaque la ligne de fond et lâche un poster monstrueux à une main. Futur crack de la ligue selon vous ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 460.0,
+  "fin": 463.7,
+  "impact": 462.2,
+  "replays": [],
+  "reaction": [
+   463.8,
+   465.0
+  ],
+  "type": "dunk",
+  "joueur": "Stephon Castle",
+  "note": 9.0,
+  "titre": "STEPHON CASTLE DÉTRUIT LE CERCLE",
+  "mot": "DÉTRUIT",
+  "legende": "Le rookie des Spurs attaque la ligne de fond et lâche un poster monstrueux à une main. Futur crack de la ligue selon vous ?"
+ },
+ "montage": {
+  "duree": 8.43,
+  "impact_affine": 461.05,
+  "segments": 3,
+  "format": "bande"
+ },
+ "source": {
+  "id": "C32hiBVURPY",
+  "titre": "SPURS at RAPTORS | FULL GAME HIGHLIGHTS | December 16, 2026",
+  "url": "https://www.youtube.com/watch?v=C32hiBVURPY",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-17T06:24:55Z",
+ "expires_utc": "2026-12-18T12:24:55Z"
+}
