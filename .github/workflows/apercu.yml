@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       video: {description: "ID YouTube", required: true, default: "C32hiBVURPY"}
+permissions: {contents: write}
 jobs:
   apercu:
     runs-on: ubuntu-latest
@@ -26,3 +27,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: apercu, path: apercu/, if-no-files-found: warn}
+      - name: Aperçus sur la branche claude/apercus (lisibles sans télécharger d'artefact)
+        if: always()
+        run: |
+          [ -d apercu ] || exit 0
+          cd apercu && git init -q && git checkout -q -b claude/apercus
+          git config user.name "lobby-sport-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "aperçus ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/apercus
