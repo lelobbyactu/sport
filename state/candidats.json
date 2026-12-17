@@ -389,7 +389,7 @@
    "note": 1.74
   },
   "62z9oaf2LtE": {
-   "statut": "nouveau",
+   "statut": "erreur",
    "vu_utc": "2026-12-17T03:19:08Z",
    "titre": "WARRIORS at PACERS | FULL GAME HIGHLIGHTS | December 16, 2026",
    "publie": "2026-12-17T02:41:39+00:00",
@@ -402,7 +402,9 @@
    "duree_s": 923,
    "live": false,
    "buzz_reddit": 0,
-   "note": 2.99
+   "note": 2.99,
+   "erreur": "Gemini indisponible (quota ?)",
+   "actions": []
   },
   "61HFtGpPtgo": {
    "statut": "nouveau",
