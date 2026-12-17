@@ -18,7 +18,7 @@ OFFSET = f"{C.ROOT}/state/telegram.json"
 
 
 def tg(method, fields, files=None):
-    url = f"{TG}/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}"
+    url = f"{TG}/bot{os.environ['TELEGRAM_BOT_TOKEN'].strip()}/{method}"
     if files:
         b = uuid.uuid4().hex; parts = []
         for k, v in fields.items():
@@ -34,7 +34,7 @@ def tg(method, fields, files=None):
     return j["result"]
 
 
-def chat(): return os.environ.get("TELEGRAM_CHAT_ID", "")
+def chat(): return os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 def say(text):
     if chat():
