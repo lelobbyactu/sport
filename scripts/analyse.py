@@ -7,7 +7,7 @@ Secret : GEMINI_API_KEY.
 
   analyse.py <url_youtube>      -> affiche le JSON (test)
 """
-import json, os, re, sys, time
+import base64, json, os, re, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
@@ -16,18 +16,20 @@ TYPES = ["dunk", "alley-oop", "contre", "trois_points", "crossover", "panier_dec
 
 PROMPT = """Tu es monteur vidéo pour « Le Lobby SPORT », un compte Instagram/TikTok français qui publie des edits courts (10-15 s) d'UNE action de sport, très soignés (ralentis, flashs, noir et blanc).
 
-Regarde ce résumé de match et choisis les {n} actions les plus spectaculaires (celles qu'un fan partagerait). Pour chacune donne, en SECONDES depuis le début de la vidéo (nombre décimal, ex. 83.5) :
+Regarde ce résumé de match et choisis les {n} actions les plus spectaculaires (celles qu'un fan partagerait). Pour chacune donne les temps depuis le début de la vidéo au format TEXTE "MM:SS.d" (ex. "01:23.5" pour 1 min 23,5 s ; toujours avec les deux-points) :
 - "debut" : début de l'action en direct (2-4 s avant l'impact, quand l'action se lance) ;
 - "fin" : fin de l'action en direct, avant la coupe vers un autre plan ;
 - "impact" : l'instant précis du geste (ballon qui touche le cercle sur un dunk, main sur le ballon pour un contre, lâcher du tir pour un 3 pts, changement d'appui pour un crossover) ;
-- "replays" : liste de [debut, fin] des ralentis/autres angles de CETTE action s'ils existent dans la vidéo, sinon [] ;
-- "reaction" : [debut, fin] d'un gros plan du joueur ou du banc juste après, sinon null ;
+- "replays" : liste de ["MM:SS.d", "MM:SS.d"] des ralentis/autres angles de CETTE action s'ils existent dans la vidéo, sinon [] ;
+- "reaction" : ["MM:SS.d", "MM:SS.d"] d'un gros plan du joueur ou du banc juste après, sinon null ;
 - "type" : un de {types} ;
 - "joueur" : nom usuel en France (ex. « Wemby », « LeBron ») ;
 - "note" : spectacle sur 10 (10 = action de l'année) ;
 - "titre" : titre en français, MAJUSCULES, 3 à 7 mots, accrocheur, style média sport FR (ex. « WEMBY DÉCOLLE AU-DESSUS DE TOUT LE MONDE ») ;
 - "mot" : 1 ou 2 mots du titre à surligner (le plus fort) ;
 - "legende" : description Instagram en français, 1 à 2 phrases courtes, ton direct, qui finit par une question au public.
+
+Ligne éditoriale : public FRANÇAIS. À spectacle comparable, préfère TOUJOURS une action d'un joueur français ({fr}) ; écris son nom en entier pour qu'on le reconnaisse. Ne retiens que des actions dont le geste final se voit nettement à l'image (pas de plan coupé avant le panier).
 
 N'invente rien : si tu n'es pas sûr du nom du joueur, décris-le (« le pivot des Spurs »). Ignore les plans de publicité, interviews et tableaux.
 Réponds uniquement en JSON : {{"match": "équipe A vs équipe B", "actions": [ ... ]}}"""
@@ -53,10 +55,19 @@ def propre(a):
 def analyser(url, n=None):
     c = C.cfg(); n = n or c.get("actions_par_video", 2)
     body = {"contents": [{"parts": [{"file_data": {"file_uri": url, "mime_type": "video/*"}},
-                                    {"text": PROMPT.format(n=n, types=", ".join(TYPES))}]}],
+                                    {"text": PROMPT.format(n=n, types=", ".join(TYPES), fr=", ".join(c.get("joueurs_fr", [])) or "aucun")}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3,
                                  "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
     model = c.get("gemini_model", "gemini-flash-latest")
+    for essai_json in range(2):                          # Gemini rend parfois un JSON cassé : on redemande une fois
+        try: return _analyser(body, model)
+        except json.JSONDecodeError as e:
+            print("JSON Gemini illisible :", e)
+            if essai_json: raise
+
+
+def _analyser(body, model):
+    c = C.cfg()
     for essai in range(4):
         code, j, _ = C.http("POST", f"{API}/{model}:generateContent", json.dumps(body).encode(),
                             {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=600)
@@ -67,8 +78,83 @@ def analyser(url, n=None):
     else: raise RuntimeError("Gemini indisponible (quota ?)")
     txt = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
     out = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()))
-    out["actions"] = sorted((propre(a) for a in out.get("actions", [])), key=lambda a: -float(a.get("note", 0)))
+    fr = [n.lower() for n in c.get("joueurs_fr", [])]
+    for a in out.get("actions", []):
+        propre(a); nom = (a.get("joueur") or "").lower()
+        a["fr"] = any(n in nom or nom in n for n in fr if len(nom) > 3)
+        a["note_eff"] = min(10.0, float(a.get("note", 0)) + (c.get("bonus_fr_action", 1.0) if a["fr"] else 0))
+    out["actions"] = sorted(out.get("actions", []), key=lambda a: -a["note_eff"])
     out["tokens"] = j.get("usageMetadata", {}).get("totalTokenCount")
+    return out
+
+
+# ---------- 2e passe : timing précis sur l'extrait téléchargé ----------
+PROMPT_FIN = """Cet extrait d'un résumé de match contient l'action suivante : {desc}.
+En haut à gauche de chaque image, un compteur affiche le temps de la vidéo d'origine en secondes (ex. « 462.3 »). Toutes tes réponses doivent être des valeurs LUES sur ce compteur.
+
+Donne :
+- "impact" : l'image exacte du geste dans le PLAN EN DIRECT (ballon qui traverse/touche le cercle sur un dunk ou alley-oop, main sur le ballon pour un contre, lâcher du ballon pour un tir, changement d'appui pour un crossover) ;
+- "direct" : [debut, fin] du plan en direct qui contient l'action (de la relance de l'action jusqu'à la coupe vers un autre plan) ;
+- "replay" : {{"debut": x, "fin": y, "impact": z}} si un ralenti ou un autre angle de CETTE action apparaît, sinon null ;
+- "reaction" : [debut, fin] d'un gros plan du joueur ou d'une célébration juste après, sinon null ;
+- "centre" : liste de [temps, x] toutes les 0,5 s pendant le plan en direct ET le replay, où x (0 = bord gauche, 1 = bord droit) est la position horizontale du ballon ou du joueur qui le porte ; au moment de l'impact, le cercle ;
+- "visible" : true si le geste final se voit nettement, false sinon.
+Réponds uniquement en JSON."""
+
+
+def extrait_chrono(src, a, b, out):
+    """Extrait 640 px de large avec le temps d'origine incrusté (Gemini lit le compteur : pas d'ambiguïté d'origine)."""
+    font = f"{C.ROOT}/scripts/fonts/Unbounded-ExtraBold.ttf"
+    T = f"(t+{a:.3f})"
+    txt = f"%{{eif\\:floor({T})\\:d}}.%{{eif\\:mod(floor({T}*10)\\,10)\\:d}}"
+    vf = (f"scale=640:-2,fps=10,drawtext=fontfile={font}:text='{txt}':x=12:y=12:fontsize=34:fontcolor=yellow:"
+          f"box=1:boxcolor=black@0.8:boxborderw=8")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.2f}", "-i", src, "-t", f"{b - a:.2f}", "-vf", vf,
+                        "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", out], capture_output=True, text=True)
+    if r.returncode: raise RuntimeError(r.stderr[-500:])
+
+
+def affiner(src, action, duree_src=None):
+    """Renvoie l'action avec impact/direct/replay/centre précis (lecture à 6 i/s d'un extrait de ~20 s). En cas d'échec : action inchangée."""
+    c = C.cfg(); a = max(0.0, action["debut"] - 3); b = action["fin"] + 14
+    if duree_src: b = min(b, duree_src)
+    desc = f"{action.get('type')} de {action.get('joueur')} (« {action.get('titre')} »), vers {action['impact']:.0f} s"
+    try:
+        tmp = tempfile.mkdtemp(prefix="fin_"); f = f"{tmp}/x.mp4"; extrait_chrono(src, a, b, f)
+        data = base64.b64encode(open(f, "rb").read()).decode()
+        body = {"contents": [{"parts": [{"inline_data": {"mime_type": "video/mp4", "data": data}, "video_metadata": {"fps": 6}},
+                                        {"text": PROMPT_FIN.format(desc=desc)}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}
+        model = c.get("gemini_model", "gemini-flash-latest")
+        for essai in range(3):
+            code, j, _ = C.http("POST", f"{API}/{model}:generateContent", json.dumps(body).encode(),
+                                {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=300)
+            if code == 200: break
+            print(f"Gemini (affinage) {code} : {str(j)[:200]}")
+            time.sleep(20 * (essai + 1))
+        else: return action
+        txt = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
+        r = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()))
+    except Exception as e:
+        print("affinage raté :", str(e)[:200]); return action
+    dans = lambda t: a <= t <= b
+    out = {**action, "affine": {k: r.get(k) for k in ("impact", "direct", "replay", "reaction", "visible")}}
+    try:
+        imp = secondes(r["impact"])
+        if dans(imp) and abs(imp - action["impact"]) < 8: out["impact_gemini"], out["impact"] = action["impact"], imp
+        d = r.get("direct")
+        if d and len(d) == 2 and secondes(d[0]) < out["impact"] < secondes(d[1]):
+            out["debut"], out["fin"] = secondes(d[0]), secondes(d[1])
+        rp = r.get("replay")
+        if isinstance(rp, dict) and all(k in rp for k in ("debut", "fin", "impact")):
+            rd, rf, ri = (secondes(rp[k]) for k in ("debut", "fin", "impact"))
+            if dans(rd) and rd <= ri <= rf and rd > out["impact"]: out["replay"] = [rd, rf, ri]
+        rc = r.get("reaction")
+        if rc and len(rc) == 2 and secondes(rc[1]) > secondes(rc[0]) > out["impact"]: out["reaction"] = [secondes(rc[0]), secondes(rc[1])]
+        pts = sorted((secondes(t), min(1.0, max(0.0, float(x)))) for t, x in (r.get("centre") or []) if dans(secondes(t)))
+        if len(pts) >= 2: out["centre"] = pts
+        out["visible"] = r.get("visible", True) is not False
+    except Exception as e: print("affinage illisible :", str(e)[:200])
     return out
 
 
