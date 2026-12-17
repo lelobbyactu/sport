@@ -31,15 +31,23 @@ def prochain_numero(posts):
     return max([int(p["id"][:4]) for p in posts] + [0]) + 1
 
 
-def produire_video(vid, x, c):
+def produire_video(vid, x, c, apercu=None):
     print(f"\n== {x['titre']} ({x['url']})")
     res = analyse.analyser(x["url"])
-    actions = [a for a in res["actions"] if float(a.get("note", 0)) >= c["note_min_action"]][: c["actions_par_video"]]
+    actions = [a for a in res["actions"] if a.get("note_eff", float(a.get("note", 0))) >= c["note_min_action"]][: c["actions_par_video"]]
     print(f"Gemini : {len(res['actions'])} actions, {len(actions)} retenues ({res.get('tokens')} tokens)")
     if not actions: return [], res
     tmp = tempfile.mkdtemp(prefix="dl_"); src = telecharger(x["url"], tmp)
     faits = []
     for a in actions:
+        a = analyse.affiner(src, a)                       # 2e passe Gemini : impact, plan, replay, cadrage précis
+        if a.get("visible") is False: print(f"  action écartée (geste pas visible) : {a.get('titre')}"); continue
+        if apercu:
+            out = f"{apercu}/{vid}_{a['type']}_{a['impact']:.0f}.mp4"
+            try: print("  aperçu :", out, montage.monter(src, a, out))
+            except Exception as e: print("montage raté :", e)
+            json.dump(a, open(out.replace(".mp4", ".json"), "w"), ensure_ascii=False, indent=1)
+            continue
         n = prochain_numero(C.load(C.POSTS, {"posts": []})["posts"]) + len(faits)
         pid = f"{n:04d}-{C.now().astimezone(C.PARIS):%d_%m_%Y}-Sport"
         os.makedirs(f"{C.ROOT}/posts/{pid}", exist_ok=True)
@@ -57,8 +65,13 @@ def produire_video(vid, x, c):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--n", type=int); ap.add_argument("--video")
+    ap.add_argument("--apercu", help="dossier : monte la vidéo --video sans rien publier ni enregistrer (test de réglages)")
     o = ap.parse_args(); c = C.cfg()
     vids = C.load(C.CANDIDATS, {"videos": {}})["videos"]
+    if o.apercu:
+        os.makedirs(o.apercu, exist_ok=True)
+        x = vids.get(o.video) or {"titre": o.video, "url": f"https://www.youtube.com/watch?v={o.video}", "chaine": "manuel"}
+        return produire_video(o.video, x, c, apercu=o.apercu)
     if o.video:
         todo = [(o.video, vids.get(o.video) or {"titre": o.video, "url": f"https://www.youtube.com/watch?v={o.video}", "chaine": "manuel"})]
     else:
