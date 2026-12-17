@@ -21,7 +21,9 @@ jobs:
         env: {ID: "${{ inputs.id }}", YT_COOKIES: "${{ secrets.YT_COOKIES }}"}
         run: |
           printf '%s\n' "$YT_COOKIES" > cookies.txt
-          echo "cookies: $(grep -c . cookies.txt) lignes, entête: $(head -1 cookies.txt | cut -c1-30)"
+          echo "cookies: $(grep -c . cookies.txt) lignes"
+          echo "noms (sans valeurs): $(grep -v '^#' cookies.txt | awk -F'\t' 'NF>=7{print $1":"$6}' | sed 's/^\.//' | tr '\n' ' ' | cut -c1-900)"
+          echo "dont non expirés: $(grep -v '^#' cookies.txt | awk -F'\t' -v n=$(date +%s) 'NF>=7 && ($5==0 || $5>n)' | wc -l)"
           P=""; [ "${{ matrix.reseau }}" = warp ] && P="--proxy socks5://127.0.0.1:40000"
           yt-dlp $P --cookies cookies.txt --no-playlist -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 --download-sections "*60-80" -o c.mp4 "https://www.youtube.com/watch?v=$ID" 2>&1 | grep -E "ERROR|WARNING: \[youtube\] .*(cookies|rotat)|Destination|Merging" | cut -c1-200
           ls -la c.* ; [ -s c.mp4 ] && echo "RESULTAT ${{ matrix.reseau }} OK $(ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 c.mp4 | tr '\n' ' ') $(stat -c %s c.mp4)" || echo "RESULTAT ${{ matrix.reseau }} ECHEC"
