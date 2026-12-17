@@ -1,9 +1,6 @@
-# Test de réglages du montage : monte une vidéo sans rien publier ni enregistrer ; les aperçus sont en artefact du run.
+# Test de réglages du montage : monte une vidéo sans rien publier ni enregistrer. Manuel uniquement (consomme le quota Gemini).
 name: apercu
 on:
-  push:
-    branches: ["claude/**"]
-    paths: ["scripts/montage.py", "scripts/analyse.py", ".github/workflows/apercu.yml"]
   workflow_dispatch:
     inputs:
       video: {description: "ID YouTube", required: true, default: "C32hiBVURPY"}
