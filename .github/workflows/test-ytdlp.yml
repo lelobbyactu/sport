@@ -23,6 +23,6 @@ jobs:
           printf '%s\n' "$YT_COOKIES" > cookies.txt
           echo "cookies: $(grep -c . cookies.txt) lignes, entête: $(head -1 cookies.txt | cut -c1-30)"
           P=""; [ "${{ matrix.reseau }}" = warp ] && P="--proxy socks5://127.0.0.1:40000"
-          yt-dlp $P --cookies cookies.txt --no-playlist -f "bv*[height<=1080]+ba/b" --download-sections "*60-80" --force-keyframes-at-cuts -o c.mp4 "https://www.youtube.com/watch?v=$ID" 2>&1 | grep -E "ERROR|WARNING: \[youtube\] .*(cookies|rotat)|Destination|Merging" | cut -c1-200
-          [ -s c.mp4 ] && echo "RESULTAT ${{ matrix.reseau }} OK $(ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 c.mp4 | tr '\n' ' ') $(stat -c %s c.mp4)" || echo "RESULTAT ${{ matrix.reseau }} ECHEC"
+          yt-dlp $P --cookies cookies.txt --no-playlist -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 --download-sections "*60-80" -o c.mp4 "https://www.youtube.com/watch?v=$ID" 2>&1 | grep -E "ERROR|WARNING: \[youtube\] .*(cookies|rotat)|Destination|Merging" | cut -c1-200
+          ls -la c.* ; [ -s c.mp4 ] && echo "RESULTAT ${{ matrix.reseau }} OK $(ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 c.mp4 | tr '\n' ' ') $(stat -c %s c.mp4)" || echo "RESULTAT ${{ matrix.reseau }} ECHEC"
           rm -f cookies.txt
