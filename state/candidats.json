@@ -341,7 +341,7 @@
    "live": false
   },
   "GVC-l24zL-c": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-17T03:19:08Z",
    "titre": "WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
    "publie": "2026-12-17T03:00:30+00:00",
@@ -354,7 +354,22 @@
    "duree_s": 954,
    "live": false,
    "buzz_reddit": 0,
-   "note": 2.87
+   "note": 2.87,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "panier_decisif",
+     "joueur": "Jayson Tatum",
+     "note": 9.5,
+     "impact": 1433.8
+    },
+    {
+     "type": "dunk",
+     "joueur": "Bilal Coulibaly",
+     "note": 9.0,
+     "impact": 18.5
+    }
+   ]
   },
   "9arHN5LJmqk": {
    "statut": "nouveau",
