@@ -72,7 +72,9 @@
     "chaine": "@NBA"
    },
    "cree_utc": "2026-12-17T06:27:13Z",
-   "expires_utc": "2026-12-18T12:27:13Z"
+   "expires_utc": "2026-12-18T12:27:13Z",
+   "telegram_msg": 4,
+   "envoi_utc": "2026-12-17T08:13:18Z"
   }
  ]
 }
