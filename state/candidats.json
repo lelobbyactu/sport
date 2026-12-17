@@ -263,12 +263,12 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=FFaCmIC0_IE",
-   "vues": 138,
+   "vues": 190,
    "likes": 0,
    "duree_s": 358,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.75
+   "note": 1.86
   },
   "m7IAGUAg8UM": {
    "statut": "ecarte",
@@ -296,6 +296,34 @@
    "vues": 1902,
    "likes": 156,
    "duree_s": 20,
+   "live": false
+  },
+  "XR-FBIhjQb4": {
+   "statut": "ecarte",
+   "vu_utc": "2026-12-17T01:37:08Z",
+   "titre": "Wait for the second one though! 🥵 #nba #spurs #wemby",
+   "publie": "2026-12-17T01:27:35+00:00",
+   "chaine": "@spurs",
+   "sport": "basket",
+   "poids": 1.3,
+   "url": "https://www.youtube.com/watch?v=XR-FBIhjQb4",
+   "vues": 293,
+   "likes": 18,
+   "duree_s": 12,
+   "live": false
+  },
+  "FJS9-7CCJBk": {
+   "statut": "ecarte",
+   "vu_utc": "2026-12-17T01:37:08Z",
+   "titre": "Looks like an All-Star starter to us 🤩 #nba #spurs #wemby",
+   "publie": "2026-12-17T01:05:38+00:00",
+   "chaine": "@spurs",
+   "sport": "basket",
+   "poids": 1.3,
+   "url": "https://www.youtube.com/watch?v=FJS9-7CCJBk",
+   "vues": 1515,
+   "likes": 98,
+   "duree_s": 11,
    "live": false
   }
  },
