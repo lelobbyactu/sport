@@ -75,6 +75,44 @@
    "expires_utc": "2026-12-18T12:27:13Z",
    "telegram_msg": 4,
    "envoi_utc": "2026-12-17T08:13:18Z"
+  },
+  {
+   "id": "0003-17_12_2026-Sport",
+   "status": "a_valider",
+   "titre": "BILAL COULIBALY S'ENVOLE AU SMASH",
+   "legende": "Le prodige français monte au cercle en contre-attaque pour claquer un tomar surpuissant à Boston. A-t-il sa place parmi les meilleurs dunkers de la ligue ?\n\n#NBA #basket #Wemby",
+   "action": {
+    "debut": 4.16,
+    "fin": 20.5,
+    "impact": 18.5,
+    "replays": [
+     [
+      21.0,
+      28.0
+     ]
+    ],
+    "reaction": null,
+    "type": "dunk",
+    "joueur": "Bilal Coulibaly",
+    "note": 9.0,
+    "titre": "BILAL COULIBALY S'ENVOLE AU SMASH",
+    "mot": "S'ENVOLE",
+    "legende": "Le prodige français monte au cercle en contre-attaque pour claquer un tomar surpuissant à Boston. A-t-il sa place parmi les meilleurs dunkers de la ligue ?"
+   },
+   "montage": {
+    "duree": 12.2,
+    "impact_affine": 19.45,
+    "segments": 3,
+    "format": "bande"
+   },
+   "source": {
+    "id": "GVC-l24zL-c",
+    "titre": "WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
+    "url": "https://www.youtube.com/watch?v=GVC-l24zL-c",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-17T17:58:38Z",
+   "expires_utc": "2026-12-18T23:58:38Z"
   }
  ]
 }
