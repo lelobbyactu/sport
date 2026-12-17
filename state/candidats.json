@@ -616,7 +616,7 @@
    "actions": []
   },
   "R-JaUVw8y-U": {
-   "statut": "nouveau",
+   "statut": "sans_action",
    "vu_utc": "2026-12-17T08:55:04Z",
    "titre": "Full Spurs at Raptors Postgame Media Availability: Stephon Castle, Victor Wembanyama, Mitch Johnson",
    "publie": "2026-12-17T06:12:12+00:00",
@@ -629,7 +629,9 @@
    "duree_s": 1132,
    "live": false,
    "buzz_reddit": 0,
-   "note": 3.02
+   "note": 3.02,
+   "erreur": null,
+   "actions": []
   }
  },
  "chaines": {
