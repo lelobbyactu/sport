@@ -12,11 +12,18 @@ import common as C, analyse, montage, bot
 
 
 def telecharger(url, dossier):
-    cmd = ["yt-dlp", "-q", "--no-playlist", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
-           "--merge-output-format", "mp4", "-o", f"{dossier}/src.%(ext)s", url]
+    """Télécharge la vidéo en 1080p max. YouTube bloque les serveurs : on passe par les cookies d'un compte jetable
+    (secret YT_COOKIES) et deno pour le défi JS. Testé le 17/12/2026 depuis GitHub Actions : OK sans proxy."""
+    cmd = ["yt-dlp", "-q", "--no-warnings", "--no-playlist", "-f", "bv*[height<=1080]+ba/b", "--merge-output-format", "mp4",
+           "-o", f"{dossier}/src.%(ext)s", url]
+    ck = os.environ.get("YT_COOKIES")
+    if ck:
+        open(f"{dossier}/cookies.txt", "w").write(ck.strip() + "\n"); cmd[1:1] = ["--cookies", f"{dossier}/cookies.txt"]
     r = subprocess.run(cmd, capture_output=True, text=True)
     f = glob.glob(f"{dossier}/src.mp4")
-    if r.returncode or not f: raise RuntimeError("yt-dlp : " + (r.stderr.strip().splitlines() or ["échec"])[-1][:300])
+    if r.returncode or not f:
+        err = (r.stderr.strip().splitlines() or ["échec"])[-1][:300]
+        raise RuntimeError("yt-dlp : " + err)
     return f[0]
 
 
@@ -63,7 +70,10 @@ def main():
             faits, res = produire_video(vid, x, c); statut = "produit" if faits else "sans_action"; err = None
         except Exception as e:
             faits, res, statut, err = [], {}, "erreur", str(e)[:300]; print("ERREUR :", err)
-            if "yt-dlp" in err: bot.say(f"⚠️ SPORT : téléchargement YouTube bloqué pour « {x['titre']} »\n{err}")
+            if "yt-dlp" in err:
+                cookies = "Sign in" in err or "cookies" in err
+                bot.say("⚠️ SPORT : les cookies YouTube ont expiré. Réexporte-les (compte jetable) et mets à jour le secret YT_COOKIES." if cookies
+                        else f"⚠️ SPORT : téléchargement YouTube raté pour « {x['titre']} »\n{err}")
         if faits:
             C.commit(f"production: {len(faits)} posts", ["posts"])
             def ajout(d): d.setdefault("posts", []).extend(faits)

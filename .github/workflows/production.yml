@@ -18,10 +18,12 @@ jobs:
       - name: Outils
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q -U yt-dlp pillow numpy
+          pip install -q -U "yt-dlp[default]" pillow numpy
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; echo "$HOME/.deno/bin" >> $GITHUB_PATH
       - name: Production
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           VIDEO: ${{ inputs.video }}
