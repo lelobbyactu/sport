@@ -1,0 +1,25 @@
+{
+ "debut": 4.485,
+ "fin": 4.53,
+ "impact": 4.518,
+ "replays": [],
+ "reaction": [
+  4.53,
+  4.552
+ ],
+ "type": "dunk",
+ "joueur": "Victor Wembanyama",
+ "note": 8.5,
+ "titre": "WEMBY EN VOL VERS LE CERCLE",
+ "mot": "EN VOL",
+ "legende": "Victor Wembanyama servi sur un plateau en transition conclut avec autorité. Qui peut aller le chercher à cette altitude ?",
+ "fr": true,
+ "note_eff": 9.5,
+ "affine": {
+  "impact": null,
+  "direct": null,
+  "replay": null,
+  "reaction": null,
+  "visible": false
+ }
+}
