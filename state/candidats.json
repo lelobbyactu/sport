@@ -592,7 +592,7 @@
    "live": false
   },
   "1spaRRJSMa0": {
-   "statut": "nouveau",
+   "statut": "erreur",
    "vu_utc": "2026-12-17T06:19:22Z",
    "titre": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 16, 2026",
    "publie": "2026-12-17T05:33:24+00:00",
@@ -605,7 +605,9 @@
    "duree_s": 1066,
    "live": false,
    "buzz_reddit": 0,
-   "note": 3.87
+   "note": 3.87,
+   "erreur": "Expecting ',' delimiter: line 5 column 18 (char 99)",
+   "actions": []
   }
  },
  "chaines": {
