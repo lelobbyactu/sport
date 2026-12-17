@@ -71,8 +71,8 @@ def analyser(url, n=None):
     out = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()))
     fr = [n.lower() for n in c.get("joueurs_fr", [])]
     for a in out.get("actions", []):
-        propre(a); j = (a.get("joueur") or "").lower()
-        a["fr"] = any(n in j or j in n for n in fr if j and len(j) > 3)
+        propre(a); nom = (a.get("joueur") or "").lower()
+        a["fr"] = any(n in nom or nom in n for n in fr if len(nom) > 3)
         a["note_eff"] = min(10.0, float(a.get("note", 0)) + (c.get("bonus_fr_action", 1.0) if a["fr"] else 0))
     out["actions"] = sorted(out.get("actions", []), key=lambda a: -a["note_eff"])
     out["tokens"] = j.get("usageMetadata", {}).get("totalTokenCount")
