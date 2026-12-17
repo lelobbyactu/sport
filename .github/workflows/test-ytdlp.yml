@@ -1,13 +1,13 @@
-# Test : contournements du blocage YouTube depuis GitHub Actions (à lancer à la main).
+# Test : téléchargement d'extraits YouTube avec cookies (compte jetable) + deno, sur GitHub Actions.
 name: test-ytdlp
 on:
   workflow_dispatch:
     inputs:
       id: {description: "ID YouTube", required: true, default: "hbsKKP82kXg"}
 jobs:
-  clients:
+  cookies:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     strategy: {fail-fast: false, matrix: {reseau: ["direct", "warp"]}}
     steps:
       - uses: actions/checkout@v4
@@ -17,28 +17,12 @@ jobs:
           if [ "${{ matrix.reseau }}" = warp ]; then bash scripts/warp.sh; fi
           sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q -U "yt-dlp[default]"
           curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; echo "$HOME/.deno/bin" >> $GITHUB_PATH
-      - name: Clients YouTube
-        env: {ID: "${{ inputs.id }}"}
+      - name: Téléchargement avec cookies
+        env: {ID: "${{ inputs.id }}", YT_COOKIES: "${{ secrets.YT_COOKIES }}"}
         run: |
+          printf '%s\n' "$YT_COOKIES" > cookies.txt
+          echo "cookies: $(grep -c . cookies.txt) lignes, entête: $(head -1 cookies.txt | cut -c1-30)"
           P=""; [ "${{ matrix.reseau }}" = warp ] && P="--proxy socks5://127.0.0.1:40000"
-          for C in tv tv_simply web_embedded mweb web_safari android_vr ios; do
-            rm -f c.mp4
-            yt-dlp $P -q --no-warnings --extractor-args "youtube:player_client=$C" -f "b[height<=1080]/bv*+ba" --download-sections "*60-70" -o c.mp4 "https://www.youtube.com/watch?v=$ID" 2>&1 | tail -1 | cut -c1-120
-            [ -s c.mp4 ] && echo "RESULTAT ${{ matrix.reseau }} $C OK $(stat -c %s c.mp4)" || echo "RESULTAT ${{ matrix.reseau }} $C ECHEC"
-          done
-  services:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Instances Cobalt et Invidious publiques
-        env: {ID: "${{ inputs.id }}"}
-        run: |
-          curl -s -m 20 https://instances.cobalt.best/api/instances.json -o cob.json || true
-          for H in $(python3 -c "import json;d=json.load(open('cob.json'));print(' '.join(i['api'] for i in d if i.get('online') and (i.get('services') or {}).get('youtube')) )" 2>/dev/null | tr ' ' '\n' | head -8); do
-            r=$(curl -s -m 30 -X POST "https://$H/" -H "Accept: application/json" -H "Content-Type: application/json" -d "{\"url\":\"https://www.youtube.com/watch?v=$ID\",\"videoQuality\":\"1080\"}")
-            echo "RESULTAT COBALT $H $(echo "$r" | cut -c1-160)"
-          done
-          curl -s -m 20 "https://api.invidious.io/instances.json?sort_by=health" -o inv.json || echo "liste invidious indisponible"
-          for H in $(python3 -c "import json;print(' '.join(i[0] for i in json.load(open('inv.json')) if i[1].get('api') and i[1].get('type')=='https')[:8])" 2>/dev/null); do
-            code=$(curl -s -L -m 40 -o i.mp4 -w "%{http_code}" "https://$H/latest_version?id=$ID&itag=18&local=true"); echo "RESULTAT INVIDIOUS $H http=$code taille=$(stat -c %s i.mp4 2>/dev/null)"
-          done
+          yt-dlp $P --cookies cookies.txt --no-playlist -f "bv*[height<=1080]+ba/b" --download-sections "*60-80" --force-keyframes-at-cuts -o c.mp4 "https://www.youtube.com/watch?v=$ID" 2>&1 | grep -E "ERROR|WARNING: \[youtube\] .*(cookies|rotat)|Destination|Merging" | cut -c1-200
+          [ -s c.mp4 ] && echo "RESULTAT ${{ matrix.reseau }} OK $(ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 c.mp4 | tr '\n' ' ') $(stat -c %s c.mp4)" || echo "RESULTAT ${{ matrix.reseau }} ECHEC"
+          rm -f cookies.txt
