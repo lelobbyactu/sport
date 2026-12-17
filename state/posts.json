@@ -34,7 +34,9 @@
     "chaine": "@NBA"
    },
    "cree_utc": "2026-12-17T06:24:55Z",
-   "expires_utc": "2026-12-18T12:24:55Z"
+   "expires_utc": "2026-12-18T12:24:55Z",
+   "telegram_msg": 3,
+   "envoi_utc": "2026-12-17T08:13:15Z"
   },
   {
    "id": "0002-17_12_2026-Sport",
