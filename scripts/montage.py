@@ -59,7 +59,7 @@ def plan_direct(src, action):
     f = min(apres[0] - 0.05 if apres else imp + 1.5, imp + 1.5)
     if imp - d < 1.5: d = imp - 1.5                        # toujours de quoi voir l'action se lancer
     if f - imp < 0.4: f = imp + 0.4
-    return d, f, cs
+    return max(0.0, d), f, cs
 
 
 # ---------- titre (DA : Unbounded ExtraBold, blanc, 1 mot surligné vert menthe, texte noir dans le surlignage) ----------

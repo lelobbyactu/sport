@@ -16,12 +16,12 @@ TYPES = ["dunk", "alley-oop", "contre", "trois_points", "crossover", "panier_dec
 
 PROMPT = """Tu es monteur vidéo pour « Le Lobby SPORT », un compte Instagram/TikTok français qui publie des edits courts (10-15 s) d'UNE action de sport, très soignés (ralentis, flashs, noir et blanc).
 
-Regarde ce résumé de match et choisis les {n} actions les plus spectaculaires (celles qu'un fan partagerait). Pour chacune donne, en SECONDES depuis le début de la vidéo (nombre décimal, ex. 83.5) :
+Regarde ce résumé de match et choisis les {n} actions les plus spectaculaires (celles qu'un fan partagerait). Pour chacune donne les temps depuis le début de la vidéo au format TEXTE "MM:SS.d" (ex. "01:23.5" pour 1 min 23,5 s ; toujours avec les deux-points) :
 - "debut" : début de l'action en direct (2-4 s avant l'impact, quand l'action se lance) ;
 - "fin" : fin de l'action en direct, avant la coupe vers un autre plan ;
 - "impact" : l'instant précis du geste (ballon qui touche le cercle sur un dunk, main sur le ballon pour un contre, lâcher du tir pour un 3 pts, changement d'appui pour un crossover) ;
-- "replays" : liste de [debut, fin] des ralentis/autres angles de CETTE action s'ils existent dans la vidéo, sinon [] ;
-- "reaction" : [debut, fin] d'un gros plan du joueur ou du banc juste après, sinon null ;
+- "replays" : liste de ["MM:SS.d", "MM:SS.d"] des ralentis/autres angles de CETTE action s'ils existent dans la vidéo, sinon [] ;
+- "reaction" : ["MM:SS.d", "MM:SS.d"] d'un gros plan du joueur ou du banc juste après, sinon null ;
 - "type" : un de {types} ;
 - "joueur" : nom usuel en France (ex. « Wemby », « LeBron ») ;
 - "note" : spectacle sur 10 (10 = action de l'année) ;
