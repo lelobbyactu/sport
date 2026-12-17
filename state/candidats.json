@@ -485,7 +485,7 @@
    "note": 1.53
   },
   "C32hiBVURPY": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-17T04:21:45Z",
    "titre": "SPURS at RAPTORS | FULL GAME HIGHLIGHTS | December 16, 2026",
    "publie": "2026-12-17T03:30:11+00:00",
@@ -498,7 +498,22 @@
    "duree_s": 907,
    "live": false,
    "buzz_reddit": 0,
-   "note": 2.55
+   "note": 2.55,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "dunk",
+     "joueur": "Stephon Castle",
+     "note": 9.0,
+     "impact": 462.2
+    },
+    {
+     "type": "alley-oop",
+     "joueur": "Scottie Barnes",
+     "note": 8.5,
+     "impact": 237.5
+    }
+   ]
   },
   "LFfFkrwKpYg": {
    "statut": "nouveau",
