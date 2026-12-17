@@ -534,7 +534,7 @@
    "note": 2.22
   },
   "lnmsF1ehrUc": {
-   "statut": "nouveau",
+   "statut": "erreur",
    "vu_utc": "2026-12-17T04:21:45Z",
    "titre": "Highlights: SPURS WIN SIXTH STRAIGHT WITH ROAD VICTORY IN TORONTO",
    "publie": "2026-12-17T03:47:02+00:00",
@@ -547,7 +547,9 @@
    "duree_s": 105,
    "live": false,
    "buzz_reddit": 0,
-   "note": 3.77
+   "note": 3.77,
+   "erreur": "yt-dlp : ERROR: [youtube] lnmsF1ehrUc: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  ht",
+   "actions": []
   },
   "fVa_IpcG0ng": {
    "statut": "nouveau",
