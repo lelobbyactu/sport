@@ -66,9 +66,10 @@ def image_titre(titre, mot, hauteur, fond=True, path=None):
     d = ImageDraw.Draw(img)
     cibles = {w.strip(".,!?«»").upper() for w in (mot or "").split()}
     mots = [(w, w.strip(".,!?«»").upper() in cibles) for w in titre.upper().split()]
-    for taille in (92, 84, 76, 68, 60):
+    for taille in (92, 84, 76, 68, 60, 54, 48, 42):
         font = ImageFont.truetype(FONT, taille); ls = lignes(mots, font, W - 140)
-        if len(ls) * taille * 0.98 < hauteur - 150: break
+        larg = max(font.getlength(" ".join(w for w, _ in l)) for l in ls)      # aucun mot ne doit dépasser
+        if len(ls) * taille * 1.1 < hauteur - 150 and larg <= W - 140: break
     pas = int(taille * 1.1); y = (hauteur - len(ls) * pas) // 2 + (10 if fond else -20)
     esp = font.getlength(" "); bb = font.getbbox("A")        # haut/bas réels des capitales
     for ligne in ls:
