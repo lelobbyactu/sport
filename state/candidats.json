@@ -263,12 +263,12 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=FFaCmIC0_IE",
-   "vues": 311,
+   "vues": 312,
    "likes": 1,
    "duree_s": 358,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.11
+   "note": 0.99
   },
   "m7IAGUAg8UM": {
    "statut": "ecarte",
@@ -380,12 +380,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=9arHN5LJmqk",
-   "vues": 43728,
-   "likes": 558,
+   "vues": 43974,
+   "likes": 559,
    "duree_s": 919,
    "live": false,
    "buzz_reddit": 0,
-   "note": 0.83
+   "note": 0.84
   },
   "4UguZeBTmZ0": {
    "statut": "nouveau",
@@ -396,12 +396,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=4UguZeBTmZ0",
-   "vues": 111043,
-   "likes": 800,
+   "vues": 111855,
+   "likes": 801,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.09
+   "note": 1.11
   },
   "62z9oaf2LtE": {
    "statut": "erreur",
@@ -430,12 +430,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=61HFtGpPtgo",
-   "vues": 123514,
-   "likes": 1048,
+   "vues": 124225,
+   "likes": 1053,
    "duree_s": 950,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.14
+   "note": 1.15
   },
   "1bL-rn-Is6E": {
    "statut": "erreur",
@@ -513,12 +513,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=ko6YdO43sBI",
-   "vues": 103065,
-   "likes": 1185,
+   "vues": 103913,
+   "likes": 1191,
    "duree_s": 1026,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.08
+   "note": 1.09
   },
   "C32hiBVURPY": {
    "statut": "produit",
@@ -609,12 +609,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=fVa_IpcG0ng",
-   "vues": 185283,
-   "likes": 1384,
+   "vues": 187557,
+   "likes": 1394,
    "duree_s": 1071,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.34
+   "note": 1.36
   },
   "H2zNinyI-ak": {
    "statut": "ecarte",
@@ -773,6 +773,20 @@
    "vues": 71,
    "likes": 4,
    "duree_s": 21,
+   "live": false
+  },
+  "ChKNwINAPTE": {
+   "statut": "ecarte",
+   "vu_utc": "2026-12-18T18:51:04Z",
+   "titre": "Le Prince de Paris face à l'éternel David Holston 👀 #basketball #edit",
+   "publie": "2026-12-18T18:03:38+00:00",
+   "chaine": "@LNBofficiel",
+   "sport": "basket",
+   "poids": 1.2,
+   "url": "https://www.youtube.com/watch?v=ChKNwINAPTE",
+   "vues": 354,
+   "likes": 13,
+   "duree_s": 24,
    "live": false
   }
  },
