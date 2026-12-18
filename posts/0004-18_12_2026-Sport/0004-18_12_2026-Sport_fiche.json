@@ -1,0 +1,36 @@
+{
+ "id": "0004-18_12_2026-Sport",
+ "status": "a_valider",
+ "titre": "JOKIC ENVOIE BRAZILE SUR ORBITE",
+ "legende": "La passe lobée lumineuse de Nikola Jokic pour le rookie Trevon Brazile qui écrase tout sur son passage. Ce duo fait déjà des étincelles, vous validez la connexion ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 1012.5,
+  "fin": 1017.5,
+  "impact": 1015.5,
+  "replays": [],
+  "reaction": [
+   1017.5,
+   1020.0
+  ],
+  "type": "alley-oop",
+  "joueur": "Trevon Brazile",
+  "note": 8.5,
+  "titre": "JOKIC ENVOIE BRAZILE SUR ORBITE",
+  "mot": "SUR ORBITE",
+  "legende": "La passe lobée lumineuse de Nikola Jokic pour le rookie Trevon Brazile qui écrase tout sur son passage. Ce duo fait déjà des étincelles, vous validez la connexion ?"
+ },
+ "montage": {
+  "duree": 0.9,
+  "impact_affine": 1015.5,
+  "segments": 3,
+  "format": "bande"
+ },
+ "source": {
+  "id": "Afk2edhAvBk",
+  "titre": "HAWKS at NUGGETS | FULL GAME HIGHLIGHTS | December 17, 2026",
+  "url": "https://www.youtube.com/watch?v=Afk2edhAvBk",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-18T07:25:11Z",
+ "expires_utc": "2026-12-19T13:25:11Z"
+}

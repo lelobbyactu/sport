@@ -1,0 +1,36 @@
+{
+ "id": "0005-18_12_2026-Sport",
+ "status": "a_valider",
+ "titre": "BRAZILE CLAC UN REVERSE MONSTRUEUX",
+ "legende": "En contre-attaque, Trevon Brazile s'envole en toute décontraction pour un dunk arrière tout en puissance. Le rookie a-t-il sa place au Slam Dunk Contest ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 118.0,
+  "fin": 123.0,
+  "impact": 120.8,
+  "replays": [],
+  "reaction": [
+   121.2,
+   124.0
+  ],
+  "type": "dunk",
+  "joueur": "Trevon Brazile",
+  "note": 8.0,
+  "titre": "BRAZILE CLAC UN REVERSE MONSTRUEUX",
+  "mot": "MONSTRUEUX",
+  "legende": "En contre-attaque, Trevon Brazile s'envole en toute décontraction pour un dunk arrière tout en puissance. Le rookie a-t-il sa place au Slam Dunk Contest ?"
+ },
+ "montage": {
+  "duree": 11.7,
+  "impact_affine": 121.35,
+  "segments": 3,
+  "format": "bande"
+ },
+ "source": {
+  "id": "Afk2edhAvBk",
+  "titre": "HAWKS at NUGGETS | FULL GAME HIGHLIGHTS | December 17, 2026",
+  "url": "https://www.youtube.com/watch?v=Afk2edhAvBk",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-18T07:27:09Z",
+ "expires_utc": "2026-12-19T13:27:09Z"
+}
