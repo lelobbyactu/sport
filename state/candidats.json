@@ -665,7 +665,7 @@
    "note": 3.06
   },
   "cIuKr3mjvdw": {
-   "statut": "nouveau",
+   "statut": "erreur",
    "vu_utc": "2026-12-18T03:49:54Z",
    "titre": "MAVERICKS at 76ERS | FULL GAME HIGHLIGHTS | December 17, 2026",
    "publie": "2026-12-18T02:50:29+00:00",
@@ -678,7 +678,9 @@
    "duree_s": 1037,
    "live": false,
    "buzz_reddit": 0,
-   "note": 5.53
+   "note": 5.53,
+   "erreur": "Expecting ',' delimiter: line 5 column 18 (char 93)",
+   "actions": []
   },
   "Afk2edhAvBk": {
    "statut": "nouveau",
