@@ -1,0 +1,17 @@
+# Liste les comptes connectés au compte Zernio du SPORT (identifiants seulement, pas de secret affiché).
+name: zernio-comptes
+on: workflow_dispatch
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}"}
+        run: |
+          code=$(curl -s -o r.json -w "%{http_code}" -H "Authorization: Bearer $(echo "$ZERNIO_API_KEY" | tr -d '[:space:]')" https://zernio.com/api/v1/accounts)
+          echo "HTTP $code"
+          python3 -c "
+          import json
+          d=json.load(open('r.json'))
+          for a in d.get('accounts',d if isinstance(d,list) else []):
+              print('COMPTE', a.get('platform'), a.get('username') or a.get('displayName'), a.get('_id') or a.get('id'))
+          " || head -c 300 r.json
