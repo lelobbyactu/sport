@@ -649,7 +649,7 @@
    "actions": []
   },
   "CoR4XSjEI_8": {
-   "statut": "nouveau",
+   "statut": "erreur",
    "vu_utc": "2026-12-18T03:49:54Z",
    "titre": "TRAIL BLAZERS at PACERS | FULL GAME HIGHLIGHTS | December 17, 2026",
    "publie": "2026-12-18T03:00:48+00:00",
@@ -662,7 +662,9 @@
    "duree_s": 910,
    "live": false,
    "buzz_reddit": 0,
-   "note": 2.91
+   "note": 2.91,
+   "erreur": "'list' object has no attribute 'get'",
+   "actions": []
   },
   "cIuKr3mjvdw": {
    "statut": "erreur",
