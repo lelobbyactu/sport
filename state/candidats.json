@@ -380,12 +380,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=9arHN5LJmqk",
-   "vues": 38224,
-   "likes": 516,
+   "vues": 38984,
+   "likes": 517,
    "duree_s": 919,
    "live": false,
    "buzz_reddit": 0,
-   "note": 0.83
+   "note": 0.81
   },
   "4UguZeBTmZ0": {
    "statut": "nouveau",
@@ -396,12 +396,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=4UguZeBTmZ0",
-   "vues": 95026,
-   "likes": 737,
+   "vues": 96803,
+   "likes": 746,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.09
+   "note": 1.04
   },
   "62z9oaf2LtE": {
    "statut": "erreur",
@@ -430,12 +430,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=61HFtGpPtgo",
-   "vues": 111545,
-   "likes": 997,
+   "vues": 113440,
+   "likes": 1003,
    "duree_s": 950,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.15
+   "note": 1.1
   },
   "1bL-rn-Is6E": {
    "statut": "erreur",
@@ -464,12 +464,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=28dD2byA4sk",
-   "vues": 148005,
-   "likes": 1028,
+   "vues": 152154,
+   "likes": 1047,
    "duree_s": 1042,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.31
+   "note": 1.24
   },
   "YR0w7tu3xV4": {
    "statut": "nouveau",
@@ -480,12 +480,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=YR0w7tu3xV4",
-   "vues": 209534,
-   "likes": 1759,
+   "vues": 214886,
+   "likes": 1781,
    "duree_s": 994,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.48
+   "note": 1.4
   },
   "ko6YdO43sBI": {
    "statut": "nouveau",
@@ -496,12 +496,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=ko6YdO43sBI",
-   "vues": 83051,
-   "likes": 1089,
+   "vues": 84959,
+   "likes": 1101,
    "duree_s": 1026,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.06
+   "note": 1.01
   },
   "C32hiBVURPY": {
    "statut": "produit",
@@ -543,12 +543,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=LFfFkrwKpYg",
-   "vues": 173577,
-   "likes": 1455,
+   "vues": 176622,
+   "likes": 1464,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.37
+   "note": 1.3
   },
   "lnmsF1ehrUc": {
    "statut": "erreur",
@@ -577,12 +577,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=fVa_IpcG0ng",
-   "vues": 139496,
-   "likes": 1233,
+   "vues": 144588,
+   "likes": 1251,
    "duree_s": 1071,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.29
+   "note": 1.23
   },
   "H2zNinyI-ak": {
    "statut": "ecarte",
@@ -647,6 +647,38 @@
    "note": 3.02,
    "erreur": null,
    "actions": []
+  },
+  "CoR4XSjEI_8": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-18T03:49:54Z",
+   "titre": "TRAIL BLAZERS at PACERS | FULL GAME HIGHLIGHTS | December 17, 2026",
+   "publie": "2026-12-18T03:00:48+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=CoR4XSjEI_8",
+   "vues": 8964,
+   "likes": 227,
+   "duree_s": 910,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 2.53
+  },
+  "cIuKr3mjvdw": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-18T03:49:54Z",
+   "titre": "MAVERICKS at 76ERS | FULL GAME HIGHLIGHTS | December 17, 2026",
+   "publie": "2026-12-18T02:50:29+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=cIuKr3mjvdw",
+   "vues": 89996,
+   "likes": 2078,
+   "duree_s": 1037,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 5.05
   }
  },
  "chaines": {
