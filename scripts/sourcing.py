@@ -4,7 +4,8 @@
 1. Nouvelles vidéos des chaînes suivies : flux RSS YouTube (gratuit, sans clé).
 2. Vues, likes, durée : API YouTube Data, videos.list (1 unité pour 50 vidéos ; quota 10 000/jour).
 3. Buzz : titres du top Reddit du jour (r/nba…) ; une vidéo qui parle du même joueur ou de la même équipe gagne des points.
-4. Note sans IA = vitesse de vues (vues/heure, rapportée à la médiane de la chaîne) × poids de la chaîne × bonus Reddit.
+4. Note sans IA = vitesse de vues (vues/heure, rapportée à la médiane de la chaîne) × poids de la chaîne × bonus Reddit
+   × bonus FR (équipe d'un joueur français ou joueur français cité dans le titre : config.json equipes_fr / joueurs_fr).
 
 Sortie : state/candidats.json {"videos": {id: {...}}, "chaines": {handle: channel_id}}.
 Secret : YOUTUBE_API_KEY (facultatif : sans lui, note = fraîcheur seule).
@@ -78,6 +79,14 @@ def noms(t):
     return {w.lower() for w in re.findall(r"[A-Z][A-Za-zÀ-ÿ'\-]{3,}", t or "")} - MOTS_VIDES
 
 
+def bonus_fr(titre, c):
+    """Ligne édito : public FR. Bonus si le titre cite un joueur français ou une équipe où il en joue (config.json)."""
+    t = (titre or "").lower()
+    b = [v for k, v in c.get("equipes_fr", {}).items() if re.search(rf"\b{re.escape(k.lower())}\b", t)]
+    b += [c.get("bonus_joueur_fr_titre", 1.5) for n in c.get("joueurs_fr", []) if n.lower().split()[-1] in t]
+    return max(b + [1.0])
+
+
 def maj(data):
     c = C.cfg()
     vids, cache, t = data.setdefault("videos", {}), data.setdefault("chaines", {}), C.now()
@@ -109,12 +118,13 @@ def maj(data):
         rel = vitesse(x) / med if KEY else 1.0
         n = noms(x["titre"]); r = sum(math.log10(10 + s) for tt, s in buzz if n & noms(tt))
         x["buzz_reddit"] = round(r, 1)
+        x["bonus_fr"] = bonus_fr(x["titre"], c)
         age = (t - C.parse(x["publie"])).total_seconds() / 3600
-        x["note"] = round(x["poids"] * (1 + math.log2(1 + rel)) * (1 + 0.15 * r) * (1 if age < 18 else 0.6), 2)
+        x["note"] = round(x["poids"] * (1 + math.log2(1 + rel)) * (1 + 0.15 * r) * (1 if age < 18 else 0.6) * x["bonus_fr"], 2)
     # ménage : 7 jours
     for k in [k for k, x in vids.items() if (t - C.parse(x["publie"])).days > 7]: vids.pop(k)
     top = sorted((x for x in vids.values() if x["statut"] == "nouveau"), key=lambda x: -x.get("note", 0))[:8]
-    for x in top: print(f"{x.get('note', 0):5}  {x.get('vues', '?'):>8} vues  reddit {x.get('buzz_reddit', 0):4}  {x['titre']}")
+    for x in top: print(f"{x.get('note', 0):5}  {x.get('vues', '?'):>8} vues  FR x{x.get('bonus_fr', 1)}  reddit {x.get('buzz_reddit', 0):4}  {x['titre']}")
     return len(frais)
 
 

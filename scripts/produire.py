@@ -6,9 +6,9 @@ Pour les meilleures vidéos du sourcing : Gemini choisit les actions -> yt-dlp t
 
   produire.py [--n 2] [--video ID_YOUTUBE]
 """
-import argparse, datetime as dt, glob, json, os, subprocess, sys, tempfile
+import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C, analyse, montage, bot
+import common as C, analyse, montage, bot, controle
 
 
 def telecharger(url, dossier):
@@ -31,39 +31,142 @@ def prochain_numero(posts):
     return max([int(p["id"][:4]) for p in posts] + [0]) + 1
 
 
-def produire_video(vid, x, c):
+def statut_initial(c):
+    """a_juger si le juge Claude est branché (config juge.actif), sinon directement à Alix comme avant."""
+    return "a_juger" if c.get("juge", {}).get("actif") else "a_valider"
+
+
+def legende(a, c):
+    """Légende Gemini + hashtags de base + hashtag d'un joueur SEULEMENT s'il est dans l'action (consigne L2)."""
+    tags = [c.get("hashtags", "")]
+    qui = f"{a.get('joueur', '')} {a.get('titre', '')}".lower()
+    tags += [t for k, t in c.get("hashtags_joueurs", {}).items() if k.lower() in qui]
+    return f"{a.get('legende', '').strip()}\n\n{' '.join(t for t in tags if t)}".strip()
+
+
+def planches(src, a, out, meta, pid):
+    """Images pour le juge Claude : l'edit (12 vues) et la source autour de l'action (24 vues, temps d'origine)."""
+    base = f"{C.ROOT}/posts/{pid}/{pid}"
+    try:
+        controle.planche_edit(out, meta, f"{base}_planche.jpg")
+        controle.planche_source(src, a, f"{base}_source.jpg")
+    except Exception as e: print("planche ratée :", e)
+
+
+def rejet_auto(vid, a, raison):
+    """Garde-fou : l'action n'est ni montée ni montrée. Gardée dans state/juge.json pour que le juge en tire des consignes."""
+    print(f"  REJET AUTO ({raison}) : {a.get('titre')}")
+    def f(d):
+        d.setdefault("rejets_auto", []).append({"video": vid, "titre": a.get("titre"), "type": a.get("type"),
+                                                "impact": a.get("impact"), "raison": raison, "date": C.iso(C.now())})
+        d["rejets_auto"] = d["rejets_auto"][-50:]
+    C.transact(C.JUGE, f, f"production: rejet auto {vid}")
+
+
+def produire_video(vid, x, c, apercu=None):
     print(f"\n== {x['titre']} ({x['url']})")
     res = analyse.analyser(x["url"])
-    actions = [a for a in res["actions"] if float(a.get("note", 0)) >= c["note_min_action"]][: c["actions_par_video"]]
+    actions = [a for a in res["actions"] if a.get("note_eff", float(a.get("note", 0))) >= c["note_min_action"]][: c["actions_par_video"]]
     print(f"Gemini : {len(res['actions'])} actions, {len(actions)} retenues ({res.get('tokens')} tokens)")
     if not actions: return [], res
     tmp = tempfile.mkdtemp(prefix="dl_"); src = telecharger(x["url"], tmp)
-    faits = []
+    dsrc = controle.duree(src); faits = []
     for a in actions:
+        pb = controle.action_ok(a, dsrc)                  # garde-fou gratuit AVANT la 2e passe Gemini (économise le quota)
+        if pb: rejet_auto(vid, a, pb); continue
+        a = analyse.affiner(src, a, dsrc)                 # 2e passe Gemini : impact, plan, replay, cadrage précis
+        if a.get("visible") is False: rejet_auto(vid, a, "geste final pas visible (2e passe Gemini)"); continue
+        pb = controle.action_ok(a, dsrc)
+        if pb: rejet_auto(vid, a, pb); continue
+        if apercu:
+            out = f"{apercu}/{vid}_{a['type']}_{a['impact']:.0f}.mp4"
+            try: print("  aperçu :", out, montage.monter(src, a, out))
+            except Exception as e: print("montage raté :", e)
+            json.dump(a, open(out.replace(".mp4", ".json"), "w"), ensure_ascii=False, indent=1)
+            continue
         n = prochain_numero(C.load(C.POSTS, {"posts": []})["posts"]) + len(faits)
         pid = f"{n:04d}-{C.now().astimezone(C.PARIS):%d_%m_%Y}-Sport"
         os.makedirs(f"{C.ROOT}/posts/{pid}", exist_ok=True)
         out = f"{C.ROOT}/posts/{pid}/{pid}.mp4"
         try: meta = montage.monter(src, a, out)
         except Exception as e: print("montage raté :", e); continue
-        leg = f"{a.get('legende', '').strip()}\n\n{c.get('hashtags', '')}".strip()
-        post = {"id": pid, "status": "a_valider", "titre": a["titre"], "legende": leg, "action": a, "montage": meta,
-                "source": {"id": vid, "titre": x["titre"], "url": x["url"], "chaine": x["chaine"]},
+        pb = controle.video_ok(out)
+        if pb:
+            shutil.rmtree(f"{C.ROOT}/posts/{pid}", ignore_errors=True); rejet_auto(vid, a, " ; ".join(pb)); continue
+        planches(src, a, out, meta, pid)
+        post = {"id": pid, "status": statut_initial(c), "titre": a["titre"], "legende": legende(a, c), "action": a,
+                "montage": meta, "source": {"id": vid, "titre": x["titre"], "url": x["url"], "chaine": x["chaine"]},
                 "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
         json.dump(post, open(f"{C.ROOT}/posts/{pid}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
         faits.append(post); print(f"  -> {pid} : {a['type']} {a.get('joueur')} {a.get('note')}/10 ({meta['duree']} s)")
     return faits, res
 
 
+# ---------- V2 demandée par le juge Claude (aucun appel Gemini : le juge donne les corrections) ----------
+CHAMPS_V2 = ("titre", "mot", "legende", "impact", "direct_force", "replay", "reaction", "centre", "options")
+
+
+def appliquer_v2(action, cons):
+    a = {**action}
+    for k in CHAMPS_V2:
+        if cons.get(k) is not None: a[k] = cons[k]
+    if cons.get("replay") is False: a["replay"] = None
+    if cons.get("reaction") is False: a["reaction"] = None
+    return a
+
+
+def produire_v2(c):
+    posts = [p for p in C.load(C.POSTS, {"posts": []})["posts"] if p["status"] == "v2_demandee"]
+    if not posts: return print("aucune V2 demandée")
+    sources = {}
+    for x in posts:
+        pid, cons = x["id"], x.get("consignes_v2") or {}
+        print(f"\n== V2 {pid} : {cons.get('raison', '')}")
+        try:
+            if x["source"]["id"] not in sources:
+                sources[x["source"]["id"]] = telecharger(x["source"]["url"], tempfile.mkdtemp(prefix="dl_"))
+            src = sources[x["source"]["id"]]
+            a = appliquer_v2(x["action"], cons)
+            pb = controle.action_ok(a, controle.duree(src))
+            out = f"{C.ROOT}/posts/{pid}/{pid}.mp4"
+            if not pb:
+                meta = montage.monter(src, a, out); pb = "; ".join(controle.video_ok(out)) or None
+        except Exception as e: pb = f"V2 ratée : {str(e)[:200]}"
+        if pb:
+            print("  V2 rejetée :", pb)
+            C.transact(C.POSTS, lambda d: next(p for p in d["posts"] if p["id"] == pid).update(status="rejete", rejet=pb),
+                       f"production: V2 {pid} rejetée")
+            continue
+        planches(src, a, out, meta, pid)
+        champs = {"status": "a_valider", "v2": True, "action": a, "montage": meta, "titre": a["titre"],
+                  "legende": cons.get("legende_complete") or (legende(a, c) if cons.get("legende") else x["legende"]),
+                  "telegram_msg": None, "cree_utc": C.iso(C.now()),
+                  "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
+        fiche = {**x, **champs}
+        json.dump(fiche, open(f"{C.ROOT}/posts/{pid}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
+        C.commit(f"production: V2 {pid}", ["posts"])
+        C.transact(C.POSTS, lambda d: next(p for p in d["posts"] if p["id"] == pid).update(champs), f"production: V2 {pid} prête")
+        print(f"  -> V2 {pid} prête ({meta['duree']} s)")
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--n", type=int); ap.add_argument("--video")
+    ap.add_argument("--v2", action="store_true", help="remonte les posts dont le juge a demandé une V2, puis les envoie")
+    ap.add_argument("--apercu", help="dossier : monte la vidéo --video sans rien publier ni enregistrer (test de réglages)")
     o = ap.parse_args(); c = C.cfg()
+    if o.v2:
+        produire_v2(c); return bot.envoyer()
     vids = C.load(C.CANDIDATS, {"videos": {}})["videos"]
+    if o.apercu:
+        os.makedirs(o.apercu, exist_ok=True)
+        x = vids.get(o.video) or {"titre": o.video, "url": f"https://www.youtube.com/watch?v={o.video}", "chaine": "manuel"}
+        return produire_video(o.video, x, c, apercu=o.apercu)
     if o.video:
         todo = [(o.video, vids.get(o.video) or {"titre": o.video, "url": f"https://www.youtube.com/watch?v={o.video}", "chaine": "manuel"})]
     else:
         todo = sorted(((k, v) for k, v in vids.items() if v["statut"] == "nouveau" and "note" in v), key=lambda kv: -kv[1]["note"])
         todo = todo[: o.n or c["videos_par_session"]]
+    if not o.video: produire_v2(c)                      # V2 en attente (si juge.yml ne les a pas déjà faites)
     if not todo: return print("rien à produire")
     for vid, x in todo:
         try:
@@ -77,7 +180,7 @@ def main():
         if faits:
             C.commit(f"production: {len(faits)} posts", ["posts"])
             def ajout(d): d.setdefault("posts", []).extend(faits)
-            C.transact(C.POSTS, ajout, f"production: +{len(faits)} à valider")
+            C.transact(C.POSTS, ajout, f"production: +{len(faits)} {statut_initial(c)}")
         if vid in vids:
             def marque(d):
                 if vid in d.get("videos", {}):
