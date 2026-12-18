@@ -1,0 +1,36 @@
+{
+ "id": "0008-18_12_2026-Sport",
+ "status": "a_valider",
+ "titre": "RISACHER S'ENVOLE SUR CE CAVIAR",
+ "legende": "Kyrie Irving attire la défense et dépose une merveille de passe pour Zaccharie Risacher qui claque un alley-oop limpide. Cette connexion est-elle déjà imparable ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 5.59,
+  "fin": 6.04,
+  "impact": 6.02,
+  "replays": [],
+  "reaction": [
+   6.04,
+   6.07
+  ],
+  "type": "alley-oop",
+  "joueur": "Zaccharie Risacher",
+  "note": 8.0,
+  "titre": "RISACHER S'ENVOLE SUR CE CAVIAR",
+  "mot": "S'ENVOLE",
+  "legende": "Kyrie Irving attire la défense et dépose une merveille de passe pour Zaccharie Risacher qui claque un alley-oop limpide. Cette connexion est-elle déjà imparable ?"
+ },
+ "montage": {
+  "duree": 5.63,
+  "impact_affine": 6.62,
+  "segments": 3,
+  "format": "bande"
+ },
+ "source": {
+  "id": "LFfFkrwKpYg",
+  "titre": "MAVERICKS at NETS | FULL GAME HIGHLIGHTS | December 16, 2026",
+  "url": "https://www.youtube.com/watch?v=LFfFkrwKpYg",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-18T17:54:36Z",
+ "expires_utc": "2026-12-19T23:54:36Z"
+}
