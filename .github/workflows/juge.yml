@@ -20,7 +20,10 @@ jobs:
         with: {ref: main, fetch-depth: 0}
       - name: Décisions du juge
         id: juge
-        run: python3 scripts/juge.py relever
+        run: |
+          # avant la fusion de la PR du juge, main n'a pas encore scripts/juge.py : rien à faire
+          if [ ! -f scripts/juge.py ]; then echo "juge pas encore sur main"; echo "v2=non" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 scripts/juge.py relever
       - name: Outils (seulement s'il y a une V2)
         if: steps.juge.outputs.v2 == 'oui'
         run: |
@@ -35,6 +38,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/produire.py --v2
       - name: Envoi Telegram de ce qui est validé par le juge
+        if: hashFiles('scripts/juge.py') != ''
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
