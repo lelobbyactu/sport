@@ -472,7 +472,7 @@
    "note": 1.27
   },
   "YR0w7tu3xV4": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-17T04:21:45Z",
    "titre": "HEAT at GRIZZLIES | FULL GAME HIGHLIGHTS | December 16, 2026",
    "publie": "2026-12-17T03:44:56+00:00",
@@ -485,7 +485,22 @@
    "duree_s": 994,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.41
+   "note": 1.41,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "alley-oop",
+     "joueur": "Giannis",
+     "note": 8.5,
+     "impact": 493.2
+    },
+    {
+     "type": "contre",
+     "joueur": "Zach Edey",
+     "note": 8.5,
+     "impact": 884.8
+    }
+   ]
   },
   "ko6YdO43sBI": {
    "statut": "nouveau",
