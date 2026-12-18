@@ -1,0 +1,33 @@
+{
+ "id": "0006-18_12_2026-Sport",
+ "status": "a_valider",
+ "titre": "GIANNIS S'ENVOLE AU-DESSUS DE TOUT LE MONDE",
+ "legende": "Giannis Antetokounmpo sanctionne avec un reverse alley-oop monumental en pleine course. Qui peut stopper un tel monstre physique ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 490.5,
+  "fin": 495.5,
+  "impact": 493.2,
+  "replays": [],
+  "reaction": null,
+  "type": "alley-oop",
+  "joueur": "Giannis",
+  "note": 8.5,
+  "titre": "GIANNIS S'ENVOLE AU-DESSUS DE TOUT LE MONDE",
+  "mot": "S'ENVOLE",
+  "legende": "Giannis Antetokounmpo sanctionne avec un reverse alley-oop monumental en pleine course. Qui peut stopper un tel monstre physique ?"
+ },
+ "montage": {
+  "duree": 10.87,
+  "impact_affine": 493.2,
+  "segments": 3,
+  "format": "bande"
+ },
+ "source": {
+  "id": "YR0w7tu3xV4",
+  "titre": "HEAT at GRIZZLIES | FULL GAME HIGHLIGHTS | December 16, 2026",
+  "url": "https://www.youtube.com/watch?v=YR0w7tu3xV4",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-18T13:15:52Z",
+ "expires_utc": "2026-12-19T19:15:52Z"
+}

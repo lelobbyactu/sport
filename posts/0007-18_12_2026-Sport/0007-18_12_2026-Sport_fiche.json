@@ -1,0 +1,33 @@
+{
+ "id": "0007-18_12_2026-Sport",
+ "status": "a_valider",
+ "titre": "ZACH EDEY MONTE LE MUR DÉFENSIF",
+ "legende": "Le pivot géant des Grizzlies repousse Bam Adebayo au cercle dans le money-time. Le contre du match ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 881.5,
+  "fin": 887.0,
+  "impact": 884.8,
+  "replays": [],
+  "reaction": null,
+  "type": "contre",
+  "joueur": "Zach Edey",
+  "note": 8.5,
+  "titre": "ZACH EDEY MONTE LE MUR DÉFENSIF",
+  "mot": "LE MUR",
+  "legende": "Le pivot géant des Grizzlies repousse Bam Adebayo au cercle dans le money-time. Le contre du match ?"
+ },
+ "montage": {
+  "duree": 11.87,
+  "impact_affine": 884.75,
+  "segments": 4,
+  "format": "bande"
+ },
+ "source": {
+  "id": "YR0w7tu3xV4",
+  "titre": "HEAT at GRIZZLIES | FULL GAME HIGHLIGHTS | December 16, 2026",
+  "url": "https://www.youtube.com/watch?v=YR0w7tu3xV4",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-18T13:18:02Z",
+ "expires_utc": "2026-12-19T19:18:02Z"
+}
