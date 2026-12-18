@@ -683,7 +683,7 @@
    "actions": []
   },
   "Afk2edhAvBk": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-18T04:51:03Z",
    "titre": "HAWKS at NUGGETS | FULL GAME HIGHLIGHTS | December 17, 2026",
    "publie": "2026-12-18T04:39:47+00:00",
@@ -696,7 +696,22 @@
    "duree_s": 1014,
    "live": false,
    "buzz_reddit": 0,
-   "note": 3.32
+   "note": 3.32,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "alley-oop",
+     "joueur": "Trevon Brazile",
+     "note": 8.5,
+     "impact": 1015.5
+    },
+    {
+     "type": "dunk",
+     "joueur": "Trevon Brazile",
+     "note": 8.0,
+     "impact": 120.8
+    }
+   ]
   },
   "aRH7DeqXhnE": {
    "statut": "ecarte",
