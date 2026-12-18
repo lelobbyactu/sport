@@ -263,12 +263,12 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=FFaCmIC0_IE",
-   "vues": 311,
+   "vues": 312,
    "likes": 1,
    "duree_s": 358,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.23
+   "note": 1.11
   },
   "m7IAGUAg8UM": {
    "statut": "ecarte",
@@ -380,8 +380,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=9arHN5LJmqk",
-   "vues": 43154,
-   "likes": 550,
+   "vues": 43473,
+   "likes": 557,
    "duree_s": 919,
    "live": false,
    "buzz_reddit": 0,
@@ -396,12 +396,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=4UguZeBTmZ0",
-   "vues": 109943,
-   "likes": 791,
+   "vues": 110359,
+   "likes": 798,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.07
+   "note": 1.08
   },
   "62z9oaf2LtE": {
    "statut": "erreur",
@@ -430,12 +430,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=61HFtGpPtgo",
-   "vues": 122392,
-   "likes": 1039,
+   "vues": 122849,
+   "likes": 1043,
    "duree_s": 950,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.11
+   "note": 1.12
   },
   "1bL-rn-Is6E": {
    "statut": "erreur",
@@ -464,12 +464,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=28dD2byA4sk",
-   "vues": 185098,
-   "likes": 1138,
+   "vues": 186932,
+   "likes": 1145,
    "duree_s": 1042,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.3
+   "note": 1.32
   },
   "YR0w7tu3xV4": {
    "statut": "produit",
@@ -511,12 +511,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=ko6YdO43sBI",
-   "vues": 101327,
-   "likes": 1175,
+   "vues": 102352,
+   "likes": 1177,
    "duree_s": 1026,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.05
+   "note": 1.06
   },
   "C32hiBVURPY": {
    "statut": "produit",
@@ -558,12 +558,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=LFfFkrwKpYg",
-   "vues": 189079,
-   "likes": 1505,
+   "vues": 189266,
+   "likes": 1510,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.31
+   "note": 1.32
   },
   "lnmsF1ehrUc": {
    "statut": "erreur",
@@ -592,12 +592,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=fVa_IpcG0ng",
-   "vues": 180941,
-   "likes": 1363,
+   "vues": 183458,
+   "likes": 1374,
    "duree_s": 1071,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.3
+   "note": 1.32
   },
   "H2zNinyI-ak": {
    "statut": "ecarte",
@@ -742,6 +742,20 @@
    "vues": 8316,
    "likes": 260,
    "duree_s": 1905,
+   "live": false
+  },
+  "VZknUxfVUSI": {
+   "statut": "ecarte",
+   "vu_utc": "2026-12-18T16:41:28Z",
+   "titre": "Le crack vous donne rendez-vous le 2 janvier au All Star Game 2027 👀💥",
+   "publie": "2026-12-18T16:32:36+00:00",
+   "chaine": "@LNBofficiel",
+   "sport": "basket",
+   "poids": 1.2,
+   "url": "https://www.youtube.com/watch?v=VZknUxfVUSI",
+   "vues": 71,
+   "likes": 4,
+   "duree_s": 21,
    "live": false
   }
  },
