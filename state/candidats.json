@@ -552,7 +552,7 @@
    ]
   },
   "LFfFkrwKpYg": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-17T04:21:45Z",
    "titre": "MAVERICKS at NETS | FULL GAME HIGHLIGHTS | December 16, 2026",
    "publie": "2026-12-17T03:28:36+00:00",
@@ -565,7 +565,22 @@
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.34
+   "note": 1.34,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "dunk",
+     "joueur": "Julius Randle",
+     "note": 8.5,
+     "impact": 10.07
+    },
+    {
+     "type": "alley-oop",
+     "joueur": "Zaccharie Risacher",
+     "note": 8.0,
+     "impact": 6.02
+    }
+   ]
   },
   "lnmsF1ehrUc": {
    "statut": "erreur",
