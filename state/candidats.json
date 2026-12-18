@@ -380,12 +380,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=9arHN5LJmqk",
-   "vues": 38984,
-   "likes": 517,
+   "vues": 39787,
+   "likes": 520,
    "duree_s": 919,
    "live": false,
    "buzz_reddit": 0,
-   "note": 0.81
+   "note": 0.79
   },
   "4UguZeBTmZ0": {
    "statut": "nouveau",
@@ -396,12 +396,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=4UguZeBTmZ0",
-   "vues": 96803,
-   "likes": 746,
+   "vues": 98852,
+   "likes": 749,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.04
+   "note": 1.01
   },
   "62z9oaf2LtE": {
    "statut": "erreur",
@@ -430,12 +430,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=61HFtGpPtgo",
-   "vues": 113440,
-   "likes": 1003,
+   "vues": 115133,
+   "likes": 1004,
    "duree_s": 950,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.1
+   "note": 1.06
   },
   "1bL-rn-Is6E": {
    "statut": "erreur",
@@ -464,12 +464,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=28dD2byA4sk",
-   "vues": 152154,
-   "likes": 1047,
+   "vues": 156847,
+   "likes": 1058,
    "duree_s": 1042,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.24
+   "note": 1.2
   },
   "YR0w7tu3xV4": {
    "statut": "nouveau",
@@ -480,12 +480,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=YR0w7tu3xV4",
-   "vues": 214886,
-   "likes": 1781,
+   "vues": 220951,
+   "likes": 1805,
    "duree_s": 994,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.4
+   "note": 1.36
   },
   "ko6YdO43sBI": {
    "statut": "nouveau",
@@ -496,12 +496,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=ko6YdO43sBI",
-   "vues": 84959,
-   "likes": 1101,
+   "vues": 87257,
+   "likes": 1114,
    "duree_s": 1026,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.01
+   "note": 0.98
   },
   "C32hiBVURPY": {
    "statut": "produit",
@@ -543,12 +543,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=LFfFkrwKpYg",
-   "vues": 176622,
-   "likes": 1464,
+   "vues": 180204,
+   "likes": 1471,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.3
+   "note": 1.26
   },
   "lnmsF1ehrUc": {
    "statut": "erreur",
@@ -577,12 +577,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=fVa_IpcG0ng",
-   "vues": 144588,
-   "likes": 1251,
+   "vues": 150596,
+   "likes": 1269,
    "duree_s": 1071,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.23
+   "note": 1.2
   },
   "H2zNinyI-ak": {
    "statut": "ecarte",
@@ -657,12 +657,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=CoR4XSjEI_8",
-   "vues": 8964,
-   "likes": 227,
+   "vues": 16086,
+   "likes": 424,
    "duree_s": 910,
    "live": false,
    "buzz_reddit": 0,
-   "note": 2.53
+   "note": 2.26
   },
   "cIuKr3mjvdw": {
    "statut": "nouveau",
@@ -673,12 +673,42 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=cIuKr3mjvdw",
-   "vues": 89996,
-   "likes": 2078,
+   "vues": 165194,
+   "likes": 3676,
    "duree_s": 1037,
    "live": false,
    "buzz_reddit": 0,
-   "note": 5.05
+   "note": 4.82
+  },
+  "Afk2edhAvBk": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-18T04:51:03Z",
+   "titre": "HAWKS at NUGGETS | FULL GAME HIGHLIGHTS | December 17, 2026",
+   "publie": "2026-12-18T04:39:47+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=Afk2edhAvBk",
+   "vues": 3417,
+   "likes": 88,
+   "duree_s": 1014,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 2.07
+  },
+  "aRH7DeqXhnE": {
+   "statut": "ecarte",
+   "vu_utc": "2026-12-18T04:51:03Z",
+   "titre": "EXTENDED: MAVERICKS at 76ERS | FULL GAME HIGHLIGHTS | December 17, 2026",
+   "publie": "2026-12-18T03:54:08+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=aRH7DeqXhnE",
+   "vues": 8316,
+   "likes": 260,
+   "duree_s": 1905,
+   "live": false
   }
  },
  "chaines": {
