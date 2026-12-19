@@ -1465,7 +1465,7 @@
   },
   {
    "id": "0016-19_12_2026-Sport",
-   "status": "v2_demandee",
+   "status": "a_valider",
    "titre": "WEMBY FERME L'ACCÈS AU CERCLE",
    "legende": "Matas Buzelis voulait monter au poster, mais Victor Wembanyama le stoppe net au sommet. Est-il déjà le défenseur le plus terrifiant de la NBA ?\n\n#NBA #basket #Wemby",
    "action": {
@@ -1481,10 +1481,34 @@
     "mot": "FERME",
     "legende": "Matas Buzelis voulait monter au poster, mais Victor Wembanyama le stoppe net au sommet. Est-il déjà le défenseur le plus terrifiant de la NBA ?",
     "fr": true,
-    "note_eff": 10.0
+    "note_eff": 10.0,
+    "centre": [
+     [
+      1.0,
+      0.4
+     ],
+     [
+      2.0,
+      0.25
+     ],
+     [
+      3.2,
+      0.2
+     ],
+     [
+      4.7,
+      0.25
+     ]
+    ],
+    "options": {
+     "ralenti": true,
+     "ralenti_nb": true,
+     "arret_image": true,
+     "reaction": false
+    }
    },
    "montage": {
-    "duree": 8.9,
+    "duree": 7.1,
     "impact": 3.2,
     "direct": [
      1.03,
@@ -1505,11 +1529,6 @@
       "freeze",
       3.2,
       3.2
-     ],
-     [
-      "reaction",
-      4.7,
-      6.5
      ]
     ],
     "format": "bande"
@@ -1520,8 +1539,8 @@
     "url": "https://www.youtube.com/watch?v=S8e19jKQRhU",
     "chaine": "@spurs"
    },
-   "cree_utc": "2026-12-19T13:21:05Z",
-   "expires_utc": "2026-12-20T19:21:05Z",
+   "cree_utc": "2026-12-19T17:57:36Z",
+   "expires_utc": "2026-12-20T23:57:36Z",
    "juge": {
     "verdict": "v2",
     "raison": "Contre de Wemby sur Buzelis lisible en direct, mais le ralenti coupe l'action au bord gauche et la réaction est un plan large de transition.",
@@ -1555,7 +1574,9 @@
      "arret_image": true,
      "reaction": false
     }
-   }
+   },
+   "v2": true,
+   "telegram_msg": null
   },
   {
    "id": "0017-19_12_2026-Sport",
