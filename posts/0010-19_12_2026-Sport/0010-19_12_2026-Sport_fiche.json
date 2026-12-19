@@ -1,12 +1,12 @@
 {
  "id": "0010-19_12_2026-Sport",
- "status": "a_juger",
- "titre": "JONATHAN KUMINGA S'ENVOLE AU PLAFOND",
+ "status": "a_valider",
+ "titre": "JONATHAN KUMINGA DÉCOLLE SUR L'ALLEY-OOP",
  "legende": "Bones Hyland dépose une offrande parfaite et Jonathan Kuminga détruit l'arceau avec autorité. Est-ce le plus beau dunk de la soirée ?\n\n#NBA #basket",
  "action": {
   "debut": 238.9,
   "fin": 245.2,
-  "impact": 242.4,
+  "impact": 242.3,
   "replays": [
    [
     254.5,
@@ -14,14 +14,14 @@
    ]
   ],
   "reaction": [
-   245.4,
-   251.5
+   246.2,
+   248.2
   ],
   "type": "alley-oop",
   "joueur": "Jonathan Kuminga",
   "note": 9.0,
-  "titre": "JONATHAN KUMINGA S'ENVOLE AU PLAFOND",
-  "mot": "S'ENVOLE",
+  "titre": "JONATHAN KUMINGA DÉCOLLE SUR L'ALLEY-OOP",
+  "mot": "DÉCOLLE",
   "legende": "Bones Hyland dépose une offrande parfaite et Jonathan Kuminga détruit l'arceau avec autorité. Est-ce le plus beau dunk de la soirée ?",
   "fr": false,
   "note_eff": 9.0,
@@ -43,11 +43,7 @@
    "visible": true
   },
   "impact_gemini": 243.1,
-  "replay": [
-   251.7,
-   258.9,
-   256.2
-  ],
+  "replay": null,
   "centre": [
    [
     239.0,
@@ -169,27 +165,27 @@
   "visible": true
  },
  "montage": {
-  "duree": 9.9,
-  "impact": 242.4,
+  "duree": 8.7,
+  "impact": 242.3,
   "direct": [
    238.99,
-   243.9
+   242.7
   ],
   "segments": [
    [
     "direct",
     238.99,
-    243.9
+    242.7
    ],
    [
     "replay",
-    255.3,
-    256.8
+    241.4,
+    242.9
    ],
    [
     "reaction",
-    245.4,
-    247.4
+    246.2,
+    248.2
    ]
   ],
   "format": "bande"
@@ -200,6 +196,25 @@
   "url": "https://www.youtube.com/watch?v=Rw7leM81txk",
   "chaine": "@NBA"
  },
- "cree_utc": "2026-12-19T06:54:42Z",
- "expires_utc": "2026-12-20T12:54:42Z"
+ "cree_utc": "2026-12-19T11:38:32Z",
+ "expires_utc": "2026-12-20T17:38:32Z",
+ "juge": {
+  "verdict": "v2",
+  "raison": "Le replay vient d'une caméra derrière le panier, très loin, les joueurs sont minuscules ; on ralentit plutôt le direct et on corrige un titre bancal.",
+  "date": "2026-12-19T11:36:18Z",
+  "decision": "20261219-084138.json"
+ },
+ "consignes_v2": {
+  "raison": "Replay de loin inutilisable remplacé par le ralenti du direct, réaction resserrée, titre corrigé.",
+  "titre": "JONATHAN KUMINGA DÉCOLLE SUR L'ALLEY-OOP",
+  "mot": "DÉCOLLE",
+  "impact": 242.3,
+  "replay": false,
+  "reaction": [
+   246.2,
+   248.2
+  ]
+ },
+ "v2": true,
+ "telegram_msg": null
 }
