@@ -1129,7 +1129,7 @@
    ]
   },
   "S8e19jKQRhU": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-19T04:43:16Z",
    "titre": "HIGHLIGHTS: San Antonio Spurs vs Chicago Bulls",
    "publie": "2026-12-19T04:03:25+00:00",
@@ -1143,7 +1143,22 @@
    "live": false,
    "buzz_reddit": 0,
    "note": 5.69,
-   "bonus_fr": 1.5
+   "bonus_fr": 1.5,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "alley-oop",
+     "joueur": "Victor Wembanyama",
+     "note": 9.5,
+     "impact": 33.4
+    },
+    {
+     "type": "contre",
+     "joueur": "Victor Wembanyama",
+     "note": 9.0,
+     "impact": 3.2
+    }
+   ]
   },
   "-MzT5dwN-NY": {
    "statut": "nouveau",
