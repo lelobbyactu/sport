@@ -1550,6 +1550,386 @@
      "reaction": false
     }
    }
+  },
+  {
+   "id": "0017-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "LE CONTRE DÉCISIF AU BUZZER",
+   "legende": "Kyshawn George surgit pour bâcher Jalen Brunson et offrir la victoire aux Wizards dans les ultimes secondes. Le clutch play de la nuit ?\n\n#NBA #basket",
+   "action": {
+    "debut": 891.0,
+    "fin": 905.7,
+    "impact": 898.0,
+    "replays": [
+     [
+      918.0,
+      922.0
+     ],
+     [
+      947.5,
+      955.5
+     ]
+    ],
+    "reaction": [
+     905.9,
+     910.5
+    ],
+    "type": "contre",
+    "joueur": "Kyshawn George",
+    "note": 9.5,
+    "titre": "LE CONTRE DÉCISIF AU BUZZER",
+    "mot": "DÉCISIF",
+    "legende": "Kyshawn George surgit pour bâcher Jalen Brunson et offrir la victoire aux Wizards dans les ultimes secondes. Le clutch play de la nuit ?",
+    "fr": false,
+    "note_eff": 9.5,
+    "affine": {
+     "impact": 898.0,
+     "direct": [
+      891.0,
+      905.7
+     ],
+     "replay": null,
+     "reaction": [
+      905.9,
+      910.5
+     ],
+     "visible": true
+    },
+    "impact_gemini": 898.4,
+    "centre": [
+     [
+      891.0,
+      0.25
+     ],
+     [
+      891.5,
+      0.25
+     ],
+     [
+      892.0,
+      0.25
+     ],
+     [
+      892.5,
+      0.25
+     ],
+     [
+      893.0,
+      0.25
+     ],
+     [
+      893.5,
+      0.24
+     ],
+     [
+      894.0,
+      0.24
+     ],
+     [
+      894.5,
+      0.24
+     ],
+     [
+      895.0,
+      0.24
+     ],
+     [
+      895.5,
+      0.4
+     ],
+     [
+      896.0,
+      0.53
+     ],
+     [
+      896.5,
+      0.54
+     ],
+     [
+      897.0,
+      0.63
+     ],
+     [
+      897.5,
+      0.66
+     ],
+     [
+      898.0,
+      0.67
+     ],
+     [
+      898.5,
+      0.45
+     ],
+     [
+      899.0,
+      0.45
+     ],
+     [
+      899.5,
+      0.45
+     ],
+     [
+      900.0,
+      0.45
+     ],
+     [
+      900.5,
+      0.45
+     ],
+     [
+      901.0,
+      0.45
+     ],
+     [
+      901.5,
+      0.45
+     ],
+     [
+      902.0,
+      0.45
+     ],
+     [
+      902.5,
+      0.45
+     ],
+     [
+      903.0,
+      0.45
+     ],
+     [
+      903.5,
+      0.45
+     ],
+     [
+      904.0,
+      0.45
+     ],
+     [
+      904.5,
+      0.45
+     ],
+     [
+      905.0,
+      0.45
+     ],
+     [
+      905.5,
+      0.45
+     ]
+    ],
+    "visible": true
+   },
+   "montage": {
+    "duree": 10.9,
+    "impact": 898.0,
+    "direct": [
+     894.0,
+     899.5
+    ],
+    "segments": [
+     [
+      "direct",
+      894.0,
+      899.5
+     ],
+     [
+      "replay",
+      897.1,
+      898.6
+     ],
+     [
+      "freeze",
+      898.0,
+      898.0
+     ],
+     [
+      "reaction",
+      905.9,
+      907.9
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "IjUpicKKg2U",
+    "titre": "KNICKS at WIZARDS | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=IjUpicKKg2U",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T17:51:28Z",
+   "expires_utc": "2026-12-20T23:51:28Z"
+  },
+  {
+   "id": "0018-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "ALEX SARR DÉTRUIT LE CERCLE",
+   "legende": "Servi sur un plateau par Trae Young, le Français Alex Sarr sanctionne avec un énorme dunk à deux mains. Jusqu'où peut-il monter ?\n\n#NBA #basket",
+   "action": {
+    "debut": 727.9,
+    "fin": 739.0,
+    "impact": 731.7,
+    "replays": [],
+    "reaction": [
+     739.2,
+     740.7
+    ],
+    "type": "alley-oop",
+    "joueur": "Alex Sarr",
+    "note": 8.5,
+    "titre": "ALEX SARR DÉTRUIT LE CERCLE",
+    "mot": "DÉTRUIT",
+    "legende": "Servi sur un plateau par Trae Young, le Français Alex Sarr sanctionne avec un énorme dunk à deux mains. Jusqu'où peut-il monter ?",
+    "fr": true,
+    "note_eff": 9.5,
+    "affine": {
+     "impact": 731.7,
+     "direct": [
+      727.9,
+      739.0
+     ],
+     "replay": null,
+     "reaction": [
+      739.2,
+      740.7
+     ],
+     "visible": true
+    },
+    "impact_gemini": 733.2,
+    "centre": [
+     [
+      727.9,
+      0.33
+     ],
+     [
+      728.5,
+      0.38
+     ],
+     [
+      729.0,
+      0.36
+     ],
+     [
+      729.5,
+      0.35
+     ],
+     [
+      730.0,
+      0.36
+     ],
+     [
+      730.5,
+      0.44
+     ],
+     [
+      731.0,
+      0.55
+     ],
+     [
+      731.5,
+      0.65
+     ],
+     [
+      731.7,
+      0.65
+     ],
+     [
+      732.0,
+      0.65
+     ],
+     [
+      732.5,
+      0.62
+     ],
+     [
+      733.0,
+      0.56
+     ],
+     [
+      733.5,
+      0.43
+     ],
+     [
+      734.0,
+      0.3
+     ],
+     [
+      734.5,
+      0.26
+     ],
+     [
+      735.0,
+      0.28
+     ],
+     [
+      735.5,
+      0.33
+     ],
+     [
+      736.0,
+      0.43
+     ],
+     [
+      736.5,
+      0.53
+     ],
+     [
+      737.0,
+      0.5
+     ],
+     [
+      737.5,
+      0.55
+     ],
+     [
+      738.0,
+      0.7
+     ],
+     [
+      738.5,
+      0.6
+     ],
+     [
+      739.0,
+      0.35
+     ]
+    ],
+    "visible": true
+   },
+   "montage": {
+    "duree": 9.83,
+    "impact": 731.7,
+    "direct": [
+     727.81,
+     733.2
+    ],
+    "segments": [
+     [
+      "direct",
+      727.81,
+      733.2
+     ],
+     [
+      "replay",
+      730.8,
+      732.3
+     ],
+     [
+      "reaction",
+      739.2,
+      740.7
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "IjUpicKKg2U",
+    "titre": "KNICKS at WIZARDS | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=IjUpicKKg2U",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T17:54:17Z",
+   "expires_utc": "2026-12-20T23:54:17Z"
   }
  ]
 }
