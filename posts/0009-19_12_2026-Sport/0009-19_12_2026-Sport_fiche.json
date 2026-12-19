@@ -1,0 +1,151 @@
+{
+ "id": "0009-19_12_2026-Sport",
+ "status": "a_juger",
+ "titre": "RUDY GOBERT ÉCRASE TOUT AVEC LA FAUTE",
+ "legende": "Rudy Gobert servi sur un plateau ne tremble pas et claque un énorme dunk avec la faute en bonus. Qui peut stopper le géant français dans la peinture ?\n\n#NBA #basket",
+ "action": {
+  "debut": 807.0,
+  "fin": 815.9,
+  "impact": 812.5,
+  "replays": [],
+  "reaction": [
+   816.0,
+   817.5
+  ],
+  "type": "dunk",
+  "joueur": "Rudy Gobert",
+  "note": 8.5,
+  "titre": "RUDY GOBERT ÉCRASE TOUT AVEC LA FAUTE",
+  "mot": "ÉCRASE",
+  "legende": "Rudy Gobert servi sur un plateau ne tremble pas et claque un énorme dunk avec la faute en bonus. Qui peut stopper le géant français dans la peinture ?",
+  "fr": true,
+  "note_eff": 9.5,
+  "affine": {
+   "impact": 812.5,
+   "direct": [
+    807.0,
+    815.9
+   ],
+   "replay": null,
+   "reaction": [
+    816.0,
+    817.5
+   ],
+   "visible": true
+  },
+  "impact_gemini": 813.8,
+  "centre": [
+   [
+    807.0,
+    0.91
+   ],
+   [
+    807.5,
+    0.88
+   ],
+   [
+    808.0,
+    0.65
+   ],
+   [
+    808.5,
+    0.5
+   ],
+   [
+    809.0,
+    0.75
+   ],
+   [
+    809.5,
+    0.8
+   ],
+   [
+    810.0,
+    0.68
+   ],
+   [
+    810.5,
+    0.58
+   ],
+   [
+    811.0,
+    0.52
+   ],
+   [
+    811.5,
+    0.42
+   ],
+   [
+    812.0,
+    0.45
+   ],
+   [
+    812.5,
+    0.41
+   ],
+   [
+    813.0,
+    0.41
+   ],
+   [
+    813.5,
+    0.43
+   ],
+   [
+    814.0,
+    0.55
+   ],
+   [
+    814.5,
+    0.62
+   ],
+   [
+    815.0,
+    0.63
+   ],
+   [
+    815.5,
+    0.63
+   ],
+   [
+    815.9,
+    0.66
+   ]
+  ],
+  "visible": true
+ },
+ "montage": {
+  "duree": 9.8,
+  "impact": 812.5,
+  "direct": [
+   808.69,
+   814.0
+  ],
+  "segments": [
+   [
+    "direct",
+    808.69,
+    814.0
+   ],
+   [
+    "replay",
+    811.6,
+    813.1
+   ],
+   [
+    "reaction",
+    816.0,
+    817.5
+   ]
+  ],
+  "format": "bande"
+ },
+ "source": {
+  "id": "Rw7leM81txk",
+  "titre": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 18, 2026",
+  "url": "https://www.youtube.com/watch?v=Rw7leM81txk",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-19T06:52:18Z",
+ "expires_utc": "2026-12-20T12:52:18Z"
+}

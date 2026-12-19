@@ -1,0 +1,205 @@
+{
+ "id": "0010-19_12_2026-Sport",
+ "status": "a_juger",
+ "titre": "JONATHAN KUMINGA S'ENVOLE AU PLAFOND",
+ "legende": "Bones Hyland dépose une offrande parfaite et Jonathan Kuminga détruit l'arceau avec autorité. Est-ce le plus beau dunk de la soirée ?\n\n#NBA #basket",
+ "action": {
+  "debut": 238.9,
+  "fin": 245.2,
+  "impact": 242.4,
+  "replays": [
+   [
+    254.5,
+    258.0
+   ]
+  ],
+  "reaction": [
+   245.4,
+   251.5
+  ],
+  "type": "alley-oop",
+  "joueur": "Jonathan Kuminga",
+  "note": 9.0,
+  "titre": "JONATHAN KUMINGA S'ENVOLE AU PLAFOND",
+  "mot": "S'ENVOLE",
+  "legende": "Bones Hyland dépose une offrande parfaite et Jonathan Kuminga détruit l'arceau avec autorité. Est-ce le plus beau dunk de la soirée ?",
+  "fr": false,
+  "note_eff": 9.0,
+  "affine": {
+   "impact": 242.4,
+   "direct": [
+    238.9,
+    245.2
+   ],
+   "replay": {
+    "debut": 251.7,
+    "fin": 258.9,
+    "impact": 256.2
+   },
+   "reaction": [
+    245.4,
+    251.5
+   ],
+   "visible": true
+  },
+  "impact_gemini": 243.1,
+  "replay": [
+   251.7,
+   258.9,
+   256.2
+  ],
+  "centre": [
+   [
+    239.0,
+    0.18
+   ],
+   [
+    239.5,
+    0.35
+   ],
+   [
+    240.0,
+    0.38
+   ],
+   [
+    240.5,
+    0.35
+   ],
+   [
+    241.0,
+    0.2
+   ],
+   [
+    241.5,
+    0.5
+   ],
+   [
+    242.0,
+    0.62
+   ],
+   [
+    242.4,
+    0.65
+   ],
+   [
+    242.5,
+    0.65
+   ],
+   [
+    243.0,
+    0.64
+   ],
+   [
+    243.5,
+    0.63
+   ],
+   [
+    244.0,
+    0.55
+   ],
+   [
+    244.5,
+    0.45
+   ],
+   [
+    245.0,
+    0.32
+   ],
+   [
+    252.0,
+    0.38
+   ],
+   [
+    252.5,
+    0.39
+   ],
+   [
+    253.0,
+    0.43
+   ],
+   [
+    253.5,
+    0.45
+   ],
+   [
+    254.0,
+    0.46
+   ],
+   [
+    254.5,
+    0.47
+   ],
+   [
+    255.0,
+    0.48
+   ],
+   [
+    255.5,
+    0.52
+   ],
+   [
+    256.0,
+    0.52
+   ],
+   [
+    256.2,
+    0.52
+   ],
+   [
+    256.5,
+    0.52
+   ],
+   [
+    257.0,
+    0.52
+   ],
+   [
+    257.5,
+    0.52
+   ],
+   [
+    258.0,
+    0.4
+   ],
+   [
+    258.5,
+    0.4
+   ]
+  ],
+  "visible": true
+ },
+ "montage": {
+  "duree": 9.9,
+  "impact": 242.4,
+  "direct": [
+   238.99,
+   243.9
+  ],
+  "segments": [
+   [
+    "direct",
+    238.99,
+    243.9
+   ],
+   [
+    "replay",
+    255.3,
+    256.8
+   ],
+   [
+    "reaction",
+    245.4,
+    247.4
+   ]
+  ],
+  "format": "bande"
+ },
+ "source": {
+  "id": "Rw7leM81txk",
+  "titre": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 18, 2026",
+  "url": "https://www.youtube.com/watch?v=Rw7leM81txk",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-19T06:54:42Z",
+ "expires_utc": "2026-12-20T12:54:42Z"
+}
