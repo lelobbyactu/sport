@@ -1,0 +1,148 @@
+{
+ "id": "0019-19_12_2026-Sport",
+ "status": "a_juger",
+ "titre": "GIANNIS ÉCRASE TOUT SUR SON PASSAGE",
+ "legende": "Giannis Antetokounmpo s'impose au rebond offensif et pulvérise le cercle en pivotant. Qui peut vraiment stopper le Greek Freak lancé vers l'arceau ?\n\n#NBA #basket",
+ "action": {
+  "debut": 602.0,
+  "fin": 611.0,
+  "impact": 607.7,
+  "replays": [],
+  "reaction": [
+   609.3,
+   611.0
+  ],
+  "type": "dunk",
+  "joueur": "Giannis",
+  "note": 8.5,
+  "titre": "GIANNIS ÉCRASE TOUT SUR SON PASSAGE",
+  "mot": "ÉCRASE",
+  "legende": "Giannis Antetokounmpo s'impose au rebond offensif et pulvérise le cercle en pivotant. Qui peut vraiment stopper le Greek Freak lancé vers l'arceau ?",
+  "fr": false,
+  "note_eff": 8.5,
+  "affine": {
+   "impact": 607.7,
+   "direct": [
+    602.0,
+    611.0
+   ],
+   "replay": null,
+   "reaction": null,
+   "visible": true
+  },
+  "impact_gemini": 608.1,
+  "centre": [
+   [
+    602.0,
+    0.5
+   ],
+   [
+    602.5,
+    0.35
+   ],
+   [
+    603.0,
+    0.35
+   ],
+   [
+    603.5,
+    0.35
+   ],
+   [
+    604.0,
+    0.35
+   ],
+   [
+    604.5,
+    0.35
+   ],
+   [
+    605.0,
+    0.34
+   ],
+   [
+    605.5,
+    0.32
+   ],
+   [
+    606.0,
+    0.3
+   ],
+   [
+    606.5,
+    0.3
+   ],
+   [
+    607.0,
+    0.29
+   ],
+   [
+    607.5,
+    0.28
+   ],
+   [
+    608.0,
+    0.28
+   ],
+   [
+    608.5,
+    0.31
+   ],
+   [
+    609.0,
+    0.38
+   ],
+   [
+    609.5,
+    0.45
+   ],
+   [
+    610.0,
+    0.42
+   ],
+   [
+    610.5,
+    0.4
+   ],
+   [
+    611.0,
+    0.39
+   ]
+  ],
+  "visible": true
+ },
+ "montage": {
+  "duree": 8.97,
+  "impact": 607.7,
+  "direct": [
+   604.9,
+   609.2
+  ],
+  "segments": [
+   [
+    "direct",
+    604.9,
+    609.2
+   ],
+   [
+    "replay",
+    606.8,
+    608.3
+   ],
+   [
+    "reaction",
+    609.3,
+    611.0
+   ]
+  ],
+  "format": "bande"
+ },
+ "source": {
+  "id": "tHjn2MHZifU",
+  "titre": "CLIPPERS at HEAT | FULL GAME HIGHLIGHTS | December 18, 2026",
+  "url": "https://www.youtube.com/watch?v=tHjn2MHZifU",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-19T17:59:24Z",
+ "expires_utc": "2026-12-20T23:59:24Z"
+}
