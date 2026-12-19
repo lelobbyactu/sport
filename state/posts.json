@@ -302,7 +302,7 @@
   },
   {
    "id": "0009-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "a_valider",
    "titre": "RUDY GOBERT ÉCRASE TOUT AVEC LA FAUTE",
    "legende": "Rudy Gobert servi sur un plateau ne tremble pas et claque un énorme dunk avec la faute en bonus. Qui peut stopper le géant français dans la peinture ?\n\n#NBA #basket",
    "action": {
@@ -449,11 +449,17 @@
     "chaine": "@NBA"
    },
    "cree_utc": "2026-12-19T06:52:18Z",
-   "expires_utc": "2026-12-20T12:52:18Z"
+   "expires_utc": "2026-12-20T12:52:18Z",
+   "juge": {
+    "verdict": "ok",
+    "raison": "Dunk de Gobert bien visible au cercle, ralenti centré, gros plan de Gobert juste après, titre juste.",
+    "date": "2026-12-19T11:36:18Z",
+    "decision": "20261219-084138.json"
+   }
   },
   {
    "id": "0010-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "v2_demandee",
    "titre": "JONATHAN KUMINGA S'ENVOLE AU PLAFOND",
    "legende": "Bones Hyland dépose une offrande parfaite et Jonathan Kuminga détruit l'arceau avec autorité. Est-ce le plus beau dunk de la soirée ?\n\n#NBA #basket",
    "action": {
@@ -654,11 +660,28 @@
     "chaine": "@NBA"
    },
    "cree_utc": "2026-12-19T06:54:42Z",
-   "expires_utc": "2026-12-20T12:54:42Z"
+   "expires_utc": "2026-12-20T12:54:42Z",
+   "juge": {
+    "verdict": "v2",
+    "raison": "Le replay vient d'une caméra derrière le panier, très loin, les joueurs sont minuscules ; on ralentit plutôt le direct et on corrige un titre bancal.",
+    "date": "2026-12-19T11:36:18Z",
+    "decision": "20261219-084138.json"
+   },
+   "consignes_v2": {
+    "raison": "Replay de loin inutilisable remplacé par le ralenti du direct, réaction resserrée, titre corrigé.",
+    "titre": "JONATHAN KUMINGA DÉCOLLE SUR L'ALLEY-OOP",
+    "mot": "DÉCOLLE",
+    "impact": 242.3,
+    "replay": false,
+    "reaction": [
+     246.2,
+     248.2
+    ]
+   }
   },
   {
    "id": "0011-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "a_valider",
    "titre": "GARY PAYTON II S'ENVOLE AU CERCLE",
    "legende": "Sur une passe millimétrée de Niang, Gary Payton II s'arrache pour claquer un alley-oop monstrueux. Vous avez vu cette détente ?\n\n#NBA #basket",
    "action": {
@@ -785,11 +808,17 @@
     "chaine": "@NBA"
    },
    "cree_utc": "2026-12-19T07:03:58Z",
-   "expires_utc": "2026-12-20T13:03:58Z"
+   "expires_utc": "2026-12-20T13:03:58Z",
+   "juge": {
+    "verdict": "ok",
+    "raison": "Alley-oop de Payton II lisible au cercle, direct et ralenti bien calés, titre correct.",
+    "date": "2026-12-19T11:36:18Z",
+    "decision": "20261219-084138.json"
+   }
   },
   {
    "id": "0012-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "rejete_juge",
    "titre": "STEPHEN CURRY CLIMATISE LA SALLE",
    "legende": "Arrêt net en pleine transition et ficelle monumentale pour Stephen Curry. Est-ce le shoot le plus assassin de la NBA ?\n\n#NBA #basket",
    "action": {
@@ -943,7 +972,13 @@
     "chaine": "@NBA"
    },
    "cree_utc": "2026-12-19T07:06:49Z",
-   "expires_utc": "2026-12-20T13:06:49Z"
+   "expires_utc": "2026-12-20T13:06:49Z",
+   "juge": {
+    "verdict": "non",
+    "raison": "Trois points de Curry en plan très large : tireur minuscule, ballon jamais vu dans le panier, et la réaction montre Horford à un autre moment du match.",
+    "date": "2026-12-19T11:36:18Z",
+    "decision": "20261219-084138.json"
+   }
   }
  ]
 }
