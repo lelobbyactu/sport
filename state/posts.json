@@ -655,6 +655,295 @@
    },
    "cree_utc": "2026-12-19T06:54:42Z",
    "expires_utc": "2026-12-20T12:54:42Z"
+  },
+  {
+   "id": "0011-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "GARY PAYTON II S'ENVOLE AU CERCLE",
+   "legende": "Sur une passe millimétrée de Niang, Gary Payton II s'arrache pour claquer un alley-oop monstrueux. Vous avez vu cette détente ?\n\n#NBA #basket",
+   "action": {
+    "debut": 325.7,
+    "fin": 331.5,
+    "impact": 329.4,
+    "replays": [],
+    "reaction": [
+     331.7,
+     332.9
+    ],
+    "type": "alley-oop",
+    "joueur": "Gary Payton II",
+    "note": 8.5,
+    "titre": "GARY PAYTON II S'ENVOLE AU CERCLE",
+    "mot": "S'ENVOLE",
+    "legende": "Sur une passe millimétrée de Niang, Gary Payton II s'arrache pour claquer un alley-oop monstrueux. Vous avez vu cette détente ?",
+    "fr": false,
+    "note_eff": 8.5,
+    "affine": {
+     "impact": 329.4,
+     "direct": [
+      325.7,
+      331.5
+     ],
+     "replay": null,
+     "reaction": [
+      331.7,
+      332.9
+     ],
+     "visible": true
+    },
+    "impact_gemini": 329.8,
+    "centre": [
+     [
+      325.7,
+      0.54
+     ],
+     [
+      326.2,
+      0.58
+     ],
+     [
+      326.7,
+      0.57
+     ],
+     [
+      327.2,
+      0.52
+     ],
+     [
+      327.7,
+      0.46
+     ],
+     [
+      328.2,
+      0.43
+     ],
+     [
+      328.7,
+      0.38
+     ],
+     [
+      329.2,
+      0.32
+     ],
+     [
+      329.4,
+      0.31
+     ],
+     [
+      329.7,
+      0.31
+     ],
+     [
+      330.2,
+      0.36
+     ],
+     [
+      330.7,
+      0.4
+     ],
+     [
+      331.2,
+      0.41
+     ],
+     [
+      331.5,
+      0.42
+     ]
+    ],
+    "visible": true
+   },
+   "montage": {
+    "duree": 9.33,
+    "impact": 329.4,
+    "direct": [
+     325.73,
+     330.9
+    ],
+    "segments": [
+     [
+      "direct",
+      325.73,
+      330.9
+     ],
+     [
+      "replay",
+      328.5,
+      330.0
+     ],
+     [
+      "reaction",
+      331.7,
+      332.9
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "swuqokC3rlc",
+    "titre": "WARRIORS at RAPTORS | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=swuqokC3rlc",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T07:03:58Z",
+   "expires_utc": "2026-12-20T13:03:58Z"
+  },
+  {
+   "id": "0012-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "STEPHEN CURRY CLIMATISE LA SALLE",
+   "legende": "Arrêt net en pleine transition et ficelle monumentale pour Stephen Curry. Est-ce le shoot le plus assassin de la NBA ?\n\n#NBA #basket",
+   "action": {
+    "debut": 415.5,
+    "fin": 421.0,
+    "impact": 418.7,
+    "replays": [],
+    "reaction": [
+     432.5,
+     434.9
+    ],
+    "type": "trois_points",
+    "joueur": "Stephen Curry",
+    "note": 8.0,
+    "titre": "STEPHEN CURRY CLIMATISE LA SALLE",
+    "mot": "CLIMATISE",
+    "legende": "Arrêt net en pleine transition et ficelle monumentale pour Stephen Curry. Est-ce le shoot le plus assassin de la NBA ?",
+    "fr": false,
+    "note_eff": 8.0,
+    "affine": {
+     "impact": 428.9,
+     "direct": [
+      422.7,
+      432.4
+     ],
+     "replay": null,
+     "reaction": [
+      432.5,
+      434.9
+     ],
+     "visible": true
+    },
+    "centre": [
+     [
+      422.7,
+      0.45
+     ],
+     [
+      423.2,
+      0.46
+     ],
+     [
+      423.7,
+      0.53
+     ],
+     [
+      424.2,
+      0.46
+     ],
+     [
+      424.7,
+      0.36
+     ],
+     [
+      425.2,
+      0.22
+     ],
+     [
+      425.7,
+      0.23
+     ],
+     [
+      426.2,
+      0.22
+     ],
+     [
+      426.7,
+      0.45
+     ],
+     [
+      427.2,
+      0.47
+     ],
+     [
+      427.7,
+      0.47
+     ],
+     [
+      428.2,
+      0.38
+     ],
+     [
+      428.7,
+      0.38
+     ],
+     [
+      428.9,
+      0.72
+     ],
+     [
+      429.2,
+      0.55
+     ],
+     [
+      429.7,
+      0.65
+     ],
+     [
+      430.2,
+      0.72
+     ],
+     [
+      430.7,
+      0.72
+     ],
+     [
+      431.2,
+      0.55
+     ],
+     [
+      431.7,
+      0.56
+     ],
+     [
+      432.2,
+      0.56
+     ]
+    ],
+    "visible": true
+   },
+   "montage": {
+    "duree": 10.3,
+    "impact": 418.7,
+    "direct": [
+     414.7,
+     420.2
+    ],
+    "segments": [
+     [
+      "direct",
+      414.7,
+      420.2
+     ],
+     [
+      "replay",
+      418.2,
+      419.6
+     ],
+     [
+      "reaction",
+      432.5,
+      434.5
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "swuqokC3rlc",
+    "titre": "WARRIORS at RAPTORS | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=swuqokC3rlc",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T07:06:49Z",
+   "expires_utc": "2026-12-20T13:06:49Z"
   }
  ]
 }
