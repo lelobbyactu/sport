@@ -815,7 +815,9 @@
     "raison": "Alley-oop de Payton II lisible au cercle, direct et ralenti bien calés, titre correct.",
     "date": "2026-12-19T11:36:18Z",
     "decision": "20261219-084138.json"
-   }
+   },
+   "telegram_msg": 15,
+   "envoi_utc": "2026-12-19T11:38:49Z"
   },
   {
    "id": "0012-19_12_2026-Sport",
