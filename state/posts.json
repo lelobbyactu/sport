@@ -1959,6 +1959,212 @@
    },
    "cree_utc": "2026-12-19T17:54:17Z",
    "expires_utc": "2026-12-20T23:54:17Z"
+  },
+  {
+   "id": "0019-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "GIANNIS ÉCRASE TOUT SUR SON PASSAGE",
+   "legende": "Giannis Antetokounmpo s'impose au rebond offensif et pulvérise le cercle en pivotant. Qui peut vraiment stopper le Greek Freak lancé vers l'arceau ?\n\n#NBA #basket",
+   "action": {
+    "debut": 602.0,
+    "fin": 611.0,
+    "impact": 607.7,
+    "replays": [],
+    "reaction": [
+     609.3,
+     611.0
+    ],
+    "type": "dunk",
+    "joueur": "Giannis",
+    "note": 8.5,
+    "titre": "GIANNIS ÉCRASE TOUT SUR SON PASSAGE",
+    "mot": "ÉCRASE",
+    "legende": "Giannis Antetokounmpo s'impose au rebond offensif et pulvérise le cercle en pivotant. Qui peut vraiment stopper le Greek Freak lancé vers l'arceau ?",
+    "fr": false,
+    "note_eff": 8.5,
+    "affine": {
+     "impact": 607.7,
+     "direct": [
+      602.0,
+      611.0
+     ],
+     "replay": null,
+     "reaction": null,
+     "visible": true
+    },
+    "impact_gemini": 608.1,
+    "centre": [
+     [
+      602.0,
+      0.5
+     ],
+     [
+      602.5,
+      0.35
+     ],
+     [
+      603.0,
+      0.35
+     ],
+     [
+      603.5,
+      0.35
+     ],
+     [
+      604.0,
+      0.35
+     ],
+     [
+      604.5,
+      0.35
+     ],
+     [
+      605.0,
+      0.34
+     ],
+     [
+      605.5,
+      0.32
+     ],
+     [
+      606.0,
+      0.3
+     ],
+     [
+      606.5,
+      0.3
+     ],
+     [
+      607.0,
+      0.29
+     ],
+     [
+      607.5,
+      0.28
+     ],
+     [
+      608.0,
+      0.28
+     ],
+     [
+      608.5,
+      0.31
+     ],
+     [
+      609.0,
+      0.38
+     ],
+     [
+      609.5,
+      0.45
+     ],
+     [
+      610.0,
+      0.42
+     ],
+     [
+      610.5,
+      0.4
+     ],
+     [
+      611.0,
+      0.39
+     ]
+    ],
+    "visible": true
+   },
+   "montage": {
+    "duree": 8.97,
+    "impact": 607.7,
+    "direct": [
+     604.9,
+     609.2
+    ],
+    "segments": [
+     [
+      "direct",
+      604.9,
+      609.2
+     ],
+     [
+      "replay",
+      606.8,
+      608.3
+     ],
+     [
+      "reaction",
+      609.3,
+      611.0
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "tHjn2MHZifU",
+    "titre": "CLIPPERS at HEAT | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=tHjn2MHZifU",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T17:59:24Z",
+   "expires_utc": "2026-12-20T23:59:24Z"
+  },
+  {
+   "id": "0020-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "BABA MILLER DÉCOLLE EN ALLEY-OOP",
+   "legende": "Contre-attaque éclair des Clippers conclue par un alley-oop monumental de Baba Miller. Le plus beau dunk de la rencontre ?\n\n#NBA #basket",
+   "action": {
+    "debut": 433.0,
+    "fin": 437.5,
+    "impact": 435.8,
+    "replays": [],
+    "reaction": [
+     438.0,
+     440.8
+    ],
+    "type": "alley-oop",
+    "joueur": "Baba Miller",
+    "note": 8.0,
+    "titre": "BABA MILLER DÉCOLLE EN ALLEY-OOP",
+    "mot": "DÉCOLLE",
+    "legende": "Contre-attaque éclair des Clippers conclue par un alley-oop monumental de Baba Miller. Le plus beau dunk de la rencontre ?",
+    "fr": false,
+    "note_eff": 8.0
+   },
+   "montage": {
+    "duree": 7.97,
+    "impact": 435.8,
+    "direct": [
+     434.3,
+     437.3
+    ],
+    "segments": [
+     [
+      "direct",
+      434.3,
+      437.3
+     ],
+     [
+      "replay",
+      434.9,
+      436.4
+     ],
+     [
+      "reaction",
+      438.0,
+      440.0
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "tHjn2MHZifU",
+    "titre": "CLIPPERS at HEAT | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=tHjn2MHZifU",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T18:03:31Z",
+   "expires_utc": "2026-12-21T00:03:31Z"
   }
  ]
 }
