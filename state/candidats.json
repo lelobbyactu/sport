@@ -1031,7 +1031,7 @@
    "bonus_fr": 1.1
   },
   "fDm9HPvflnI": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-19T04:43:16Z",
    "titre": "BULLS at SPURS | FULL GAME HIGHLIGHTS | December 18, 2026",
    "publie": "2026-12-19T04:01:43+00:00",
@@ -1045,7 +1045,22 @@
    "live": false,
    "buzz_reddit": 0,
    "note": 6.37,
-   "bonus_fr": 1.5
+   "bonus_fr": 1.5,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "contre",
+     "joueur": "Victor Wembanyama",
+     "note": 9,
+     "impact": 76.1
+    },
+    {
+     "type": "crossover",
+     "joueur": "Dylan Harper",
+     "note": 9.5,
+     "impact": 939.8
+    }
+   ]
   },
   "zdv4bOtKs5w": {
    "statut": "nouveau",
