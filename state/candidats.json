@@ -1067,7 +1067,7 @@
    "bonus_fr": 1.0
   },
   "Rw7leM81txk": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-19T04:43:16Z",
    "titre": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 18, 2026",
    "publie": "2026-12-19T03:45:51+00:00",
@@ -1081,7 +1081,22 @@
    "live": false,
    "buzz_reddit": 0,
    "note": 6.62,
-   "bonus_fr": 1.15
+   "bonus_fr": 1.15,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "dunk",
+     "joueur": "Rudy Gobert",
+     "note": 8.5,
+     "impact": 813.8
+    },
+    {
+     "type": "alley-oop",
+     "joueur": "Jonathan Kuminga",
+     "note": 9.0,
+     "impact": 243.1
+    }
+   ]
   },
   "S8e19jKQRhU": {
    "statut": "nouveau",
