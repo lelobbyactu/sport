@@ -935,7 +935,7 @@
    ]
   },
   "IjUpicKKg2U": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-19T03:44:06Z",
    "titre": "KNICKS at WIZARDS | FULL GAME HIGHLIGHTS | December 18, 2026",
    "publie": "2026-12-19T02:52:23+00:00",
@@ -949,7 +949,22 @@
    "live": false,
    "buzz_reddit": 0,
    "note": 4.48,
-   "bonus_fr": 1.3
+   "bonus_fr": 1.3,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "contre",
+     "joueur": "Kyshawn George",
+     "note": 9.5,
+     "impact": 898.4
+    },
+    {
+     "type": "alley-oop",
+     "joueur": "Alex Sarr",
+     "note": 8.5,
+     "impact": 733.2
+    }
+   ]
   },
   "QXR35hKqJG0": {
    "statut": "nouveau",
