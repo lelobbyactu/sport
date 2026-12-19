@@ -982,6 +982,307 @@
     "date": "2026-12-19T11:36:18Z",
     "decision": "20261219-084138.json"
    }
+  },
+  {
+   "id": "0013-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "VICTOR WEMBANYAMA FERME COMPLÈTEMENT L'ACCÈS",
+   "legende": "Matas Buzelis a tenté de monter au cercle mais Victor Wembanyama l'a stoppé net en plein vol. Qui peut tester Wemby au dunk ?\n\n#NBA #basket #Wemby",
+   "action": {
+    "debut": 73.5,
+    "fin": 78.5,
+    "impact": 76.1,
+    "replays": [],
+    "reaction": null,
+    "type": "contre",
+    "joueur": "Victor Wembanyama",
+    "note": 9,
+    "titre": "VICTOR WEMBANYAMA FERME COMPLÈTEMENT L'ACCÈS",
+    "mot": "FERME",
+    "legende": "Matas Buzelis a tenté de monter au cercle mais Victor Wembanyama l'a stoppé net en plein vol. Qui peut tester Wemby au dunk ?",
+    "fr": true,
+    "note_eff": 10.0
+   },
+   "montage": {
+    "duree": 8.2,
+    "impact": 76.1,
+    "direct": [
+     74.6,
+     77.6
+    ],
+    "segments": [
+     [
+      "direct",
+      74.6,
+      77.6
+     ],
+     [
+      "replay",
+      75.2,
+      76.7
+     ],
+     [
+      "freeze",
+      76.1,
+      76.1
+     ],
+     [
+      "reaction",
+      77.6,
+      79.4
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "fDm9HPvflnI",
+    "titre": "BULLS at SPURS | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=fDm9HPvflnI",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T13:07:02Z",
+   "expires_utc": "2026-12-20T19:07:02Z"
+  },
+  {
+   "id": "0014-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "DYLAN HARPER ENVOIE GIDDEY AU SOL",
+   "legende": "Dylan Harper détruit les appuis de Josh Giddey avant d'égaliser sur un tir primé clutchissime. Le crossover de l'année ?\n\n#NBA #basket",
+   "action": {
+    "debut": 933.5,
+    "fin": 942.5,
+    "impact": 939.7,
+    "replays": [
+     [
+      947.0,
+      955.5
+     ]
+    ],
+    "reaction": [
+     942.7,
+     946.7
+    ],
+    "type": "crossover",
+    "joueur": "Dylan Harper",
+    "note": 9.5,
+    "titre": "DYLAN HARPER ENVOIE GIDDEY AU SOL",
+    "mot": "AU SOL",
+    "legende": "Dylan Harper détruit les appuis de Josh Giddey avant d'égaliser sur un tir primé clutchissime. Le crossover de l'année ?",
+    "fr": false,
+    "note_eff": 9.5,
+    "affine": {
+     "impact": 939.7,
+     "direct": [
+      933.5,
+      942.5
+     ],
+     "replay": {
+      "debut": 946.9,
+      "fin": 956.0,
+      "impact": 950.0
+     },
+     "reaction": [
+      942.7,
+      946.7
+     ],
+     "visible": true
+    },
+    "impact_gemini": 939.8,
+    "replay": [
+     946.9,
+     956.0,
+     950.0
+    ],
+    "centre": [
+     [
+      933.5,
+      0.12
+     ],
+     [
+      934.0,
+      0.44
+     ],
+     [
+      934.5,
+      0.42
+     ],
+     [
+      935.0,
+      0.36
+     ],
+     [
+      935.5,
+      0.36
+     ],
+     [
+      936.0,
+      0.72
+     ],
+     [
+      936.5,
+      0.73
+     ],
+     [
+      937.0,
+      0.75
+     ],
+     [
+      937.5,
+      0.65
+     ],
+     [
+      938.0,
+      0.64
+     ],
+     [
+      938.5,
+      0.63
+     ],
+     [
+      939.0,
+      0.64
+     ],
+     [
+      939.5,
+      0.65
+     ],
+     [
+      940.0,
+      0.54
+     ],
+     [
+      940.5,
+      0.43
+     ],
+     [
+      941.0,
+      0.43
+     ],
+     [
+      941.5,
+      0.32
+     ],
+     [
+      942.0,
+      0.28
+     ],
+     [
+      942.5,
+      0.28
+     ],
+     [
+      947.0,
+      0.59
+     ],
+     [
+      947.5,
+      0.59
+     ],
+     [
+      948.0,
+      0.64
+     ],
+     [
+      948.5,
+      0.68
+     ],
+     [
+      949.0,
+      0.69
+     ],
+     [
+      949.5,
+      0.7
+     ],
+     [
+      950.0,
+      0.7
+     ],
+     [
+      950.5,
+      0.7
+     ],
+     [
+      951.0,
+      0.71
+     ],
+     [
+      951.5,
+      0.72
+     ],
+     [
+      952.0,
+      0.73
+     ],
+     [
+      952.5,
+      0.73
+     ],
+     [
+      953.0,
+      0.73
+     ],
+     [
+      953.5,
+      0.74
+     ],
+     [
+      954.0,
+      0.75
+     ],
+     [
+      954.5,
+      0.71
+     ],
+     [
+      955.0,
+      0.6
+     ],
+     [
+      955.5,
+      0.45
+     ],
+     [
+      956.0,
+      0.45
+     ]
+    ],
+    "visible": true
+   },
+   "montage": {
+    "duree": 8.4,
+    "impact": 939.7,
+    "direct": [
+     935.7,
+     940.1
+    ],
+    "segments": [
+     [
+      "direct",
+      935.7,
+      940.1
+     ],
+     [
+      "replay",
+      949.4,
+      950.4
+     ],
+     [
+      "reaction",
+      942.7,
+      944.7
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "fDm9HPvflnI",
+    "titre": "BULLS at SPURS | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=fDm9HPvflnI",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T13:11:32Z",
+   "expires_utc": "2026-12-20T19:11:32Z"
   }
  ]
 }
