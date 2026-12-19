@@ -1,0 +1,131 @@
+{
+ "id": "0011-19_12_2026-Sport",
+ "status": "a_juger",
+ "titre": "GARY PAYTON II S'ENVOLE AU CERCLE",
+ "legende": "Sur une passe millimétrée de Niang, Gary Payton II s'arrache pour claquer un alley-oop monstrueux. Vous avez vu cette détente ?\n\n#NBA #basket",
+ "action": {
+  "debut": 325.7,
+  "fin": 331.5,
+  "impact": 329.4,
+  "replays": [],
+  "reaction": [
+   331.7,
+   332.9
+  ],
+  "type": "alley-oop",
+  "joueur": "Gary Payton II",
+  "note": 8.5,
+  "titre": "GARY PAYTON II S'ENVOLE AU CERCLE",
+  "mot": "S'ENVOLE",
+  "legende": "Sur une passe millimétrée de Niang, Gary Payton II s'arrache pour claquer un alley-oop monstrueux. Vous avez vu cette détente ?",
+  "fr": false,
+  "note_eff": 8.5,
+  "affine": {
+   "impact": 329.4,
+   "direct": [
+    325.7,
+    331.5
+   ],
+   "replay": null,
+   "reaction": [
+    331.7,
+    332.9
+   ],
+   "visible": true
+  },
+  "impact_gemini": 329.8,
+  "centre": [
+   [
+    325.7,
+    0.54
+   ],
+   [
+    326.2,
+    0.58
+   ],
+   [
+    326.7,
+    0.57
+   ],
+   [
+    327.2,
+    0.52
+   ],
+   [
+    327.7,
+    0.46
+   ],
+   [
+    328.2,
+    0.43
+   ],
+   [
+    328.7,
+    0.38
+   ],
+   [
+    329.2,
+    0.32
+   ],
+   [
+    329.4,
+    0.31
+   ],
+   [
+    329.7,
+    0.31
+   ],
+   [
+    330.2,
+    0.36
+   ],
+   [
+    330.7,
+    0.4
+   ],
+   [
+    331.2,
+    0.41
+   ],
+   [
+    331.5,
+    0.42
+   ]
+  ],
+  "visible": true
+ },
+ "montage": {
+  "duree": 9.33,
+  "impact": 329.4,
+  "direct": [
+   325.73,
+   330.9
+  ],
+  "segments": [
+   [
+    "direct",
+    325.73,
+    330.9
+   ],
+   [
+    "replay",
+    328.5,
+    330.0
+   ],
+   [
+    "reaction",
+    331.7,
+    332.9
+   ]
+  ],
+  "format": "bande"
+ },
+ "source": {
+  "id": "swuqokC3rlc",
+  "titre": "WARRIORS at RAPTORS | FULL GAME HIGHLIGHTS | December 18, 2026",
+  "url": "https://www.youtube.com/watch?v=swuqokC3rlc",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-19T07:03:58Z",
+ "expires_utc": "2026-12-20T13:03:58Z"
+}
