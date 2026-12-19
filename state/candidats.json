@@ -903,7 +903,7 @@
    "bonus_fr": 1.0
   },
   "swuqokC3rlc": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-19T03:44:06Z",
    "titre": "WARRIORS at RAPTORS | FULL GAME HIGHLIGHTS | December 18, 2026",
    "publie": "2026-12-19T03:09:12+00:00",
@@ -917,7 +917,22 @@
    "live": false,
    "buzz_reddit": 0,
    "note": 4.7,
-   "bonus_fr": 1.0
+   "bonus_fr": 1.0,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "alley-oop",
+     "joueur": "Gary Payton II",
+     "note": 8.5,
+     "impact": 329.8
+    },
+    {
+     "type": "trois_points",
+     "joueur": "Stephen Curry",
+     "note": 8.0,
+     "impact": 418.7
+    }
+   ]
   },
   "IjUpicKKg2U": {
    "statut": "nouveau",
