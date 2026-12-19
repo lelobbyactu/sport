@@ -116,7 +116,7 @@ def appliquer(dec, nom="manuel"):
 # ---------- relever (workflow juge.yml) ----------
 def relever():
     C.sh("git fetch -q origin '+refs/heads/claude/*:refs/remotes/origin/claude/*'", check=False)
-    refs = C.sh("git for-each-ref --format=%(refname:short) refs/remotes/origin/claude", check=False).split()
+    refs = C.sh(["git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude"], check=False).split()
     deja = set(C.load(C.JUGE, {}).get("inbox_traites", [])); todo = {}
     for ref in refs:
         for f in C.sh(["git", "ls-tree", "--name-only", ref, "juge/inbox/"], check=False).split():
