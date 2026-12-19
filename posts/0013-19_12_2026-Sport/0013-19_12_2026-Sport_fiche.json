@@ -1,0 +1,60 @@
+{
+ "id": "0013-19_12_2026-Sport",
+ "status": "a_juger",
+ "titre": "VICTOR WEMBANYAMA FERME COMPLÈTEMENT L'ACCÈS",
+ "legende": "Matas Buzelis a tenté de monter au cercle mais Victor Wembanyama l'a stoppé net en plein vol. Qui peut tester Wemby au dunk ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 73.5,
+  "fin": 78.5,
+  "impact": 76.1,
+  "replays": [],
+  "reaction": null,
+  "type": "contre",
+  "joueur": "Victor Wembanyama",
+  "note": 9,
+  "titre": "VICTOR WEMBANYAMA FERME COMPLÈTEMENT L'ACCÈS",
+  "mot": "FERME",
+  "legende": "Matas Buzelis a tenté de monter au cercle mais Victor Wembanyama l'a stoppé net en plein vol. Qui peut tester Wemby au dunk ?",
+  "fr": true,
+  "note_eff": 10.0
+ },
+ "montage": {
+  "duree": 8.2,
+  "impact": 76.1,
+  "direct": [
+   74.6,
+   77.6
+  ],
+  "segments": [
+   [
+    "direct",
+    74.6,
+    77.6
+   ],
+   [
+    "replay",
+    75.2,
+    76.7
+   ],
+   [
+    "freeze",
+    76.1,
+    76.1
+   ],
+   [
+    "reaction",
+    77.6,
+    79.4
+   ]
+  ],
+  "format": "bande"
+ },
+ "source": {
+  "id": "fDm9HPvflnI",
+  "titre": "BULLS at SPURS | FULL GAME HIGHLIGHTS | December 18, 2026",
+  "url": "https://www.youtube.com/watch?v=fDm9HPvflnI",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-19T13:07:02Z",
+ "expires_utc": "2026-12-20T19:07:02Z"
+}
