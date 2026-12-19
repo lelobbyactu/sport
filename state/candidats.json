@@ -263,12 +263,12 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=FFaCmIC0_IE",
-   "vues": 335,
+   "vues": 344,
    "likes": 1,
    "duree_s": 358,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.22
+   "note": 1.24
   },
   "m7IAGUAg8UM": {
    "statut": "ecarte",
@@ -380,12 +380,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=9arHN5LJmqk",
-   "vues": 45661,
-   "likes": 578,
+   "vues": 45886,
+   "likes": 580,
    "duree_s": 919,
    "live": false,
    "buzz_reddit": 0,
-   "note": 0.85
+   "note": 0.79
   },
   "4UguZeBTmZ0": {
    "statut": "nouveau",
@@ -396,12 +396,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=4UguZeBTmZ0",
-   "vues": 116308,
-   "likes": 834,
+   "vues": 117151,
+   "likes": 836,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.13
+   "note": 1.01
   },
   "62z9oaf2LtE": {
    "statut": "erreur",
@@ -430,12 +430,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=61HFtGpPtgo",
-   "vues": 129579,
-   "likes": 1100,
+   "vues": 130669,
+   "likes": 1106,
    "duree_s": 950,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.17
+   "note": 1.05
   },
   "1bL-rn-Is6E": {
    "statut": "erreur",
@@ -513,12 +513,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=ko6YdO43sBI",
-   "vues": 108498,
-   "likes": 1215,
+   "vues": 109232,
+   "likes": 1217,
    "duree_s": 1026,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.11
+   "note": 0.99
   },
   "C32hiBVURPY": {
    "statut": "produit",
@@ -609,12 +609,12 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=fVa_IpcG0ng",
-   "vues": 198857,
-   "likes": 1456,
+   "vues": 200426,
+   "likes": 1461,
    "duree_s": 1071,
    "live": false,
    "buzz_reddit": 0,
-   "note": 1.39
+   "note": 1.23
   },
   "H2zNinyI-ak": {
    "statut": "ecarte",
@@ -844,6 +844,102 @@
    "likes": 159,
    "duree_s": 8,
    "live": false
+  },
+  "58Fg6Oc-0W0": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-19T03:44:06Z",
+   "titre": "MAGIC at NETS | FULL GAME HIGHLIGHTS | December 18, 2026",
+   "publie": "2026-12-19T03:25:39+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=58Fg6Oc-0W0",
+   "vues": 1284,
+   "likes": 49,
+   "duree_s": 910,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 1.72
+  },
+  "WOGOX8_ptj4": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-19T03:44:06Z",
+   "titre": "JAZZ at CELTICS | FULL GAME HIGHLIGHTS | December 18, 2026",
+   "publie": "2026-12-19T03:24:52+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=WOGOX8_ptj4",
+   "vues": 7651,
+   "likes": 222,
+   "duree_s": 1076,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 3.29
+  },
+  "qX1Sp_OWk5c": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-19T03:44:06Z",
+   "titre": "CAVALIERS at PISTONS | FULL GAME HIGHLIGHTS | December 18, 2026",
+   "publie": "2026-12-19T03:19:07+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=qX1Sp_OWk5c",
+   "vues": 4674,
+   "likes": 135,
+   "duree_s": 946,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 2.75
+  },
+  "swuqokC3rlc": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-19T03:44:06Z",
+   "titre": "WARRIORS at RAPTORS | FULL GAME HIGHLIGHTS | December 18, 2026",
+   "publie": "2026-12-19T03:09:12+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=swuqokC3rlc",
+   "vues": 28233,
+   "likes": 600,
+   "duree_s": 904,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 4.73
+  },
+  "IjUpicKKg2U": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-19T03:44:06Z",
+   "titre": "KNICKS at WIZARDS | FULL GAME HIGHLIGHTS | December 18, 2026",
+   "publie": "2026-12-19T02:52:23+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=IjUpicKKg2U",
+   "vues": 19054,
+   "likes": 447,
+   "duree_s": 978,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 3.72
+  },
+  "QXR35hKqJG0": {
+   "statut": "nouveau",
+   "vu_utc": "2026-12-19T03:44:06Z",
+   "titre": "THUNDER at HORNETS | FULL GAME HIGHLIGHTS | December 18, 2026",
+   "publie": "2026-12-19T02:39:50+00:00",
+   "chaine": "@NBA",
+   "sport": "basket",
+   "poids": 1.0,
+   "url": "https://www.youtube.com/watch?v=QXR35hKqJG0",
+   "vues": 9466,
+   "likes": 245,
+   "duree_s": 902,
+   "live": false,
+   "buzz_reddit": 0,
+   "note": 2.7
   }
  },
  "chaines": {
