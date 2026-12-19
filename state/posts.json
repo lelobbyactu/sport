@@ -299,6 +299,362 @@
    "expires_utc": "2026-12-19T23:54:36Z",
    "telegram_msg": 12,
    "envoi_utc": "2026-12-18T17:54:44Z"
+  },
+  {
+   "id": "0009-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "RUDY GOBERT ÉCRASE TOUT AVEC LA FAUTE",
+   "legende": "Rudy Gobert servi sur un plateau ne tremble pas et claque un énorme dunk avec la faute en bonus. Qui peut stopper le géant français dans la peinture ?\n\n#NBA #basket",
+   "action": {
+    "debut": 807.0,
+    "fin": 815.9,
+    "impact": 812.5,
+    "replays": [],
+    "reaction": [
+     816.0,
+     817.5
+    ],
+    "type": "dunk",
+    "joueur": "Rudy Gobert",
+    "note": 8.5,
+    "titre": "RUDY GOBERT ÉCRASE TOUT AVEC LA FAUTE",
+    "mot": "ÉCRASE",
+    "legende": "Rudy Gobert servi sur un plateau ne tremble pas et claque un énorme dunk avec la faute en bonus. Qui peut stopper le géant français dans la peinture ?",
+    "fr": true,
+    "note_eff": 9.5,
+    "affine": {
+     "impact": 812.5,
+     "direct": [
+      807.0,
+      815.9
+     ],
+     "replay": null,
+     "reaction": [
+      816.0,
+      817.5
+     ],
+     "visible": true
+    },
+    "impact_gemini": 813.8,
+    "centre": [
+     [
+      807.0,
+      0.91
+     ],
+     [
+      807.5,
+      0.88
+     ],
+     [
+      808.0,
+      0.65
+     ],
+     [
+      808.5,
+      0.5
+     ],
+     [
+      809.0,
+      0.75
+     ],
+     [
+      809.5,
+      0.8
+     ],
+     [
+      810.0,
+      0.68
+     ],
+     [
+      810.5,
+      0.58
+     ],
+     [
+      811.0,
+      0.52
+     ],
+     [
+      811.5,
+      0.42
+     ],
+     [
+      812.0,
+      0.45
+     ],
+     [
+      812.5,
+      0.41
+     ],
+     [
+      813.0,
+      0.41
+     ],
+     [
+      813.5,
+      0.43
+     ],
+     [
+      814.0,
+      0.55
+     ],
+     [
+      814.5,
+      0.62
+     ],
+     [
+      815.0,
+      0.63
+     ],
+     [
+      815.5,
+      0.63
+     ],
+     [
+      815.9,
+      0.66
+     ]
+    ],
+    "visible": true
+   },
+   "montage": {
+    "duree": 9.8,
+    "impact": 812.5,
+    "direct": [
+     808.69,
+     814.0
+    ],
+    "segments": [
+     [
+      "direct",
+      808.69,
+      814.0
+     ],
+     [
+      "replay",
+      811.6,
+      813.1
+     ],
+     [
+      "reaction",
+      816.0,
+      817.5
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "Rw7leM81txk",
+    "titre": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=Rw7leM81txk",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T06:52:18Z",
+   "expires_utc": "2026-12-20T12:52:18Z"
+  },
+  {
+   "id": "0010-19_12_2026-Sport",
+   "status": "a_juger",
+   "titre": "JONATHAN KUMINGA S'ENVOLE AU PLAFOND",
+   "legende": "Bones Hyland dépose une offrande parfaite et Jonathan Kuminga détruit l'arceau avec autorité. Est-ce le plus beau dunk de la soirée ?\n\n#NBA #basket",
+   "action": {
+    "debut": 238.9,
+    "fin": 245.2,
+    "impact": 242.4,
+    "replays": [
+     [
+      254.5,
+      258.0
+     ]
+    ],
+    "reaction": [
+     245.4,
+     251.5
+    ],
+    "type": "alley-oop",
+    "joueur": "Jonathan Kuminga",
+    "note": 9.0,
+    "titre": "JONATHAN KUMINGA S'ENVOLE AU PLAFOND",
+    "mot": "S'ENVOLE",
+    "legende": "Bones Hyland dépose une offrande parfaite et Jonathan Kuminga détruit l'arceau avec autorité. Est-ce le plus beau dunk de la soirée ?",
+    "fr": false,
+    "note_eff": 9.0,
+    "affine": {
+     "impact": 242.4,
+     "direct": [
+      238.9,
+      245.2
+     ],
+     "replay": {
+      "debut": 251.7,
+      "fin": 258.9,
+      "impact": 256.2
+     },
+     "reaction": [
+      245.4,
+      251.5
+     ],
+     "visible": true
+    },
+    "impact_gemini": 243.1,
+    "replay": [
+     251.7,
+     258.9,
+     256.2
+    ],
+    "centre": [
+     [
+      239.0,
+      0.18
+     ],
+     [
+      239.5,
+      0.35
+     ],
+     [
+      240.0,
+      0.38
+     ],
+     [
+      240.5,
+      0.35
+     ],
+     [
+      241.0,
+      0.2
+     ],
+     [
+      241.5,
+      0.5
+     ],
+     [
+      242.0,
+      0.62
+     ],
+     [
+      242.4,
+      0.65
+     ],
+     [
+      242.5,
+      0.65
+     ],
+     [
+      243.0,
+      0.64
+     ],
+     [
+      243.5,
+      0.63
+     ],
+     [
+      244.0,
+      0.55
+     ],
+     [
+      244.5,
+      0.45
+     ],
+     [
+      245.0,
+      0.32
+     ],
+     [
+      252.0,
+      0.38
+     ],
+     [
+      252.5,
+      0.39
+     ],
+     [
+      253.0,
+      0.43
+     ],
+     [
+      253.5,
+      0.45
+     ],
+     [
+      254.0,
+      0.46
+     ],
+     [
+      254.5,
+      0.47
+     ],
+     [
+      255.0,
+      0.48
+     ],
+     [
+      255.5,
+      0.52
+     ],
+     [
+      256.0,
+      0.52
+     ],
+     [
+      256.2,
+      0.52
+     ],
+     [
+      256.5,
+      0.52
+     ],
+     [
+      257.0,
+      0.52
+     ],
+     [
+      257.5,
+      0.52
+     ],
+     [
+      258.0,
+      0.4
+     ],
+     [
+      258.5,
+      0.4
+     ]
+    ],
+    "visible": true
+   },
+   "montage": {
+    "duree": 9.9,
+    "impact": 242.4,
+    "direct": [
+     238.99,
+     243.9
+    ],
+    "segments": [
+     [
+      "direct",
+      238.99,
+      243.9
+     ],
+     [
+      "replay",
+      255.3,
+      256.8
+     ],
+     [
+      "reaction",
+      245.4,
+      247.4
+     ]
+    ],
+    "format": "bande"
+   },
+   "source": {
+    "id": "Rw7leM81txk",
+    "titre": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 18, 2026",
+    "url": "https://www.youtube.com/watch?v=Rw7leM81txk",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-19T06:54:42Z",
+   "expires_utc": "2026-12-20T12:54:42Z"
   }
  ]
 }
