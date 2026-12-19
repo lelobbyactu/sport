@@ -1,0 +1,60 @@
+{
+ "id": "0016-19_12_2026-Sport",
+ "status": "a_juger",
+ "titre": "WEMBY FERME L'ACCÈS AU CERCLE",
+ "legende": "Matas Buzelis voulait monter au poster, mais Victor Wembanyama le stoppe net au sommet. Est-il déjà le défenseur le plus terrifiant de la NBA ?\n\n#NBA #basket #Wemby",
+ "action": {
+  "debut": 1.0,
+  "fin": 6.5,
+  "impact": 3.2,
+  "replays": [],
+  "reaction": null,
+  "type": "contre",
+  "joueur": "Victor Wembanyama",
+  "note": 9.0,
+  "titre": "WEMBY FERME L'ACCÈS AU CERCLE",
+  "mot": "FERME",
+  "legende": "Matas Buzelis voulait monter au poster, mais Victor Wembanyama le stoppe net au sommet. Est-il déjà le défenseur le plus terrifiant de la NBA ?",
+  "fr": true,
+  "note_eff": 10.0
+ },
+ "montage": {
+  "duree": 8.9,
+  "impact": 3.2,
+  "direct": [
+   1.03,
+   4.7
+  ],
+  "segments": [
+   [
+    "direct",
+    1.03,
+    4.7
+   ],
+   [
+    "replay",
+    2.3,
+    3.8
+   ],
+   [
+    "freeze",
+    3.2,
+    3.2
+   ],
+   [
+    "reaction",
+    4.7,
+    6.5
+   ]
+  ],
+  "format": "bande"
+ },
+ "source": {
+  "id": "S8e19jKQRhU",
+  "titre": "HIGHLIGHTS: San Antonio Spurs vs Chicago Bulls",
+  "url": "https://www.youtube.com/watch?v=S8e19jKQRhU",
+  "chaine": "@spurs"
+ },
+ "cree_utc": "2026-12-19T13:21:05Z",
+ "expires_utc": "2026-12-20T19:21:05Z"
+}
