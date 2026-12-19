@@ -985,7 +985,7 @@
   },
   {
    "id": "0013-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "rejete_juge",
    "titre": "VICTOR WEMBANYAMA FERME COMPLÈTEMENT L'ACCÈS",
    "legende": "Matas Buzelis a tenté de monter au cercle mais Victor Wembanyama l'a stoppé net en plein vol. Qui peut tester Wemby au dunk ?\n\n#NBA #basket #Wemby",
    "action": {
@@ -1041,11 +1041,17 @@
     "chaine": "@NBA"
    },
    "cree_utc": "2026-12-19T13:07:02Z",
-   "expires_utc": "2026-12-20T19:07:02Z"
+   "expires_utc": "2026-12-20T19:07:02Z",
+   "juge": {
+    "verdict": "non",
+    "raison": "Même contre de Wemby que le post 0016, moins bien cadré (action coupée au bord gauche, réaction en plan large).",
+    "date": "2026-12-19T17:53:10Z",
+    "decision": "20261219-175254.json"
+   }
   },
   {
    "id": "0014-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "v2_demandee",
    "titre": "DYLAN HARPER ENVOIE GIDDEY AU SOL",
    "legende": "Dylan Harper détruit les appuis de Josh Giddey avant d'égaliser sur un tir primé clutchissime. Le crossover de l'année ?\n\n#NBA #basket",
    "action": {
@@ -1282,11 +1288,33 @@
     "chaine": "@NBA"
    },
    "cree_utc": "2026-12-19T13:11:32Z",
-   "expires_utc": "2026-12-20T19:11:32Z"
+   "expires_utc": "2026-12-20T19:11:32Z",
+   "juge": {
+    "verdict": "v2",
+    "raison": "Bonne action, mais le ralenti montre Harper seul (Giddey hors champ) et le direct s'arrête avant le tir égalisateur.",
+    "date": "2026-12-19T17:53:10Z",
+    "decision": "20261219-175254.json"
+   },
+   "consignes_v2": {
+    "raison": "Direct prolongé jusqu'au tir à 3 points égalisateur et ralenti repris sur l'angle serré où l'on voit Harper et Giddey.",
+    "direct_force": [
+     935.7,
+     942.7
+    ],
+    "replay": [
+     947.2,
+     950.4,
+     948.6
+    ],
+    "reaction": [
+     942.9,
+     944.9
+    ]
+   }
   },
   {
    "id": "0015-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "rejete_juge",
    "titre": "WEMBY CLAQUE UN ALLEY-OOP MONSTRUEUX",
    "legende": "Victor Wembanyama s'envole dans le trafic pour écraser ce dunk sur la défense des Bulls. Qui peut aller chercher un ballon à cette altitude ?\n\n#NBA #basket #Wemby",
    "action": {
@@ -1421,11 +1449,17 @@
     "chaine": "@spurs"
    },
    "cree_utc": "2026-12-19T13:17:13Z",
-   "expires_utc": "2026-12-20T19:17:13Z"
+   "expires_utc": "2026-12-20T19:17:13Z",
+   "juge": {
+    "verdict": "non",
+    "raison": "Ce n'est pas un alley-oop de Wemby : c'est une attaque des Bulls contestée, le score ne bouge pas. Titre et légende faux.",
+    "date": "2026-12-19T17:53:10Z",
+    "decision": "20261219-175254.json"
+   }
   },
   {
    "id": "0016-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "v2_demandee",
    "titre": "WEMBY FERME L'ACCÈS AU CERCLE",
    "legende": "Matas Buzelis voulait monter au poster, mais Victor Wembanyama le stoppe net au sommet. Est-il déjà le défenseur le plus terrifiant de la NBA ?\n\n#NBA #basket #Wemby",
    "action": {
@@ -1481,7 +1515,41 @@
     "chaine": "@spurs"
    },
    "cree_utc": "2026-12-19T13:21:05Z",
-   "expires_utc": "2026-12-20T19:21:05Z"
+   "expires_utc": "2026-12-20T19:21:05Z",
+   "juge": {
+    "verdict": "v2",
+    "raison": "Contre de Wemby sur Buzelis lisible en direct, mais le ralenti coupe l'action au bord gauche et la réaction est un plan large de transition.",
+    "date": "2026-12-19T17:53:10Z",
+    "decision": "20261219-175254.json"
+   },
+   "consignes_v2": {
+    "raison": "Recadrage calé sur le cercle de gauche pendant le direct et le ralenti, réaction en plan large retirée.",
+    "reaction": false,
+    "centre": [
+     [
+      1.0,
+      0.4
+     ],
+     [
+      2.0,
+      0.25
+     ],
+     [
+      3.2,
+      0.2
+     ],
+     [
+      4.7,
+      0.25
+     ]
+    ],
+    "options": {
+     "ralenti": true,
+     "ralenti_nb": true,
+     "arret_image": true,
+     "reaction": false
+    }
+   }
   }
  ]
 }
