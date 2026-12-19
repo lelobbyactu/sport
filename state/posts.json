@@ -1051,7 +1051,7 @@
   },
   {
    "id": "0014-19_12_2026-Sport",
-   "status": "v2_demandee",
+   "status": "a_valider",
    "titre": "DYLAN HARPER ENVOIE GIDDEY AU SOL",
    "legende": "Dylan Harper détruit les appuis de Josh Giddey avant d'égaliser sur un tir primé clutchissime. Le crossover de l'année ?\n\n#NBA #basket",
    "action": {
@@ -1065,8 +1065,8 @@
      ]
     ],
     "reaction": [
-     942.7,
-     946.7
+     942.9,
+     944.9
     ],
     "type": "crossover",
     "joueur": "Dylan Harper",
@@ -1095,9 +1095,9 @@
     },
     "impact_gemini": 939.8,
     "replay": [
-     946.9,
-     956.0,
-     950.0
+     947.2,
+     950.4,
+     948.6
     ],
     "centre": [
      [
@@ -1253,30 +1253,34 @@
       0.45
      ]
     ],
-    "visible": true
+    "visible": true,
+    "direct_force": [
+     935.7,
+     942.7
+    ]
    },
    "montage": {
-    "duree": 8.4,
+    "duree": 11.0,
     "impact": 939.7,
     "direct": [
      935.7,
-     940.1
+     942.7
     ],
     "segments": [
      [
       "direct",
       935.7,
-      940.1
+      942.7
      ],
      [
       "replay",
-      949.4,
-      950.4
+      948.0,
+      949.0
      ],
      [
       "reaction",
-      942.7,
-      944.7
+      942.9,
+      944.9
      ]
     ],
     "format": "bande"
@@ -1287,8 +1291,8 @@
     "url": "https://www.youtube.com/watch?v=fDm9HPvflnI",
     "chaine": "@NBA"
    },
-   "cree_utc": "2026-12-19T13:11:32Z",
-   "expires_utc": "2026-12-20T19:11:32Z",
+   "cree_utc": "2026-12-19T17:55:44Z",
+   "expires_utc": "2026-12-20T23:55:44Z",
    "juge": {
     "verdict": "v2",
     "raison": "Bonne action, mais le ralenti montre Harper seul (Giddey hors champ) et le direct s'arrête avant le tir égalisateur.",
@@ -1310,7 +1314,9 @@
      942.9,
      944.9
     ]
-   }
+   },
+   "v2": true,
+   "telegram_msg": null
   },
   {
    "id": "0015-19_12_2026-Sport",
