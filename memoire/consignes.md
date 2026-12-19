@@ -13,11 +13,14 @@ Format d'une règle : `- [ID] règle à l'impératif, concrète et vérifiable. 
 - [S1] Ne jamais choisir un moment des 25 dernières secondes d'un résumé : c'est le tableau du score final, pas une action. (post 0004, 18/12 : edit de 0,9 s sur le tableau « FINAL 122-115 » ; vue 1 fois)
 - [S2] Ne retenir que des actions filmées d'assez près pour qu'on voie le joueur et le geste ; un plan très large où les joueurs sont minuscules ne marche pas en vertical. (posts 0005 18/12, 0012 19/12 ; vue 2 fois)
 - [S3] Ne choisis pas un tir à 3 points filmé en plan large : le tireur est minuscule et on ne voit pas le ballon entrer dans le panier en vertical. Préfère dunks, contres et alley-oops près du cercle. (post 0012, 19/12 : trois points de Curry ; vue 1 fois)
+- [S4] Vérifie l'action au tableau de score avant de la nommer : un dunk ou un alley-oop doit faire monter le score de l'équipe du joueur juste après. Si le score ne bouge pas et que c'est l'équipe adverse qui attaque, ce n'est pas un panier du joueur ; ne l'invente pas. (post 0015, 19/12 : « alley-oop de Wemby » sur une attaque des Bulls sans panier ; vue 1 fois)
+- [S5] Ne propose jamais deux fois la même action (même match, même chrono) depuis deux résumés différents : garde la source où l'action est la mieux cadrée. (posts 0013 et 0016, 19/12 : même contre de Wemby sur Buzelis ; vue 1 fois)
 
 ## Timings
-- [T1] Le direct doit montrer le geste final en entier (ballon dans le cercle), jamais une coupe juste avant. Pour un tir, le direct va jusqu'au ballon dans le filet, pas seulement jusqu'au lâcher. (17/12, post 0012 19/12 ; vue 2 fois)
+- [T1] Le direct doit montrer le geste final en entier (ballon dans le cercle), jamais une coupe juste avant. Pour un tir, le direct va jusqu'au ballon dans le filet, pas seulement jusqu'au lâcher. Un crossover suivi d'un tir décisif : le direct va jusqu'au panier, c'est lui qui fait l'émotion. (17/12, posts 0012 et 0014 19/12 ; vue 3 fois)
 - [T2] Le replay doit être un angle plus serré que le direct. Un replay filmé de derrière le panier, de loin, où les joueurs sont minuscules : mets `replay` à null et ralentis le direct. (post 0010, 19/12 ; vue 1 fois)
-- [T3] La réaction doit venir de la même action (même chrono au tableau, juste après le geste) et montrer de préférence l'auteur du geste ; jamais un autre joueur à un autre moment du match. (post 0012, 19/12 : réaction d'Al Horford à 7:25 sur un tir de Curry à 8:31 ; vue 1 fois)
+- [T4] Le replay d'un duel (crossover, contre, poster) doit montrer les DEUX joueurs : choisis l'instant du replay où l'attaquant et le défenseur sont dans le même plan, pas un gros plan où la victime est hors champ. (post 0014, 19/12 : ralenti sur Harper seul, Giddey invisible ; vue 1 fois)
+- [T3] La réaction doit venir de la même action (même chrono au tableau, juste après le geste) et être un GROS PLAN d'émotion (auteur du geste, banc, public) ; jamais un autre joueur à un autre moment du match, ni un plan large de la transition qui suit. S'il n'y a pas de gros plan, mets `reaction` à null. (posts 0012, 0013, 0016, 19/12 ; vue 3 fois)
 
 ## Titres et légendes
 - [L1] Titre en français correct : verbes conjugués et orthographe exacte (« CLAQUE », pas « CLAC »). (post 0005, 18/12 ; vue 1 fois)
@@ -27,9 +30,11 @@ Format d'une règle : `- [ID] règle à l'impératif, concrète et vérifiable. 
 ## Cadrage et rendu
 - [C1] La vidéo doit occuper l'écran : pas de grande bande noire vide sous la vidéo. (posts 0001-0005, 17-18/12)
 - [C2] Éviter que les bandeaux de la chaîne TV (score, tweets défilants) soient au centre de l'image.
+- [C3] Le recadrage vertical doit suivre l'action jusqu'au geste, y compris pendant le ralenti : une action près du cercle au bord gauche ou droit de l'image source doit rester au centre, pas coupée au bord. (posts 0013 et 0016, 19/12 : contre de Wemby coupé au bord gauche ; vue 2 fois)
 
 <!-- fin des consignes -->
 
 ## Journal du juge (non envoyé à Gemini)
 - 18/12 : fichier créé à partir des posts 0001 à 0005 (deux derniers jugés catastrophiques par Alix).
 - 19/12 : posts 0009-0012 jugés : 0009 ok (Gobert, dunk lisible), 0010 v2 (replay de derrière le panier inutilisable, titre bancal), 0011 ok, 0012 non (trois points de Curry en plan large, réaction hors sujet). Ajout S3, T2, T3, L3 ; S2 et T1 renforcées.
+- 19/12 : posts 0013-0016 jugés : 0013 non (doublon de 0016, contre décentré), 0014 v2 (ralenti sans Giddey, direct coupé avant le tir égalisateur), 0015 non (pas un alley-oop de Wemby : attaque des Bulls sans panier), 0016 v2 (recadrage à gauche, réaction en plan large retirée). Ajout S4, S5, T4, C3 ; T1 et T3 renforcées.
