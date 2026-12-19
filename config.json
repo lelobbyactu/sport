@@ -27,6 +27,16 @@
   "duree_min_s": 60,
   "duree_max_s": 1200,
   "gemini_model": "gemini-flash-latest",
+  "_doc_format": "Format des posts (décision d'Alix, 19/12) : « compil » = best-of de 20 à 40 s, 4 à 6 actions, effet choisi par action (scripts/compil.py) ; « action » = un edit par action (ancien format).",
+  "format": "compil",
+  "compil": {
+    "duree_min_s": 20,
+    "duree_max_s": 40,
+    "actions_min": 4,
+    "actions_max": 6,
+    "note_min_action": 6,
+    "affiner": true
+  },
   "actions_par_video": 2,
   "videos_par_session": 2,
   "note_min_action": 7,

@@ -63,8 +63,13 @@ def envoyer():
         exp = C.parse(x["expires_utc"]).astimezone(C.PARIS).strftime("%d/%m %H:%M")
         j = x.get("juge") or {}
         juge = f"⚖️ Juge : {j['raison'][:200]}\n" if j.get("raison") else ""
-        cap = (f"{'🔁 V2 · ' if x.get('v2') else ''}🏀 #{num(x)} · {x['action']['type']} · {x['action'].get('joueur', '')} · "
-               f"Gemini {x['action'].get('note')}/10\n{juge}"
+        drops = (x.get("montage") or {}).get("drops") or []
+        son = f"🎵 Drop du son : {', '.join(f'{d:.1f} s'.replace('.', ',') for d in drops[:6])}\n" if drops else ""
+        if x.get("format") == "compil":
+            tete = f"🎬 #{num(x)} · compil {len(x.get('actions', []))} actions · {x['action'].get('joueur', '')}\n"
+        else:
+            tete = f"🏀 #{num(x)} · {x['action']['type']} · {x['action'].get('joueur', '')} · Gemini {x['action'].get('note')}/10\n"
+        cap = (f"{'🔁 V2 · ' if x.get('v2') else ''}{tete}{son}{juge}"
                f"Source : {x['source']['titre']}\nÀ valider avant le {exp} (Paris)\n\n{x['legende']}")[:1024]
         with open(path, "rb") as f: video = f.read()
         r = tg("sendVideo", {"chat_id": chat(), "caption": cap, "supports_streaming": "true", "reply_markup": clavier(num(x))},

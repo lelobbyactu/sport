@@ -46,10 +46,13 @@ def action_ok(a, duree_src):
     return None
 
 
-def video_ok(path):
+def video_ok(path, dmin=None, dmax=None):
+    """dmin/dmax : bornes propres au format (compil : bloc « compil » de config.json), sinon réglages du juge."""
     R = C.reglages(); d = duree(path); pb = []
-    if d < R.get("duree_min_s", 6.0): pb.append(f"edit trop court ({d:.1f} s)")
-    if d > R.get("duree_max_s", 30.0): pb.append(f"edit trop long ({d:.1f} s)")
+    dmin = R.get("duree_min_s", 6.0) if dmin is None else dmin
+    dmax = R.get("duree_max_s", 30.0) if dmax is None else dmax
+    if d < dmin: pb.append(f"edit trop court ({d:.1f} s)")
+    if d > dmax: pb.append(f"edit trop long ({d:.1f} s)")
     if d >= 1:   # image figée : on compare des vignettes réparties sur la vidéo (zone vidéo, sous le titre)
         ims = [image(path, d * (i + 0.5) / 8, 108) for i in range(8)]
         ims = [np.asarray(i.convert("L"), dtype=np.int16)[50:] for i in ims if i is not None]
@@ -73,6 +76,9 @@ def _grille(vignettes, cols, out):
 
 def segments_edit(meta):
     """[(debut_edit, fin_edit, nom, debut_source, vitesse)] à partir des segments rendus par montage.monter."""
+    if meta.get("segments_edit"):     # compil : [nom, debut_edit, debut_source, vitesse, n° d'action]
+        se = meta["segments_edit"]; fins = [x[1] for x in se[1:]] + [meta.get("duree", se[-1][1] + 2)]
+        return [(e[1], f, f"#{e[4] + 1} {e[0]}", e[2], e[3]) for e, f in zip(se, fins)]
     t, out = 0.0, []
     segs = meta.get("segments")
     for k, a, b in (segs if isinstance(segs, list) else []):
@@ -88,7 +94,7 @@ def planche_edit(mp4, meta, out, n=12):
         t = d * (i + 0.5) / n; im = image(mp4, t, 270)
         if im is None: continue
         s = next((s for s in segs if s[0] <= t < s[1]), None)
-        src = f" · src {s[3] + (t - s[0]) * s[4]:.1f}" if s and s[2] != "freeze" else ""
+        src = f" · src {s[3] + (t - s[0]) * s[4]:.1f}" if s and "freeze" not in s[2] else ""
         vig.append((im, f"{t:4.1f}s {s[2] if s else ''}{src}"))
     return _grille(vig, 4, out) if vig else None
 
@@ -101,6 +107,16 @@ def planche_source(src, action, out, avant=8.0, apres=10.0, pas=0.75):
         if im is not None: vig.append((im, f"src {t:.2f}" + ("  ← impact" if abs(t - imp) < pas / 2 else "")))
         t += pas
     return _grille(vig, 6, out) if vig else None
+
+
+def planche_source_compil(src, actions, out):
+    """Compil : 4 images de la source par action (avant, geste, après), temps d'origine, pour corriger le plan en V2."""
+    vig = []
+    for n, a in enumerate(actions[:6]):
+        for dt_ in (-1.5, -0.5, 0.0, 1.0):
+            im = image(src, a["impact"] + dt_, 270)
+            if im is not None: vig.append((im, f"#{n + 1} src {a['impact'] + dt_:.2f}" + (" ← impact" if dt_ == 0 else "")))
+    return _grille(vig, 4, out) if vig else None
 
 
 if __name__ == "__main__":
