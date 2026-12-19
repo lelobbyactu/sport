@@ -1012,7 +1012,7 @@
    "live": false
   },
   "tHjn2MHZifU": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-19T04:43:16Z",
    "titre": "CLIPPERS at HEAT | FULL GAME HIGHLIGHTS | December 18, 2026",
    "publie": "2026-12-19T04:03:04+00:00",
@@ -1026,7 +1026,22 @@
    "live": false,
    "buzz_reddit": 0,
    "note": 3.9,
-   "bonus_fr": 1.0
+   "bonus_fr": 1.0,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "dunk",
+     "joueur": "Giannis",
+     "note": 8.5,
+     "impact": 608.1
+    },
+    {
+     "type": "alley-oop",
+     "joueur": "Baba Miller",
+     "note": 8.0,
+     "impact": 435.8
+    }
+   ]
   },
   "XzUtZmJJd64": {
    "statut": "nouveau",
