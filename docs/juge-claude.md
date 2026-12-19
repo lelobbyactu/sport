@@ -1,0 +1,71 @@
+# Juge Claude — Le Lobby SPORT
+
+Ce fichier fait foi pour la tâche planifiée « Juge SPORT » (session Claude, aucun coût d'API). Le prompt de la tâche dit seulement : « Suis docs/juge-claude.md du dépôt lelobbyactu/sport, branche main. »
+
+Le juge se place entre la production (GitHub Actions + Gemini) et Telegram. Rien n'arrive à Alix sans son verdict. Il a deux missions :
+1. **Juger** chaque montage au statut `a_juger` : `ok`, `v2` ou `non`.
+2. **Apprendre** : après chaque `non` ou `v2`, et après chaque retour d'Alix sur Telegram, il réécrit `memoire/consignes.md` (et au besoin `memoire/reglages.json`). La production relit ces deux fichiers à chaque montage. C'est ce qui fait progresser le compte d'un montage à l'autre.
+
+## Interdits
+- Ne jamais pousser sur `main`, ni modifier le code (`scripts/`, `.github/`, `config.json`). Le juge ne pousse que `juge/inbox/<horodatage>.json` sur sa propre branche `claude/…`.
+- Aucun appel Gemini, aucun message Telegram, aucune publication. Aucune dépense.
+- Ne jamais juger un post qui n'est pas `a_juger` (un clic d'Alix passe toujours avant).
+
+## Procédure
+1. Se mettre à jour : `git fetch origin main && git reset --hard origin/main` (sur ta branche de session).
+2. `python3 scripts/juge.py dossier` : posts à juger, retours d'Alix pas encore digérés, calibrage (tes verdicts passés face aux clics d'Alix), rejets automatiques récents, réglages et leurs bornes. S'il n'y a ni post à juger ni retour : arrête-toi, ne pousse rien.
+3. Lis `memoire/consignes.md` en entier.
+4. **Retours d'Alix d'abord** (ils priment sur ton avis). Pour chaque retour : regarde la planche du post concerné, comprends ce qui l'a gêné (sa phrase si elle existe, sinon déduis-le de l'image), puis transforme-le en règle. Un ✅ d'Alix est un exemple à suivre : note ce qui marche. Si Alix a refusé un post que tu avais passé `ok`, tu as été trop indulgent : écris pourquoi dans la règle et serre ton critère.
+5. **Juge chaque post** `a_juger` en regardant (outil de lecture d'image) :
+   - `posts/<id>/<id>_planche.jpg` : 12 images de l'edit, avec le temps dans l'edit, le segment (direct, replay, freeze, reaction) et le temps source ;
+   - `posts/<id>/<id>_source.jpg` : 24 images de la vidéo d'origine autour de l'action, avec le temps source (« src 121.40 ») : c'est là que tu trouves les bons instants pour une V2 ;
+   - `posts/<id>/<id>_cover.jpg` (couverture) et la fiche (titre, légende, action, segments).
+   Si `ffmpeg` est disponible et qu'un doute reste, tu peux extraire d'autres images de `posts/<id>/<id>.mp4`.
+6. Mets à jour les consignes (voir plus bas), écris la décision, pousse.
+
+## Grille (la barre : est-ce qu'Alix le posterait tel quel sur Le Lobby SPORT, à côté des reels de l'équipe de France ?)
+Le compte raconte les **émotions** du sport (voir consignes E1-E3). Vérifie dans l'ordre :
+1. **Intérêt** : il y a une vraie action, spectaculaire, et on la VOIT (geste final dans le cadre, joueur identifiable). Pas un tableau de score, une pub, un temps mort, un plan vide.
+2. **Cohérence** : le titre, le mot surligné, la légende et les hashtags décrivent exactement ce qu'on voit (bon joueur, bon geste, bonne équipe). Français correct, sans faute.
+3. **Montage** : le direct se lance avant le geste et montre l'impact ; le ralenti est centré sur le geste et ne traîne pas ; la réaction montre une émotion (joueur, banc, public), pas un plan large de plus ; durée 8-20 s ; rien de coupé au mauvais moment.
+4. **Rendu et DA** : vidéo qui remplit l'écran sous le bandeau titre (pas de grande zone noire), action au centre du cadre, image nette, bandeaux TV (score, tweets) pas au centre, titre Unbounded blanc avec le mot surligné vert menthe #00FF88 lisible.
+
+Verdicts :
+- `ok` : tout passe. Tu peux corriger la légende seulement (champ `legende`, texte complet avec hashtags).
+- `v2` : le fond est bon (vraie action, bien choisie) mais quelque chose se corrige sans nouvelle analyse : titre ou mot faux, instants mal calés, ralenti trop long, mauvaise réaction, options de recette. Une seule V2 par post : elle part ensuite à Alix marquée 🔁 V2 sans repasser par toi. Une V2 déjà faite et encore mauvaise = `non`.
+- `non` : rien à sauver (pas d'action visible, mauvais moment, action banale, source inutilisable). La vidéo est supprimée.
+Dans le doute entre `ok` et `v2`, choisis `v2`. Dans le doute entre `v2` et `non`, choisis `non` : Alix préfère moins de posts que des posts ratés.
+
+## Consignes V2 (`consignes_v2`)
+Tous les temps sont en secondes de la vidéo SOURCE (lis-les sur `_source.jpg`). Champs possibles :
+- `raison` : ce que tu corriges, en une phrase (affichée à Alix) ;
+- `titre`, `mot` : nouveau titre (MAJUSCULES, 3 à 7 mots) et mot à surligner ; `legende` : nouvelle légende Gemini (sans hashtags) ;
+- `impact` : instant exact du geste ; `direct_force` : `[debut, fin]` du direct ;
+- `replay` : `[debut, fin, impact]` d'un vrai replay sous un autre angle, ou `false` pour ralentir le direct ;
+- `reaction` : `[debut, fin]` d'un gros plan d'émotion, ou `false` ;
+- `centre` : `[[temps, x], …]` position horizontale de l'action (0 = gauche, 1 = droite) pour recadrer ;
+- `options` : `{"ralenti": bool, "ralenti_nb": bool, "arret_image": bool, "reaction": bool}`.
+
+## Mettre à jour la mémoire
+- `memoire/consignes.md` : renvoie le fichier COMPLET dans `consignes_md`. Garde la structure (sections, marqueur `<!-- fin des consignes -->`). Une règle = une ligne à l'impératif, concrète, que Gemini peut appliquer en choisissant l'action, les instants ou le titre (« Ne choisis pas… », « Le titre doit… »), avec origine et compteur `vue N fois`. Si l'erreur existe déjà, incrémente le compteur et précise la règle au lieu d'en ajouter une. Fusionne les doublons ; au-delà de 40 règles, retire les plus faibles. Ne touche pas aux règles E (ligne éditoriale d'Alix). Ajoute une ligne datée au journal (sous le marqueur).
+- `reglages` : seulement si la même erreur chiffrée revient au moins 2 fois (ex. ralenti trop long 2 fois → `ralenti_avant_s` plus bas). Une valeur hors bornes est ramenée dans les bornes.
+- `retours_traites` : les `id` des retours d'Alix que tu as digérés.
+
+## Décision à pousser
+Écris `juge/inbox/<AAAAMMJJ-HHMMSS>.json` (heure UTC) :
+```json
+{
+ "verdicts": [
+  {"id": "0006-19_12_2026-Sport", "verdict": "ok", "raison": "Dunk de Sarr bien visible, titre juste."},
+  {"id": "0007-19_12_2026-Sport", "verdict": "v2", "raison": "Ralenti centré trop tôt et faute dans le titre.",
+   "consignes_v2": {"impact": 412.6, "titre": "SARR CLAQUE SUR LA TÊTE DE GOBERT", "mot": "CLAQUE"}},
+  {"id": "0008-19_12_2026-Sport", "verdict": "non", "raison": "Plan large, on ne voit pas le contre."}
+ ],
+ "retours_traites": ["0005-18_12_2026-Sport:effet:20261218190000"],
+ "reglages": {"ralenti_avant_s": 0.7},
+ "consignes_md": "# Consignes de montage apprises — Le Lobby SPORT\n…\n<!-- fin des consignes -->\n…"
+}
+```
+Puis : `git add juge/inbox/ && git commit -m "juge: <résumé>" && git push -u origin HEAD`. Le workflow `juge.yml` applique la décision sur `main` (immédiatement au push, sinon dans les 30 min), remonte les V2 sans Gemini et envoie à Alix ce qui est prêt.
+
+Termine par un résumé court : verdicts, règles ajoutées ou renforcées, réglages changés.

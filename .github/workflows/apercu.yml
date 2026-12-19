@@ -1,0 +1,34 @@
+# Test de réglages du montage : monte une vidéo sans rien publier ni enregistrer. Manuel uniquement (consomme le quota Gemini).
+name: apercu
+on:
+  workflow_dispatch:
+    inputs:
+      video: {description: "ID YouTube", required: true, default: "C32hiBVURPY"}
+permissions: {contents: write}
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -U "yt-dlp[default]" pillow numpy
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; echo "$HOME/.deno/bin" >> $GITHUB_PATH
+      - name: Aperçu
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: python3 scripts/produire.py --video "${{ inputs.video || 'C32hiBVURPY' }}" --apercu apercu
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: apercu, path: apercu/, if-no-files-found: warn}
+      - name: Aperçus sur la branche claude/apercus (lisibles sans télécharger d'artefact)
+        if: always()
+        run: |
+          [ -d apercu ] || exit 0
+          cd apercu && git init -q && git checkout -q -b claude/apercus
+          git config user.name "lobby-sport-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "aperçus ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/apercus

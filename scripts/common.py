@@ -70,3 +70,21 @@ def transact(path, fn, msg):
         if subprocess.run("git push -q origin HEAD:main", shell=True, cwd=ROOT).returncode == 0: return res
         time.sleep(2 + 3 * i)
     raise RuntimeError("transaction impossible : " + msg)
+
+
+# ---------- mémoire de montage (mise à jour par le juge Claude, relue par la production) ----------
+CONSIGNES = f"{ROOT}/memoire/consignes.md"
+REGLAGES = f"{ROOT}/memoire/reglages.json"
+JUGE = f"{ROOT}/state/juge.json"
+RETOURS = f"{ROOT}/state/retours.json"
+
+def reglages():
+    """Réglages chiffrés du montage : {nom: valeur}. Valeurs par défaut = recette d'origine."""
+    return {k: v["valeur"] for k, v in load(REGLAGES, {}).get("reglages", {}).items()}
+
+def consignes(max_chars=6000):
+    """Texte des consignes apprises, injecté tel quel dans les prompts Gemini (aucun appel en plus)."""
+    try: txt = open(CONSIGNES).read()
+    except FileNotFoundError: return ""
+    txt = txt.split("<!-- fin des consignes -->")[0]
+    return txt[:max_chars]

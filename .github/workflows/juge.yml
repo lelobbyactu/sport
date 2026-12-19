@@ -1,0 +1,45 @@
+# Le Lobby SPORT — applique les décisions du juge Claude (verdicts ok / v2 / non, consignes, réglages), puis
+# remonte les V2 (sans Gemini) et envoie sur Telegram ce qui est prêt.
+# Le juge (session Claude planifiée, voir docs/juge-claude.md) pousse juge/inbox/<horodatage>.json sur sa branche claude/… :
+# ce push déclenche ce workflow. Filet : passage toutes les 30 min.
+name: juge
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["juge/inbox/**"]
+  schedule: [{cron: "5,35 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: juge, cancel-in-progress: false}
+jobs:
+  appliquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Décisions du juge
+        id: juge
+        run: |
+          # avant la fusion de la PR du juge, main n'a pas encore scripts/juge.py : rien à faire
+          if [ ! -f scripts/juge.py ]; then echo "juge pas encore sur main"; echo "v2=non" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 scripts/juge.py relever
+      - name: Outils (seulement s'il y a une V2)
+        if: steps.juge.outputs.v2 == 'oui'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -U "yt-dlp[default]" pillow numpy
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; echo "$HOME/.deno/bin" >> $GITHUB_PATH
+      - name: V2 (remontage avec les consignes du juge, sans Gemini)
+        if: steps.juge.outputs.v2 == 'oui'
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/produire.py --v2
+      - name: Envoi Telegram de ce qui est validé par le juge
+        if: hashFiles('scripts/juge.py') != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/bot.py envoyer

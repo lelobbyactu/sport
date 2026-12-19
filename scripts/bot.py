@@ -61,7 +61,10 @@ def envoyer():
         path = f"{C.ROOT}/posts/{x['id']}/{x['id']}.mp4"
         if not os.path.exists(path): print("vidéo absente :", path); continue
         exp = C.parse(x["expires_utc"]).astimezone(C.PARIS).strftime("%d/%m %H:%M")
-        cap = (f"🏀 #{num(x)} · {x['action']['type']} · {x['action'].get('joueur', '')} · Gemini {x['action'].get('note')}/10\n"
+        j = x.get("juge") or {}
+        juge = f"⚖️ Juge : {j['raison'][:200]}\n" if j.get("raison") else ""
+        cap = (f"{'🔁 V2 · ' if x.get('v2') else ''}🏀 #{num(x)} · {x['action']['type']} · {x['action'].get('joueur', '')} · "
+               f"Gemini {x['action'].get('note')}/10\n{juge}"
                f"Source : {x['source']['titre']}\nÀ valider avant le {exp} (Paris)\n\n{x['legende']}")[:1024]
         with open(path, "rb") as f: video = f.read()
         r = tg("sendVideo", {"chat_id": chat(), "caption": cap, "supports_streaming": "true", "reply_markup": clavier(num(x))},
@@ -75,6 +78,9 @@ def lire():
     ups = tg("getUpdates", {"offset": st["offset"], "timeout": 0, "allowed_updates": ["message", "callback_query"]})
     if not ups: return
     for u in ups:
+        m = u.get("message") or {}
+        if m and str(m.get("chat", {}).get("id")) == chat() and m.get("text") and not m["text"].startswith("/"):
+            commentaire(m); continue
         if "message" in u and u["message"].get("text", "").startswith("/start"):
             cid = u["message"]["chat"]["id"]
             if not chat():
@@ -94,16 +100,65 @@ def lire():
         if x["status"] not in ("a_valider", "valide"):
             tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": f"Déjà {x['status']}"}); continue
         update(x["id"], {"status": statut, "decision": action, "decision_utc": C.iso(C.now())}, f"bot: #{n} {action}")
-        if action in ("effet", "titre"):
-            def f(d): d.setdefault("retours", []).append({"post": x["id"], "type": x["action"]["type"], "retour": action,
-                                                         "date": C.iso(C.now())})
-            C.transact(f"{C.ROOT}/state/retours.json", f, f"bot: retour {action} #{n}")
+        retour(x, action)
         tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": texte})
+        if action in ("non", "effet", "titre"):      # une phrase d'Alix vaut mieux qu'un bouton : le juge en fera une consigne
+            try:
+                r = tg("sendMessage", {"chat_id": chat(), "text": f"#{n} : en une phrase, qu'est-ce qui ne va pas ? (facultatif, "
+                                       "réponds à ce message ; le juge s'en sert pour corriger les prochains montages)",
+                                       "reply_markup": {"force_reply": True, "input_field_placeholder": "ex. on ne voit pas le dunk"}})
+                def f(d): d.setdefault("attente", {})[str(r["message_id"])] = x["id"]
+                C.transact(C.RETOURS, f, f"bot: question #{n}")
+            except Exception as e: print("question non envoyée :", e)
         try: tg("editMessageReplyMarkup", {"chat_id": chat(), "message_id": q["message"]["message_id"],
                                            "reply_markup": {"inline_keyboard": [[{"text": texte, "callback_data": "x:0"}]]}})
         except Exception: pass
     def f(d): d["offset"] = ups[-1]["update_id"] + 1
     C.transact(OFFSET, f, "bot: offset telegram")
+
+
+def retour(x, action):
+    """Chaque clic d'Alix est gardé pour le juge Claude (state/retours.json) : il le transforme en consigne de montage."""
+    def f(d):
+        d.setdefault("retours", []).append({"id": f"{x['id']}:{action}:{C.now():%Y%m%d%H%M%S}", "post": x["id"],
+                                            "type": x["action"]["type"], "retour": action, "v2": bool(x.get("v2")),
+                                            "verdict_juge": (x.get("juge") or {}).get("verdict"), "date": C.iso(C.now())})
+        d["retours"] = d["retours"][-300:]
+    C.transact(C.RETOURS, f, f"bot: retour {action} #{num(x)}")
+
+
+def commentaire(m):
+    """Texte d'Alix : réponse à la question « qu'est-ce qui ne va pas ? », ou message libre qui commence par #0005."""
+    rep_id = str((m.get("reply_to_message") or {}).get("message_id", ""))
+    txt = m["text"].strip()
+    def f(d):
+        pid = d.get("attente", {}).pop(rep_id, None)
+        if not pid and txt.startswith("#"):
+            n = txt[1:5]; pid = next((r["post"] for r in reversed(d.get("retours", [])) if r["post"].startswith(n)), None)
+        if not pid: return None
+        r = next((r for r in reversed(d.get("retours", [])) if r["post"] == pid), None)
+        if r is None:
+            r = {"id": f"{pid}:texte:{C.now():%Y%m%d%H%M%S}", "post": pid, "retour": "texte", "date": C.iso(C.now())}
+            d.setdefault("retours", []).append(r)
+        r["commentaire"] = (r.get("commentaire", "") + " " + txt).strip()[:1000]; r.pop("traite", None)
+        return pid
+    pid = C.transact(C.RETOURS, f, "bot: commentaire d'Alix")
+    if pid: say(f"📝 Noté pour #{pid[:4]} : le juge en tiendra compte au prochain passage.")
+
+
+def alerte_juge():
+    """Si des posts attendent le juge depuis trop longtemps (tâche Claude en pause ?), prévenir Alix une fois."""
+    c = C.cfg().get("juge", {}); h = c.get("alerte_h", 6); t = C.now()
+    vieux = [p for p in C.load(C.POSTS, {"posts": []})["posts"] if p["status"] == "a_juger" and not p.get("alerte")
+             and (t - C.parse(p["cree_utc"])).total_seconds() > h * 3600]
+    if not vieux: return
+    say(f"⚖️ SPORT : {len(vieux)} montage(s) attendent le juge Claude depuis plus de {h} h. La tâche planifiée du juge est "
+        "peut-être en pause (claude.ai, Tâches planifiées).")
+    ids = {p["id"] for p in vieux}
+    def f(d):
+        for p in d["posts"]:
+            if p["id"] in ids: p["alerte"] = C.iso(t)
+    C.transact(C.POSTS, f, "bot: alerte juge")
 
 
 # ---------- publier ----------
@@ -123,7 +178,7 @@ def publier(essai=False):
     c, t = C.cfg(), C.now(); slot = creneau_actuel(c, t)
     posts = C.load(C.POSTS, {"posts": []})["posts"]
     for x in posts:   # expirations
-        if x["status"] in ("a_valider", "valide") and C.parse(x["expires_utc"]) < t:
+        if x["status"] in ("a_valider", "valide", "a_juger", "v2_demandee") and C.parse(x["expires_utc"]) < t:
             update(x["id"], {"status": "expire"}, f"bot: {x['id']} expiré")
     if not slot and not essai: return print("hors créneau")
     if any(p.get("creneau") == slot for p in posts): return print("créneau déjà servi")
@@ -166,4 +221,4 @@ if __name__ == "__main__":
     if cmd in ("lire", "tout"): lire()
     if cmd in ("publier", "tout"): publier("--essai" in sys.argv)
     if cmd in ("envoyer", "tout"): envoyer()
-    if cmd == "tout": menage()
+    if cmd == "tout": alerte_juge(); menage()

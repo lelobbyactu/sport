@@ -1,0 +1,15 @@
+{
+ "_doc": "Réglages chiffrés du montage SPORT. Le juge Claude peut les changer (dans les bornes), la production les relit à chaque montage. Valeurs de départ = recette du 17 déc.",
+ "reglages": {
+  "direct_avant_max_s": {"valeur": 4.0, "min": 2.0, "max": 8.0, "doc": "secondes max de direct avant l'impact"},
+  "direct_apres_s": {"valeur": 1.5, "min": 0.4, "max": 4.0, "doc": "secondes de direct après l'impact (si pas de coupe avant)"},
+  "ralenti_avant_s": {"valeur": 0.9, "min": 0.3, "max": 2.5, "doc": "secondes de source avant l'impact dans le ralenti (x0,5)"},
+  "ralenti_apres_s": {"valeur": 0.6, "min": 0.2, "max": 2.0, "doc": "secondes de source après l'impact dans le ralenti"},
+  "ralenti_nb": {"valeur": true, "doc": "ralenti en noir et blanc (sinon couleur contrastée)"},
+  "zoom_ralenti_max": {"valeur": 1.18, "min": 1.0, "max": 1.5, "doc": "zoom max pendant le ralenti"},
+  "reaction_max_s": {"valeur": 2.0, "min": 0.0, "max": 4.0, "doc": "durée max du plan réaction (0 = pas de réaction)"},
+  "duree_min_s": {"valeur": 6.0, "min": 4.0, "max": 12.0, "doc": "garde-fou : edit plus court = rejeté sans passer au juge"},
+  "duree_max_s": {"valeur": 30.0, "min": 12.0, "max": 60.0, "doc": "garde-fou : edit plus long = rejeté"},
+  "marge_fin_video_s": {"valeur": 25.0, "min": 5.0, "max": 60.0, "doc": "garde-fou : aucune action dans les N dernières secondes du résumé (tableau final)"}
+ }
+}
