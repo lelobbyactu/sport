@@ -39,14 +39,36 @@
    "id": "0016-19_12_2026-Sport",
    "verdict": "v2",
    "date": "2026-12-19T17:53:10Z"
+  },
+  {
+   "id": "0017-19_12_2026-Sport",
+   "verdict": "non",
+   "date": "2026-12-20T06:53:28Z"
+  },
+  {
+   "id": "0018-19_12_2026-Sport",
+   "verdict": "v2",
+   "date": "2026-12-20T06:53:28Z"
+  },
+  {
+   "id": "0019-19_12_2026-Sport",
+   "verdict": "v2",
+   "date": "2026-12-20T06:53:28Z"
+  },
+  {
+   "id": "0020-19_12_2026-Sport",
+   "verdict": "v2",
+   "date": "2026-12-20T06:53:28Z"
   }
  ],
  "inbox_traites": [
   "20261219-084138.json",
-  "20261219-175254.json"
+  "20261219-175254.json",
+  "20261220-065307.json"
  ],
  "journal": [
   "2026-12-19T11:36:18Z consignes réécrites",
-  "2026-12-19T17:53:10Z consignes réécrites"
+  "2026-12-19T17:53:10Z consignes réécrites",
+  "2026-12-20T06:53:28Z consignes réécrites"
  ]
 }
