@@ -1,0 +1,21 @@
+# Classe les résumés d'un match par netteté (débit vidéo). Aucun appel Gemini, rien n'est publié. Manuel.
+name: sources
+on:
+  workflow_dispatch:
+    inputs:
+      requete: {description: "Recherche YouTube (match)", required: true}
+      url: {description: "URL d'origine (facultatif)", required: false}
+permissions: {contents: read}
+jobs:
+  classer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: |
+          pip install -q -U "yt-dlp[default]"
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; echo "$HOME/.deno/bin" >> $GITHUB_PATH
+      - name: Classement
+        env: {YT_COOKIES: "${{ secrets.YT_COOKIES }}"}
+        run: python3 scripts/sources.py "${{ inputs.requete }}" "${{ inputs.url }}"
