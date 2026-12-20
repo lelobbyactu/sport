@@ -2213,6 +2213,145 @@
    "v2": true,
    "telegram_msg": 21,
    "envoi_utc": "2026-12-20T06:59:27Z"
+  },
+  {
+   "id": "0021-20_12_2026-Sport",
+   "status": "a_juger",
+   "format": "bestof",
+   "titre": "MOUSSA DIABATÉ FERME LA BOUTIQUE",
+   "mot": "FERME LA BOUTIQUE",
+   "legende": "Moussa Diabaté et les Hornets ont fait le show dans la raquette face aux Blazers. Il mérite une place de titulaire indiscutable selon vous ?\n\n#NBA #basket",
+   "action": {
+    "type": "bestof",
+    "joueur": "Moussa Diabaté, Naz Reid",
+    "note": 9.0,
+    "fr": true,
+    "impact": 457.3
+   },
+   "actions": [
+    {
+     "debut": 454.0,
+     "impact": 457.3,
+     "fin": 458.3,
+     "type": "contre",
+     "joueur": "Moussa Diabaté",
+     "equipe": "Charlotte Hornets",
+     "pour_france": true,
+     "note": 9,
+     "rang": 1,
+     "cadre": "serre",
+     "replays": [],
+     "reaction": null,
+     "fr": true,
+     "note_eff": 10.0,
+     "fin_coupe": 461.2
+    },
+    {
+     "debut": 873.0,
+     "impact": 878.0,
+     "fin": 879.0,
+     "type": "dunk",
+     "joueur": "Naz Reid",
+     "equipe": "Charlotte Hornets",
+     "pour_france": true,
+     "note": 8,
+     "rang": 3,
+     "cadre": "serre",
+     "replays": [],
+     "reaction": null,
+     "fr": false,
+     "note_eff": 8.0,
+     "fin_coupe": 881.8
+    },
+    {
+     "debut": 942.5,
+     "impact": 946.3,
+     "fin": 947.3,
+     "type": "autre",
+     "joueur": "Moussa Diabaté",
+     "equipe": "Charlotte Hornets",
+     "pour_france": true,
+     "note": 8,
+     "rang": 4,
+     "cadre": "serre",
+     "replays": [],
+     "reaction": null,
+     "fr": true,
+     "note_eff": 9.0,
+     "fin_coupe": 950.2
+    },
+    {
+     "debut": 863.5,
+     "impact": 867.3,
+     "fin": 868.3,
+     "type": "dunk",
+     "joueur": "Naz Reid",
+     "equipe": "Charlotte Hornets",
+     "pour_france": true,
+     "note": 7,
+     "rang": 5,
+     "cadre": "serre",
+     "replays": [],
+     "reaction": null,
+     "fr": false,
+     "note_eff": 7.0,
+     "fin_coupe": 871.3
+    }
+   ],
+   "accroche": 0,
+   "montage": {
+    "format": "bestof",
+    "duree": 34.03,
+    "nb_actions": 4,
+    "drops": [
+     2.0
+    ],
+    "segments_edit": [
+     [
+      "accroche",
+      0.0,
+      456.0,
+      0.65,
+      0
+     ],
+     [
+      "action",
+      2.95,
+      454.0,
+      1.0,
+      0
+     ],
+     [
+      "action",
+      10.0,
+      873.0,
+      1.0,
+      1
+     ],
+     [
+      "action",
+      18.65,
+      942.5,
+      1.0,
+      2
+     ],
+     [
+      "action",
+      26.2,
+      863.5,
+      1.0,
+      3
+     ]
+    ]
+   },
+   "source": {
+    "id": "MA2sCf1lPzA",
+    "titre": "TRAIL BLAZERS at HORNETS | FULL GAME HIGHLIGHTS | December 19, 2026",
+    "url": "https://www.youtube.com/watch?v=MA2sCf1lPzA",
+    "chaine": "@NBA"
+   },
+   "cree_utc": "2026-12-20T20:48:59Z",
+   "expires_utc": "2026-12-22T02:48:59Z"
   }
  ]
 }
