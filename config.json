@@ -27,6 +27,23 @@
   "duree_min_s": 60,
   "duree_max_s": 1200,
   "gemini_model": "gemini-flash-latest",
+  "_doc_format": "Format des posts : « bestof » (choix d'Alix du 20/12 : best-of d'un match, accroche au ralenti x0,65, actions en direct, phrase du commentateur gardée, fondus courts, scripts/bestof.py) ; « compil » (effets par action, abandonné) ; « action » (un edit par action).",
+  "format": "bestof",
+  "compil": {
+    "duree_min_s": 20,
+    "duree_max_s": 40,
+    "actions_min": 4,
+    "actions_max": 6,
+    "note_min_action": 6,
+    "affiner": true
+  },
+  "bestof": {
+    "duree_min_s": 20,
+    "duree_max_s": 40,
+    "actions_min": 4,
+    "actions_max": 7,
+    "affiner": true
+  },
   "actions_par_video": 2,
   "videos_par_session": 2,
   "note_min_action": 7,

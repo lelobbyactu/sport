@@ -6,6 +6,8 @@
   "ralenti_avant_s": {"valeur": 0.9, "min": 0.3, "max": 2.5, "doc": "secondes de source avant l'impact dans le ralenti (x0,5)"},
   "ralenti_apres_s": {"valeur": 0.6, "min": 0.2, "max": 2.0, "doc": "secondes de source après l'impact dans le ralenti"},
   "ralenti_nb": {"valeur": true, "doc": "ralenti en noir et blanc (sinon couleur contrastée)"},
+  "rampe_avant_s": {"valeur": 0.7, "min": 0.3, "max": 1.5, "doc": "compil, effet ralenti_rampe : secondes de source avant le geste passées au ralenti x0,4"},
+  "rampe_apres_s": {"valeur": 0.4, "min": 0.2, "max": 1.2, "doc": "compil, effet ralenti_rampe : secondes de source après le geste passées au ralenti x0,4"},
   "zoom_ralenti_max": {"valeur": 1.18, "min": 1.0, "max": 1.5, "doc": "zoom max pendant le ralenti"},
   "reaction_max_s": {"valeur": 2.0, "min": 0.0, "max": 4.0, "doc": "durée max du plan réaction (0 = pas de réaction)"},
   "duree_min_s": {"valeur": 6.0, "min": 4.0, "max": 12.0, "doc": "garde-fou : edit plus court = rejeté sans passer au juge"},

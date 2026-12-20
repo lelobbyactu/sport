@@ -1,6 +1,6 @@
 {
  "id": "0019-19_12_2026-Sport",
- "status": "a_valider",
+ "status": "a_juger",
  "titre": "GIANNIS ÉCRASE TOUT SUR SON PASSAGE",
  "legende": "Giannis Antetokounmpo s'impose au rebond offensif et pulvérise le cercle en pivotant. Qui peut vraiment stopper le Greek Freak lancé vers l'arceau ?\n\n#NBA #basket",
  "action": {
@@ -8,7 +8,10 @@
   "fin": 611.0,
   "impact": 607.7,
   "replays": [],
-  "reaction": null,
+  "reaction": [
+   609.3,
+   611.0
+  ],
   "type": "dunk",
   "joueur": "Giannis",
   "note": 8.5,
@@ -106,13 +109,10 @@
     0.39
    ]
   ],
-  "visible": true,
-  "options": {
-   "reaction": false
-  }
+  "visible": true
  },
  "montage": {
-  "duree": 7.27,
+  "duree": 8.97,
   "impact": 607.7,
   "direct": [
    604.9,
@@ -128,6 +128,11 @@
     "replay",
     606.8,
     608.3
+   ],
+   [
+    "reaction",
+    609.3,
+    611.0
    ]
   ],
   "format": "bande"
@@ -138,22 +143,6 @@
   "url": "https://www.youtube.com/watch?v=tHjn2MHZifU",
   "chaine": "@NBA"
  },
- "cree_utc": "2026-12-20T06:57:32Z",
- "expires_utc": "2026-12-21T12:57:32Z",
- "alerte": "2026-12-20T01:26:33Z",
- "juge": {
-  "verdict": "v2",
-  "raison": "Dunk de Giannis visible, mais la « réaction » est un plan large de la remontée de balle : retirée.",
-  "date": "2026-12-20T06:53:28Z",
-  "decision": "20261220-065307.json"
- },
- "consignes_v2": {
-  "raison": "Réaction en plan large retirée.",
-  "reaction": false,
-  "options": {
-   "reaction": false
-  }
- },
- "v2": true,
- "telegram_msg": null
+ "cree_utc": "2026-12-19T17:59:24Z",
+ "expires_utc": "2026-12-20T23:59:24Z"
 }

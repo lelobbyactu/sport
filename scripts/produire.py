@@ -6,15 +6,15 @@ Pour les meilleures vidéos du sourcing : Gemini choisit les actions -> yt-dlp t
 
   produire.py [--n 2] [--video ID_YOUTUBE]
 """
-import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile
+import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C, analyse, montage, bot, controle
+import common as C, analyse, montage, bot, controle, compil, bestof
 
 
 def telecharger(url, dossier):
     """Télécharge la vidéo en 1080p max. YouTube bloque les serveurs : on passe par les cookies d'un compte jetable
     (secret YT_COOKIES) et deno pour le défi JS. Testé le 17/12/2026 depuis GitHub Actions : OK sans proxy."""
-    cmd = ["yt-dlp", "-q", "--no-warnings", "--no-playlist", "-f", "bv*[height<=1080]+ba/b", "--merge-output-format", "mp4",
+    cmd = ["yt-dlp", "-4", "-q", "--no-warnings", "--no-playlist", "-f", "bv*[height<=1080]+ba/b", "--merge-output-format", "mp4",
            "-o", f"{dossier}/src.%(ext)s", url]
     ck = os.environ.get("YT_COOKIES")
     if ck:
@@ -63,7 +63,128 @@ def rejet_auto(vid, a, raison):
     C.transact(C.JUGE, f, f"production: rejet auto {vid}")
 
 
+def resume_compil(actions):
+    """Champ « action » d'un post compil : résumé pour le bot et le juge (le détail est dans « actions »)."""
+    joueurs = []
+    for a in actions:
+        if a.get("joueur") and a["joueur"] not in joueurs: joueurs.append(a["joueur"])
+    return {"type": "compil", "joueur": ", ".join(joueurs[:4]), "note": max((float(a.get("note", 0)) for a in actions), default=0),
+            "fr": any(a.get("fr") for a in actions), "impact": actions[0]["impact"] if actions else 0}
+
+
+def produire_compil(vid, x, c, apercu=None):
+    """Format compil (config "format": "compil") : 1 post par vidéo, 4 à 6 actions, effet choisi par Gemini pour chacune."""
+    print(f"\n== COMPIL {x['titre']} ({x['url']})")
+    k = c.get("compil", {})
+    res = compil.analyser(x["url"])
+    acts = [a for a in res["actions"] if float(a.get("note", 0)) >= k.get("note_min_action", 6)]
+    print(f"Gemini : {len(res['actions'])} actions, {len(acts)} au-dessus du seuil ({res.get('tokens')} tokens)")
+    if len(acts) < k.get("actions_min", 4): return [], res
+    tmp = tempfile.mkdtemp(prefix="dl_"); src = telecharger(x["url"], tmp); dsrc = controle.duree(src); ok = []
+    for a in acts[: k.get("actions_max", 6)]:
+        pb = controle.action_ok(a, dsrc)
+        if pb: rejet_auto(vid, a, pb); continue
+        if k.get("affiner", True):                         # 2e passe Gemini par action : impact et cadrage précis
+            a = {**a, **analyse.affiner(src, a, dsrc)}
+            if a.get("visible") is False: rejet_auto(vid, a, "geste final pas visible (2e passe Gemini)"); continue
+            pb = controle.action_ok(a, dsrc)
+            if pb: rejet_auto(vid, a, pb); continue
+        ok.append(a)
+    if len(ok) < k.get("actions_min", 4):
+        print(f"  seulement {len(ok)} actions valables : pas de compil"); return [], res
+    plan = {"titre": res.get("titre") or x["titre"], "mot": res.get("mot", ""), "actions": compil.varier(ok)}
+    if apercu:
+        out = f"{apercu}/{vid}_compil.mp4"
+        try: print("  aperçu :", out, compil.monter_compil(src, plan, out))
+        except Exception as e: print("montage raté :", e)
+        json.dump(plan, open(out.replace(".mp4", ".json"), "w"), ensure_ascii=False, indent=1)
+        return [], res
+    n = prochain_numero(C.load(C.POSTS, {"posts": []})["posts"])
+    pid = f"{n:04d}-{C.now().astimezone(C.PARIS):%d_%m_%Y}-Sport"
+    os.makedirs(f"{C.ROOT}/posts/{pid}", exist_ok=True)
+    out = f"{C.ROOT}/posts/{pid}/{pid}.mp4"
+    try:
+        meta = compil.monter_compil(src, plan, out)
+        pb = controle.video_ok(out, k.get("duree_min_s", 20) - 3, k.get("duree_max_s", 40) + 5)
+    except Exception as e: pb = [f"montage raté : {str(e)[:200]}"]
+    if pb:
+        shutil.rmtree(f"{C.ROOT}/posts/{pid}", ignore_errors=True)
+        rejet_auto(vid, {"titre": plan["titre"], "type": "compil", "impact": 0}, " ; ".join(pb)); return [], res
+    planches_compil(src, plan["actions"], out, meta, pid)
+    post = {"id": pid, "status": statut_initial(c), "format": "compil", "titre": plan["titre"], "mot": plan["mot"],
+            "legende": legende({"legende": res.get("legende", ""), "joueur": " ".join(a.get("joueur") or "" for a in ok),
+                                "titre": plan["titre"]}, c),
+            "action": resume_compil(plan["actions"]), "actions": plan["actions"], "montage": meta,
+            "source": {"id": vid, "titre": x["titre"], "url": x["url"], "chaine": x["chaine"]},
+            "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
+    json.dump(post, open(f"{C.ROOT}/posts/{pid}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
+    print(f"  -> {pid} : compil {len(plan['actions'])} actions, effets {meta['effets']} ({meta['duree']} s)")
+    return [post], res
+
+
+def planches_compil(src, actions, out, meta, pid):
+    base = f"{C.ROOT}/posts/{pid}/{pid}"
+    try:
+        controle.planche_edit(out, meta, f"{base}_planche.jpg", n=16)
+        controle.planche_source_compil(src, actions, f"{base}_source.jpg")
+    except Exception as e: print("planche ratée :", e)
+
+
+def produire_bestof(vid, x, c, apercu=None):
+    """Format best-of (config "format": "bestof", choix d'Alix du 20/12) : 1 post par vidéo, accroche au ralenti x0,65,
+    actions en direct, phrase du commentateur gardée, fondus courts."""
+    print(f"\n== BEST-OF {x['titre']} ({x['url']})")
+    k = c.get("bestof", {})
+    res = bestof.analyser(x["url"]); acts = res["actions"]
+    print(f"Gemini : {len(acts)} actions, accroche = {res['accroche']} ({res.get('tokens')} tokens)")
+    if len(acts) < k.get("actions_min", 4): return [], res
+    tmp = tempfile.mkdtemp(prefix="dl_"); src = telecharger(x["url"], tmp); dsrc = controle.duree(src); ok = []
+    phare = acts[res["accroche"]] if acts else None
+    for a in acts[: k.get("actions_max", 7)]:
+        pb = controle.action_ok(a, dsrc)
+        if pb: rejet_auto(vid, a, pb); continue
+        if k.get("affiner", True):                     # 2e passe : impact et cadrage précis (le 4:5 suit l'action)
+            if ok: time.sleep(k.get("pause_affinage_s", 15))      # palier gratuit : quelques requêtes par minute
+            fin0 = a["fin"]; a2 = dict(analyse.affiner(src, dict(a), dsrc))
+            a2["fin"] = max(a2.get("fin", fin0), fin0)
+            if a2.get("visible") is False: rejet_auto(vid, a, "geste pas visible (2e passe Gemini)"); continue
+            if a is phare: phare = a2
+            a = a2
+        ok.append(a)
+    if len(ok) < k.get("actions_min", 4): print(f"  seulement {len(ok)} actions valables"); return [], res
+    plan = {"titre": res.get("titre") or x["titre"], "mot": res.get("mot", ""), "actions": ok,
+            "accroche": next((i for i, a in enumerate(ok) if a is phare), 0)}
+    if apercu:
+        out = f"{apercu}/{vid}_bestof.mp4"
+        try: print("  aperçu :", out, json.dumps(bestof.monter_bestof(src, plan, out), ensure_ascii=False))
+        except Exception as e: print("montage raté :", e)
+        json.dump({**plan, "legende": res.get("legende")}, open(out.replace(".mp4", ".json"), "w"), ensure_ascii=False, indent=1)
+        return [], res
+    n = prochain_numero(C.load(C.POSTS, {"posts": []})["posts"])
+    pid = f"{n:04d}-{C.now().astimezone(C.PARIS):%d_%m_%Y}-Sport"
+    os.makedirs(f"{C.ROOT}/posts/{pid}", exist_ok=True); out = f"{C.ROOT}/posts/{pid}/{pid}.mp4"
+    try:
+        meta = bestof.monter_bestof(src, plan, out)
+        pb = controle.video_ok(out, k.get("duree_min_s", 20) - 5, k.get("duree_max_s", 40) + 10)
+    except Exception as e: pb = [f"montage raté : {str(e)[:200]}"]
+    if pb:
+        shutil.rmtree(f"{C.ROOT}/posts/{pid}", ignore_errors=True)
+        rejet_auto(vid, {"titre": plan["titre"], "type": "bestof", "impact": 0}, " ; ".join(pb)); return [], res
+    planches_compil(src, ok, out, meta, pid)
+    post = {"id": pid, "status": statut_initial(c), "format": "bestof", "titre": plan["titre"], "mot": plan["mot"],
+            "legende": legende({"legende": res.get("legende", ""), "joueur": " ".join(a.get("joueur") or "" for a in ok),
+                                "titre": plan["titre"]}, c),
+            "action": {**resume_compil(ok), "type": "bestof"}, "actions": ok, "accroche": plan["accroche"], "montage": meta,
+            "source": {"id": vid, "titre": x["titre"], "url": x["url"], "chaine": x["chaine"]},
+            "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
+    json.dump(post, open(f"{C.ROOT}/posts/{pid}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
+    print(f"  -> {pid} : best-of {len(ok)} actions ({meta['duree']} s)")
+    return [post], res
+
+
 def produire_video(vid, x, c, apercu=None):
+    if c.get("format") == "bestof": return produire_bestof(vid, x, c, apercu)
+    if c.get("format") == "compil": return produire_compil(vid, x, c, apercu)
     print(f"\n== {x['titre']} ({x['url']})")
     res = analyse.analyser(x["url"])
     actions = [a for a in res["actions"] if a.get("note_eff", float(a.get("note", 0))) >= c["note_min_action"]][: c["actions_par_video"]]
@@ -103,7 +224,19 @@ def produire_video(vid, x, c, apercu=None):
 
 
 # ---------- V2 demandée par le juge Claude (aucun appel Gemini : le juge donne les corrections) ----------
-CHAMPS_V2 = ("titre", "mot", "legende", "impact", "direct_force", "replay", "reaction", "centre", "options")
+CHAMPS_V2 = ("titre", "mot", "legende", "impact", "direct_force", "replay", "reaction", "centre", "options", "plan", "ordre")
+
+
+def v2_compil(x, cons, src, c):
+    """V2 d'une compil : le juge corrige le plan (effets, transitions, instants, ordre, actions retirées), on remonte."""
+    acts = compil.appliquer_corrections(x["actions"], cons)
+    if len(acts) < 3: raise RuntimeError(f"plus que {len(acts)} actions après corrections")
+    plan = {"titre": cons.get("titre") or x["titre"], "mot": cons.get("mot") or x.get("mot", ""), "actions": acts}
+    out = f"{C.ROOT}/posts/{x['id']}/{x['id']}.mp4"
+    meta = compil.monter_compil(src, plan, out); k = c.get("compil", {})
+    pb = "; ".join(controle.video_ok(out, k.get("duree_min_s", 20) - 3, k.get("duree_max_s", 40) + 5)) or None
+    if not pb: planches_compil(src, acts, out, meta, x["id"])
+    return plan, meta, pb
 
 
 def appliquer_v2(action, cons):
@@ -126,6 +259,18 @@ def produire_v2(c):
             if x["source"]["id"] not in sources:
                 sources[x["source"]["id"]] = telecharger(x["source"]["url"], tempfile.mkdtemp(prefix="dl_"))
             src = sources[x["source"]["id"]]
+            if x.get("format") == "compil":
+                plan, meta, pb = v2_compil(x, cons, src, c)
+                if not pb:
+                    champs = {"status": "a_valider", "v2": True, "actions": plan["actions"], "action": resume_compil(plan["actions"]),
+                              "montage": meta, "titre": plan["titre"], "mot": plan["mot"],
+                              "legende": cons.get("legende_complete") or x["legende"], "telegram_msg": None,
+                              "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
+                    json.dump({**x, **champs}, open(f"{C.ROOT}/posts/{pid}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
+                    C.commit(f"production: V2 {pid}", ["posts"])
+                    C.transact(C.POSTS, lambda d: next(p for p in d["posts"] if p["id"] == pid).update(champs), f"production: V2 {pid} prête")
+                    print(f"  -> V2 compil {pid} prête ({meta['duree']} s)"); continue
+                raise RuntimeError(pb)
             a = appliquer_v2(x["action"], cons)
             pb = controle.action_ok(a, controle.duree(src))
             out = f"{C.ROOT}/posts/{pid}/{pid}.mp4"
