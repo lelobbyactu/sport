@@ -1,0 +1,527 @@
+{
+ "titre": "FINALE D'ANTHOLOGIE DES BLEUS",
+ "mot": "D'ANTHOLOGIE",
+ "score": "FRANCE 40 - 34 AFRIQUE DU SUD",
+ "actions": [
+  {
+   "rang": 1,
+   "debut": 921.0,
+   "impact": 927.0,
+   "fin": 928.0,
+   "type": "autre",
+   "joueur": "Théo Attissogbe",
+   "equipe": "France",
+   "pour_france": true,
+   "note": 10,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": [
+    930.2,
+    934.7
+   ],
+   "fr": false,
+   "note_eff": 10.0,
+   "affine": {
+    "impact": 927.0,
+    "direct": [
+     926.9,
+     930.0
+    ],
+    "replay": null,
+    "reaction": [
+     930.2,
+     934.7
+    ],
+    "visible": true
+   },
+   "impact_gemini": 927.8,
+   "centre": [
+    [
+     926.9,
+     0.55
+    ],
+    [
+     927.4,
+     0.67
+    ],
+    [
+     927.9,
+     0.6
+    ],
+    [
+     928.4,
+     0.82
+    ],
+    [
+     928.9,
+     0.58
+    ],
+    [
+     929.4,
+     0.68
+    ],
+    [
+     929.9,
+     0.66
+    ],
+    [
+     930.0,
+     0.67
+    ]
+   ],
+   "visible": true,
+   "fin_coupe": 930.2
+  },
+  {
+   "rang": 2,
+   "debut": 274.0,
+   "impact": 280.0,
+   "fin": 281.0,
+   "type": "autre",
+   "joueur": "Émilien Gailleton",
+   "equipe": "France",
+   "pour_france": true,
+   "note": 9,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": [
+    281.2,
+    287.5
+   ],
+   "fr": false,
+   "note_eff": 9.0,
+   "affine": {
+    "impact": 280.0,
+    "direct": [
+     276.2,
+     281.0
+    ],
+    "replay": null,
+    "reaction": [
+     281.2,
+     287.5
+    ],
+    "visible": true
+   },
+   "impact_gemini": 280.0,
+   "centre": [
+    [
+     276.2,
+     0.53
+    ],
+    [
+     276.5,
+     0.5
+    ],
+    [
+     277.0,
+     0.46
+    ],
+    [
+     277.5,
+     0.43
+    ],
+    [
+     278.0,
+     0.38
+    ],
+    [
+     278.5,
+     0.35
+    ],
+    [
+     279.0,
+     0.33
+    ],
+    [
+     279.5,
+     0.3
+    ],
+    [
+     280.0,
+     0.28
+    ],
+    [
+     280.5,
+     0.31
+    ],
+    [
+     281.0,
+     0.31
+    ]
+   ],
+   "visible": true,
+   "fin_coupe": 284.0
+  },
+  {
+   "rang": 3,
+   "debut": 785.7,
+   "impact": 791.7,
+   "fin": 792.7,
+   "type": "autre",
+   "joueur": "Charles Ollivon",
+   "equipe": "France",
+   "pour_france": true,
+   "note": 8,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": [
+    796.7,
+    800.9
+   ],
+   "fr": false,
+   "note_eff": 8.0,
+   "affine": {
+    "impact": 791.7,
+    "direct": [
+     786.0,
+     795.2
+    ],
+    "replay": {
+     "debut": 805.5,
+     "fin": 808.7,
+     "impact": 808.5
+    },
+    "reaction": [
+     796.7,
+     800.9
+    ],
+    "visible": true
+   },
+   "impact_gemini": 793.5,
+   "replay": [
+    805.5,
+    808.7,
+    808.5
+   ],
+   "centre": [
+    [
+     786.0,
+     0.35
+    ],
+    [
+     786.5,
+     0.36
+    ],
+    [
+     787.0,
+     0.37
+    ],
+    [
+     787.5,
+     0.38
+    ],
+    [
+     788.0,
+     0.38
+    ],
+    [
+     788.5,
+     0.38
+    ],
+    [
+     789.0,
+     0.38
+    ],
+    [
+     789.5,
+     0.4
+    ],
+    [
+     790.0,
+     0.42
+    ],
+    [
+     790.5,
+     0.44
+    ],
+    [
+     791.0,
+     0.47
+    ],
+    [
+     791.5,
+     0.48
+    ],
+    [
+     792.0,
+     0.5
+    ],
+    [
+     792.5,
+     0.52
+    ],
+    [
+     793.0,
+     0.5
+    ],
+    [
+     793.5,
+     0.48
+    ],
+    [
+     794.0,
+     0.45
+    ],
+    [
+     794.5,
+     0.43
+    ],
+    [
+     795.0,
+     0.4
+    ],
+    [
+     805.5,
+     0.65
+    ],
+    [
+     806.0,
+     0.68
+    ],
+    [
+     806.5,
+     0.68
+    ],
+    [
+     807.0,
+     0.68
+    ],
+    [
+     807.5,
+     0.65
+    ],
+    [
+     808.0,
+     0.6
+    ],
+    [
+     808.5,
+     0.6
+    ]
+   ],
+   "visible": true,
+   "fin_coupe": 794.9
+  },
+  {
+   "rang": 4,
+   "debut": 160.5,
+   "impact": 166.5,
+   "fin": 167.5,
+   "type": "autre",
+   "joueur": "Anthony Jelonch",
+   "equipe": "France",
+   "pour_france": true,
+   "note": 8,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": null,
+   "fr": false,
+   "note_eff": 8.0,
+   "affine": {
+    "impact": 166.5,
+    "direct": [
+     162.4,
+     171.2
+    ],
+    "replay": null,
+    "reaction": null,
+    "visible": true
+   },
+   "impact_gemini": 165.5,
+   "centre": [
+    [
+     162.4,
+     0.54
+    ],
+    [
+     163.0,
+     0.52
+    ],
+    [
+     163.5,
+     0.44
+    ],
+    [
+     164.0,
+     0.44
+    ],
+    [
+     164.5,
+     0.51
+    ],
+    [
+     165.0,
+     0.51
+    ],
+    [
+     165.5,
+     0.54
+    ],
+    [
+     166.0,
+     0.52
+    ],
+    [
+     166.5,
+     0.51
+    ],
+    [
+     167.0,
+     0.5
+    ],
+    [
+     167.5,
+     0.5
+    ],
+    [
+     168.0,
+     0.5
+    ],
+    [
+     168.5,
+     0.5
+    ],
+    [
+     169.0,
+     0.48
+    ],
+    [
+     169.5,
+     0.48
+    ],
+    [
+     170.0,
+     0.48
+    ],
+    [
+     170.5,
+     0.47
+    ],
+    [
+     171.0,
+     0.47
+    ]
+   ],
+   "visible": true,
+   "fin_coupe": 170.5
+  },
+  {
+   "rang": 5,
+   "debut": 15.899999999999999,
+   "impact": 24.9,
+   "fin": 25.9,
+   "type": "autre",
+   "joueur": "Louis Bielle-Biarrey",
+   "equipe": "France",
+   "pour_france": true,
+   "note": 7,
+   "cadre": "large",
+   "replays": [],
+   "reaction": null,
+   "fr": false,
+   "note_eff": 7.0,
+   "affine": {
+    "impact": 24.9,
+    "direct": [
+     15.0,
+     25.2
+    ],
+    "replay": null,
+    "reaction": null,
+    "visible": true
+   },
+   "impact_gemini": 24.5,
+   "centre": [
+    [
+     15.0,
+     0.4
+    ],
+    [
+     15.5,
+     0.4
+    ],
+    [
+     16.0,
+     0.4
+    ],
+    [
+     16.5,
+     0.4
+    ],
+    [
+     17.0,
+     0.42
+    ],
+    [
+     17.5,
+     0.42
+    ],
+    [
+     18.0,
+     0.43
+    ],
+    [
+     18.5,
+     0.43
+    ],
+    [
+     19.0,
+     0.44
+    ],
+    [
+     19.5,
+     0.45
+    ],
+    [
+     20.0,
+     0.5
+    ],
+    [
+     20.5,
+     0.53
+    ],
+    [
+     21.0,
+     0.55
+    ],
+    [
+     21.5,
+     0.2
+    ],
+    [
+     22.0,
+     0.17
+    ],
+    [
+     22.5,
+     0.2
+    ],
+    [
+     23.0,
+     0.25
+    ],
+    [
+     23.5,
+     0.3
+    ],
+    [
+     24.0,
+     0.35
+    ],
+    [
+     24.5,
+     0.4
+    ],
+    [
+     25.0,
+     0.43
+    ]
+   ],
+   "visible": true,
+   "fin_coupe": 28.9
+  }
+ ],
+ "accroche": 0,
+ "legende": "Au bout du suspense face aux doubles champions du monde sud-africains, le XV de France arrache un sacre légendaire. Est-ce le plus grand match de rugby de l'histoire ?"
+}
