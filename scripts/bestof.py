@@ -122,7 +122,7 @@ def cadre(sw, sh, centre, a, b, large=False):
         cx = M.expr_x(M.lisse(pts), a) if len(pts) >= 2 else "0.5"
         z = ZOOM_LARGE if large else 1.0
         w = f"ih*4/5/{z}"; h = f"ih/{z}"
-        return (f"hqdn3d=1.2:1.2:4:4,crop=w={w}:h={h}:x=clip(({cx})*iw-({w})/2\\,0\\,iw-({w})):y=ih*0.38-({h})*0.38,"
+        return (f"yadif=mode=send_frame:deint=interlaced,hqdn3d=1.2:1.2:4:4,crop=w={w}:h={h}:x=clip(({cx})*iw-({w})/2\\,0\\,iw-({w})):y=ih*0.38-({h})*0.38,"
                 f"scale={VW}:{VH}:flags=lanczos,unsharp=5:5:0.6,setsar=1")
     return f"scale={VW}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,crop={VW}:{VH},setsar=1"
 
@@ -156,6 +156,9 @@ def borner(a, dmax=10.0, apres=1.0, dmin_avant=6.0):
 def monter_bestof(src, plan, out):
     sw, sh, _ = M.probe(src); tmp = tempfile.mkdtemp(prefix="bestof_")
     acts = [borner(a) for a in plan["actions"]]; clips, segs, drops = [], [], []
+    dmax_total = plan.get("duree_max_s", 40.0)       # 20-40 s : on retire les dernières actions (les moins fortes) tant que ça dépasse
+    est = lambda L: 2.0 + sum(a["fin"] - a["debut"] + 1.0 for a in L) - FONDU * len(L)
+    while len(acts) > 3 and est(acts) > dmax_total: acts = acts[:-1]
     k = plan.get("accroche", 0)
     if k is not None and 0 <= k < len(acts):           # accroche : l'action phare au ralenti, geste ~1,2 s après le début
         a = acts[k]; d0, f0 = a["impact"] - 1.3, a["impact"] + 0.7
