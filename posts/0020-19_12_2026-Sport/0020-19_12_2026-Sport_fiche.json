@@ -1,6 +1,6 @@
 {
  "id": "0020-19_12_2026-Sport",
- "status": "a_juger",
+ "status": "a_valider",
  "titre": "BABA MILLER DÉCOLLE EN ALLEY-OOP",
  "legende": "Contre-attaque éclair des Clippers conclue par un alley-oop monumental de Baba Miller. Le plus beau dunk de la rencontre ?\n\n#NBA #basket",
  "action": {
@@ -9,7 +9,7 @@
   "impact": 435.8,
   "replays": [],
   "reaction": [
-   438.0,
+   439.0,
    440.8
   ],
   "type": "alley-oop",
@@ -22,7 +22,7 @@
   "note_eff": 8.0
  },
  "montage": {
-  "duree": 7.97,
+  "duree": 7.77,
   "impact": 435.8,
   "direct": [
    434.3,
@@ -41,8 +41,8 @@
    ],
    [
     "reaction",
-    438.0,
-    440.0
+    439.0,
+    440.8
    ]
   ],
   "format": "bande"
@@ -53,6 +53,22 @@
   "url": "https://www.youtube.com/watch?v=tHjn2MHZifU",
   "chaine": "@NBA"
  },
- "cree_utc": "2026-12-19T18:03:31Z",
- "expires_utc": "2026-12-21T00:03:31Z"
+ "cree_utc": "2026-12-20T06:59:12Z",
+ "expires_utc": "2026-12-21T12:59:12Z",
+ "alerte": "2026-12-20T01:26:33Z",
+ "juge": {
+  "verdict": "v2",
+  "raison": "Alley-oop de Miller bien cadré, mais la réaction commence par un plan large : recalée sur le gros plan de Miller.",
+  "date": "2026-12-20T06:53:28Z",
+  "decision": "20261220-065307.json"
+ },
+ "consignes_v2": {
+  "raison": "Réaction recalée sur le gros plan de Miller.",
+  "reaction": [
+   439.0,
+   440.8
+  ]
+ },
+ "v2": true,
+ "telegram_msg": null
 }
