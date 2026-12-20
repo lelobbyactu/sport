@@ -1,0 +1,163 @@
+{
+ "id": "0022-20_12_2026-Sport",
+ "status": "a_juger",
+ "format": "bestof",
+ "titre": "OKONGWU DÉTRUIT LE CERCLE",
+ "mot": "DÉTRUIT",
+ "legende": "Onyeka Okongwu et les Hawks ont fait régner leur loi face au Magic. Atlanta peut-il viser le top 6 à l'Est ?\n\n#NBA #basket",
+ "action": {
+  "type": "bestof",
+  "joueur": "Onyeka Okongwu, Dyson Daniels, Nickeil Alexander-Walker",
+  "note": 9.5,
+  "fr": false,
+  "impact": 518.7
+ },
+ "actions": [
+  {
+   "debut": 515.0,
+   "impact": 518.7,
+   "fin": 519.7,
+   "type": "dunk",
+   "joueur": "Onyeka Okongwu",
+   "equipe": "Atlanta Hawks",
+   "pour_france": true,
+   "note": 9.5,
+   "rang": 1,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": null,
+   "fr": false,
+   "note_eff": 9.5,
+   "fin_coupe": 522.7
+  },
+  {
+   "debut": 564.5,
+   "impact": 567.2,
+   "fin": 568.2,
+   "type": "contre",
+   "joueur": "Dyson Daniels",
+   "equipe": "Atlanta Hawks",
+   "pour_france": true,
+   "note": 9.0,
+   "rang": 2,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": null,
+   "fr": false,
+   "note_eff": 9.0,
+   "fin_coupe": 569.5
+  },
+  {
+   "debut": 821.0,
+   "impact": 824.8,
+   "fin": 825.8,
+   "type": "dunk",
+   "joueur": "Onyeka Okongwu",
+   "equipe": "Atlanta Hawks",
+   "pour_france": true,
+   "note": 8.5,
+   "rang": 3,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": null,
+   "fr": false,
+   "note_eff": 8.5,
+   "fin_coupe": 828.7
+  },
+  {
+   "debut": 688.5,
+   "impact": 691.5,
+   "fin": 692.5,
+   "type": "autre",
+   "joueur": "Dyson Daniels",
+   "equipe": "Atlanta Hawks",
+   "pour_france": true,
+   "note": 8.0,
+   "rang": 4,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": null,
+   "fr": false,
+   "note_eff": 8.0,
+   "fin_coupe": 695.2
+  },
+  {
+   "debut": 373.5,
+   "impact": 377.4,
+   "fin": 378.4,
+   "type": "autre",
+   "joueur": "Nickeil Alexander-Walker",
+   "equipe": "Atlanta Hawks",
+   "pour_france": true,
+   "note": 8.0,
+   "rang": 5,
+   "cadre": "serre",
+   "replays": [],
+   "reaction": null,
+   "fr": false,
+   "note_eff": 8.0,
+   "fin_coupe": 381.1
+  }
+ ],
+ "accroche": 0,
+ "montage": {
+  "format": "bestof",
+  "duree": 37.1,
+  "nb_actions": 5,
+  "drops": [
+   2.0
+  ],
+  "segments_edit": [
+   [
+    "accroche",
+    0.0,
+    517.4,
+    0.65,
+    0
+   ],
+   [
+    "action",
+    2.93,
+    515.0,
+    1.0,
+    0
+   ],
+   [
+    "action",
+    10.51,
+    564.5,
+    1.0,
+    1
+   ],
+   [
+    "action",
+    15.39,
+    821.0,
+    1.0,
+    2
+   ],
+   [
+    "action",
+    22.94,
+    688.5,
+    1.0,
+    3
+   ],
+   [
+    "action",
+    29.49,
+    373.5,
+    1.0,
+    4
+   ]
+  ]
+ },
+ "source": {
+  "id": "zHFiKpiyyaQ",
+  "titre": "MAGIC at HAWKS | FULL GAME HIGHLIGHTS | December 19, 2026",
+  "url": "https://www.youtube.com/watch?v=zHFiKpiyyaQ",
+  "chaine": "@NBA"
+ },
+ "cree_utc": "2026-12-20T21:04:12Z",
+ "expires_utc": "2026-12-22T03:04:12Z"
+}
