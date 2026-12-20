@@ -162,7 +162,7 @@ def produire_bestof(vid, x, c, apercu=None):
             a = a2
         ok.append(a)
     if len(ok) < k.get("actions_min_apres_controle", 3): print(f"  seulement {len(ok)} actions valables"); return [], res
-    plan = {"titre": res.get("titre") or x["titre"], "mot": res.get("mot", ""), "actions": ok,
+    plan = {"titre": res.get("titre") or x["titre"], "mot": res.get("mot", ""), "score": res.get("score", ""), "actions": ok,
             "accroche": next((i for i, a in enumerate(ok) if a is phare), 0)}
     if apercu:
         out = f"{apercu}/{vid}_bestof.mp4"

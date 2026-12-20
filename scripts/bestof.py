@@ -39,6 +39,7 @@ Règles : plans en direct seulement (pas de replay, pas de ralenti, pas de table
 - on doit COMPRENDRE l'action : "debut" = le moment où elle naît (récupération du ballon, turnover, interception, coup d'envoi du mouvement, passe qui lance l'attaque), "impact" = le geste final (essai, but, panier). Entre "debut" et "impact" il y a 5 à 9 secondes, JAMAIS plus de 10 s au total : si le mouvement est plus long, ne le retiens pas ; ne montre pas seulement le ballon qui passe la ligne ;
 - "fin" = 1 seconde après le geste final, sans la célébration ;
 - uniquement des actions où "pour_france" est true ; préfère les plans serrés ; les plus belles actions d'abord.
+Donne aussi "score" : le score FINAL du match écrit « FRANCE 40 - 34 AFRIQUE DU SUD » (noms en français, MAJUSCULES, lu dans la vidéo, jamais inventé ; chaîne vide si tu ne le vois pas) ;
 Donne aussi "accroche" : le rang de l'action la plus forte ET en plan serré (c'est elle qui ouvre la vidéo, rejouée au ralenti : jamais un plan large) ; "titre" (français, MAJUSCULES, 3 à 6 mots, accrocheur) ; "mot" (1 ou 2 mots du titre à surligner) ; "legende" (1 à 2 phrases, ton direct, finit par une question au public).
 Ligne éditoriale : public FRANÇAIS ; à spectacle égal, préfère un joueur français ({fr}).
 Réponds uniquement en JSON : {{"match": "équipe A vs équipe B", "titre": "…", "mot": "…", "legende": "…", "accroche": 1, "actions": [ … ]}}"""
@@ -68,6 +69,23 @@ def analyser(url):
     out["accroche"] = next((i for i, a in enumerate(acts) if rang(a) == r), 0)
     out["actions"] = acts
     return out
+
+
+def image_score(texte, path):
+    """Bandeau du score, sous la vidéo : pastille noire, texte blanc Unbounded, scores en vert menthe (DA du compte)."""
+    from PIL import Image, ImageDraw, ImageFont
+    da = C.cfg()["da"]; img = Image.new("RGBA", (W, 130), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    for taille in (46, 40, 34, 28):
+        f = ImageFont.truetype(M.FONT, taille); larg = f.getlength(texte)
+        if larg <= W - 160: break
+    x0, y0 = (W - larg) / 2 - 34, 22
+    d.rounded_rectangle([x0, y0, x0 + larg + 68, y0 + taille + 46], radius=26, fill=(17, 17, 20, 235))
+    x = (W - larg) / 2
+    for mot in texte.split(" "):
+        chiffre = mot.strip("-").isdigit()
+        d.text((x, y0 + 21), mot, font=f, fill=da["accent"] if chiffre else "#FFFFFF")
+        x += f.getlength(mot + " ")
+    img.save(path)
 
 
 def run(a):
@@ -158,10 +176,13 @@ def monter_bestof(src, plan, out):
     if not fv: pv, pa = "[v1]", "[a1]"
     run([*ins, "-filter_complex", fc, "-map", pv, "-map", pa, *ENC, f"{tmp}/corps.mp4"])
     M.image_titre(plan["titre"], plan.get("mot", ""), 300, fond=False, path=f"{tmp}/titre.png")
+    score = (plan.get("score") or "").strip()
+    if score: image_score(score, f"{tmp}/score.png")
     fc2 = (f"[0:v]split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=12:2,"
-           f"eq=brightness=-0.18:saturation=0.9,scale={W}:{H}[bg];[bg][b]overlay=0:{VY}[c];[c][1:v]overlay=0:{VY - 290},format=yuv420p[v];"
+           f"eq=brightness=-0.18:saturation=0.9,scale={W}:{H}[bg];[bg][b]overlay=0:{VY}[c];[c][1:v]overlay=0:{VY - 290}"
+           + (f"[d];[d][2:v]overlay=0:{VY + VH + 10}" if score else "") + f",format=yuv420p[v];"
            f"[0:a]afade=t=out:st={max(0, total - 0.6):.2f}:d=0.6[au]")
-    run(["-i", f"{tmp}/corps.mp4", "-i", f"{tmp}/titre.png", "-filter_complex", fc2, "-map", "[v]", "-map", "[au]",
+    run(["-i", f"{tmp}/corps.mp4", "-i", f"{tmp}/titre.png", *(["-i", f"{tmp}/score.png"] if score else []), "-filter_complex", fc2, "-map", "[v]", "-map", "[au]",
          "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "24M",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out])
     run(["-ss", f"{drops[0] if drops else 1:.2f}", "-i", out, "-frames:v", "1", "-q:v", "3", out.replace(".mp4", "_cover.jpg")])
