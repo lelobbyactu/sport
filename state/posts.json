@@ -2136,7 +2136,8 @@
     }
    },
    "v2": true,
-   "telegram_msg": null
+   "telegram_msg": 20,
+   "envoi_utc": "2026-12-20T06:59:23Z"
   },
   {
    "id": "0020-19_12_2026-Sport",
