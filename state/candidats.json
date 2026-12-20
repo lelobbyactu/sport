@@ -1394,7 +1394,7 @@
    "actions": []
   },
   "om1nelgtTUU": {
-   "statut": "nouveau",
+   "statut": "erreur",
    "vu_utc": "2026-12-20T06:11:22Z",
    "titre": "BULLS at MAVERICKS | FULL GAME HIGHLIGHTS | December 19, 2026",
    "publie": "2026-12-20T03:57:54+00:00",
@@ -1408,7 +1408,9 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 4.03
+   "note": 4.03,
+   "erreur": "Gemini indisponible (quota ?)",
+   "actions": []
   },
   "zHFiKpiyyaQ": {
    "statut": "nouveau",
