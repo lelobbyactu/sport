@@ -137,6 +137,7 @@ def produire_bestof(vid, x, c, apercu=None):
     k = c.get("bestof", {})
     res = bestof.analyser(x["url"]); acts = res["actions"]
     print(f"Gemini : {len(acts)} actions, accroche = {res['accroche']} ({res.get('tokens')} tokens)")
+    print(json.dumps({k: res.get(k) for k in ("titre", "mot", "legende", "accroche", "actions")}, ensure_ascii=False))
     if len(acts) < k.get("actions_min", 4): return [], res
     tmp = tempfile.mkdtemp(prefix="dl_"); src = telecharger(x["url"], tmp); dsrc = controle.duree(src); ok = []
     phare = acts[res["accroche"]] if acts else None
@@ -151,7 +152,7 @@ def produire_bestof(vid, x, c, apercu=None):
             if a is phare: phare = a2
             a = a2
         ok.append(a)
-    if len(ok) < k.get("actions_min", 4): print(f"  seulement {len(ok)} actions valables"); return [], res
+    if len(ok) < k.get("actions_min_apres_controle", 3): print(f"  seulement {len(ok)} actions valables"); return [], res
     plan = {"titre": res.get("titre") or x["titre"], "mot": res.get("mot", ""), "actions": ok,
             "accroche": next((i for i, a in enumerate(ok) if a is phare), 0)}
     if apercu:
