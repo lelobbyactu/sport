@@ -8,13 +8,13 @@ Pour les meilleures vidéos du sourcing : Gemini choisit les actions -> yt-dlp t
 """
 import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C, analyse, montage, bot, controle, compil, bestof
+import common as C, analyse, montage, bot, controle, compil, bestof, sources
 
 
 def telecharger(url, dossier):
     """Télécharge la vidéo en 1080p max. YouTube bloque les serveurs : on passe par les cookies d'un compte jetable
     (secret YT_COOKIES) et deno pour le défi JS. Testé le 17/12/2026 depuis GitHub Actions : OK sans proxy."""
-    cmd = ["yt-dlp", "-4", "-q", "--no-warnings", "--no-playlist", "-S", f"res:{C.cfg().get('source_hauteur_max', 1440)}", "-f", "bv*+ba/b", "--merge-output-format", "mp4",
+    cmd = ["yt-dlp", "-4", "-q", "--no-warnings", "--no-playlist", "-S", f"res:{C.cfg().get('source_hauteur_max', 1440)},tbr", "-f", "bv*+ba/b", "--merge-output-format", "mp4",
            "-o", f"{dossier}/src.%(ext)s", url]
     ck = os.environ.get("YT_COOKIES")
     if ck:
@@ -139,6 +139,11 @@ def produire_bestof(vid, x, c, apercu=None):
     actions en direct, phrase du commentateur gardée, fondus courts."""
     print(f"\n== BEST-OF {x['titre']} ({x['url']})")
     k = c.get("bestof", {})
+    if k.get("meilleure_source", True):            # même match, autre résumé nettement plus net ? (avant Gemini : les temps suivent la vidéo)
+        try:
+            u = sources.meilleure(x["titre"], x["url"])
+            if u != x["url"]: print(f"  source plus nette retenue : {u}"); x = {**x, "url": u}
+        except Exception as e: print("  choix de source raté :", str(e)[:150])
     res = bestof.analyser(x["url"]); acts = res["actions"]
     print(f"Gemini : {len(acts)} actions, accroche = {res['accroche']} ({res.get('tokens')} tokens)")
     print(json.dumps({k: res.get(k) for k in ("titre", "mot", "legende", "accroche", "actions")}, ensure_ascii=False))
