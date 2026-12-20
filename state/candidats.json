@@ -1413,7 +1413,7 @@
    "actions": []
   },
   "zHFiKpiyyaQ": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-20T06:11:22Z",
    "titre": "MAGIC at HAWKS | FULL GAME HIGHLIGHTS | December 19, 2026",
    "publie": "2026-12-20T03:12:50+00:00",
@@ -1427,7 +1427,40 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.05,
-   "note": 3.21
+   "note": 3.21,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "dunk",
+     "joueur": "Onyeka Okongwu",
+     "note": 9.5,
+     "impact": 518.7
+    },
+    {
+     "type": "contre",
+     "joueur": "Dyson Daniels",
+     "note": 9.0,
+     "impact": 567.2
+    },
+    {
+     "type": "dunk",
+     "joueur": "Onyeka Okongwu",
+     "note": 8.5,
+     "impact": 824.8
+    },
+    {
+     "type": "autre",
+     "joueur": "Dyson Daniels",
+     "note": 8.0,
+     "impact": 691.5
+    },
+    {
+     "type": "autre",
+     "joueur": "Nickeil Alexander-Walker",
+     "note": 8.0,
+     "impact": 377.4
+    }
+   ]
   },
   "MA2sCf1lPzA": {
    "statut": "produit",
