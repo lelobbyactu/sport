@@ -1,10 +1,9 @@
-# Classe les résumés d'un match par netteté (débit vidéo). Aucun appel Gemini, rien n'est publié. Manuel.
+# Classe les résumés d'un match par netteté (débit vidéo). Aucun appel Gemini, rien n'est publié. Se lance quand tests/sources.txt change.
 name: sources
 on:
-  workflow_dispatch:
-    inputs:
-      requete: {description: "Recherche YouTube (match)", required: true}
-      url: {description: "URL d'origine (facultatif)", required: false}
+  push:
+    branches: ["claude/**"]
+    paths: ["tests/sources.txt"]      # ligne 1 : recherche YouTube ; ligne 2 (facultatif) : URL d'origine
 permissions: {contents: read}
 jobs:
   classer:
@@ -18,4 +17,4 @@ jobs:
           curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; echo "$HOME/.deno/bin" >> $GITHUB_PATH
       - name: Classement
         env: {YT_COOKIES: "${{ secrets.YT_COOKIES }}"}
-        run: python3 scripts/sources.py "${{ inputs.requete }}" "${{ inputs.url }}"
+        run: python3 scripts/sources.py "$(sed -n 1p tests/sources.txt)" "$(sed -n 2p tests/sources.txt)"
