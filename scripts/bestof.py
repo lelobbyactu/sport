@@ -125,10 +125,12 @@ def morceau(src, sw, sh, act, a, b, out, vitesse=1.0):
     return duree(out)
 
 
-def borner(a, dmax=10.0, apres=1.0):
+def borner(a, dmax=10.0, apres=1.0, dmin_avant=6.0):
     """Règle d'Alix : 6 à 10 s par action au grand maximum, que le contexte (la récupération du ballon) et la fin du geste.
-    Fin = impact + 1 s (pas de célébration) ; si c'est plus long que dmax, on garde les dmax dernières secondes."""
+    Fin = impact + 1 s (pas de célébration) ; au moins dmin_avant s de contexte avant le geste (Gemini place souvent le début
+    trop tard : on ne voit alors que l'essai, sans l'action) ; si c'est plus long que dmax, on garde les dmax dernières secondes."""
     a["fin"] = min(a["fin"], a["impact"] + apres)
+    if a["impact"] - a["debut"] < dmin_avant: a["debut"] = max(0.0, a["impact"] - dmin_avant)   # Gemini démarre trop tard : on remonte
     if a["fin"] - a["debut"] > dmax: a["debut"] = a["fin"] - dmax
     return a
 
