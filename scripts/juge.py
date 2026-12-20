@@ -14,7 +14,9 @@ import common as C
 
 VERDICTS = ("ok", "v2", "non")
 CHAMPS_V2 = ("raison", "titre", "mot", "legende", "legende_complete", "impact", "direct_force", "replay", "reaction",
-             "centre", "options")
+             "centre", "options", "plan", "ordre")
+CHAMPS_PLAN = ("type", "joueur", "note", "debut", "fin", "impact", "replay", "reaction", "effet", "effet_gemini", "pourquoi",
+               "flash", "transition", "garder_reaction", "fr")
 FIN = "<!-- fin des consignes -->"
 
 
@@ -30,7 +32,9 @@ def dossier():
     a_juger = [{"id": p["id"], "titre": p["titre"], "legende": p["legende"], "v2_deja_faite": bool(p.get("v2")),
                 "action": {k: p["action"].get(k) for k in ("type", "joueur", "note", "debut", "fin", "impact", "replay",
                                                             "reaction", "mot", "fr")},
-                "montage": p.get("montage"), "source": p["source"], "fichiers": chemins(p["id"])}
+                "montage": p.get("montage"), "source": p["source"], "fichiers": chemins(p["id"]),
+                **({"format": "compil", "plan": [{"i": i, **{k: a.get(k) for k in CHAMPS_PLAN}} for i, a in enumerate(p["actions"])]}
+                   if p.get("format") == "compil" else {})}
                for p in posts if p["status"] == "a_juger"]
     retours = [{**r, "titre": par_id.get(r["post"], {}).get("titre"), "fichiers": chemins(r["post"]),
                 "verdict_juge": (par_id.get(r["post"], {}).get("juge") or {}).get("verdict")}

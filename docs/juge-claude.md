@@ -30,6 +30,12 @@ Le compte raconte les **émotions** du sport (voir consignes E1-E3). Vérifie da
 3. **Montage** : le direct se lance avant le geste et montre l'impact ; le ralenti est centré sur le geste et ne traîne pas ; la réaction montre une émotion (joueur, banc, public), pas un plan large de plus ; durée 8-20 s ; rien de coupé au mauvais moment.
 4. **Rendu et DA** : vidéo qui remplit l'écran sous le bandeau titre (pas de grande zone noire), action au centre du cadre, image nette, bandeaux TV (score, tweets) pas au centre, titre Unbounded blanc avec le mot surligné vert menthe #00FF88 lisible.
 
+### Compils (`"format": "compil"` dans le dossier, format par défaut depuis le 19/12)
+Une compil = un best-of de 20 à 40 s, 4 à 6 actions d'un même match. Le dossier donne le `plan` : pour chaque action `i` (0 = la première montrée), son `effet` choisi par Gemini, la phrase `pourquoi`, le `flash`, la `transition` vers la suivante et `garder_reaction`. La planche de l'edit (16 images) indique `#n segment` ; `_source.jpg` montre 4 images par action (`#n src …`). En plus de la grille ci-dessus, vérifie :
+5. **Chaque effet sert son action** (demande d'Alix : « pas le montage par défaut ») : `ralenti_rampe` pour un envol, une frappe, un dunk ; `arret_image` pour un contact (contre, tacle, parade) ; `zoom_impact` pour un geste technique ou un plan large ; `replay_ralenti` quand un autre angle existe ; `aucun` quand l'action va vite et se lit seule. Un effet plaqué sans raison visible = correction.
+6. **Variété et rythme** : jamais deux fois de suite le même effet (le code le force, mais vérifie le résultat), 2 flashs max et seulement sur les gestes décisifs, une accroche forte dans les 2 premières secondes, la fin sur l'action la plus forte ou la plus émouvante, au moins un gros plan d'émotion.
+7. **Pas d'action faible** : une action banale ou illisible dans la compil se retire (`retirer`), elle ne justifie pas un `non` s'il en reste au moins 3 bonnes.
+
 Verdicts :
 - `ok` : tout passe. Tu peux corriger la légende seulement (champ `legende`, texte complet avec hashtags).
 - `v2` : le fond est bon (vraie action, bien choisie) mais quelque chose se corrige sans nouvelle analyse : titre ou mot faux, instants mal calés, ralenti trop long, mauvaise réaction, options de recette. Une seule V2 par post : elle part ensuite à Alix marquée 🔁 V2 sans repasser par toi. Une V2 déjà faite et encore mauvaise = `non`.
@@ -46,9 +52,14 @@ Tous les temps sont en secondes de la vidéo SOURCE (lis-les sur `_source.jpg`).
 - `centre` : `[[temps, x], …]` position horizontale de l'action (0 = gauche, 1 = droite) pour recadrer ;
 - `options` : `{"ralenti": bool, "ralenti_nb": bool, "arret_image": bool, "reaction": bool}`.
 
+Pour une **compil**, corrige le plan au lieu des champs d'une action :
+- `plan` : `[{"i": 2, "effet": "arret_image", "pourquoi": "…"}, {"i": 4, "impact": 412.6, "flash": true}, {"i": 1, "retirer": true}]` : chaque entrée vise l'action `i` du plan et remplace les champs donnés (`effet`, `flash`, `transition`, `garder_reaction`, `impact`, `direct_force`, `replay`, `reaction`, `centre`), ou la retire ;
+- `ordre` : `[3, 0, 1, 2, 4]` nouvel ordre de montage (indices du plan d'origine), appliqué après `plan` ;
+- `titre`, `mot`, `legende_complete` comme pour un post simple.
+
 ## Mettre à jour la mémoire
 - `memoire/consignes.md` : renvoie le fichier COMPLET dans `consignes_md`. Garde la structure (sections, marqueur `<!-- fin des consignes -->`). Une règle = une ligne à l'impératif, concrète, que Gemini peut appliquer en choisissant l'action, les instants ou le titre (« Ne choisis pas… », « Le titre doit… »), avec origine et compteur `vue N fois`. Si l'erreur existe déjà, incrémente le compteur et précise la règle au lieu d'en ajouter une. Fusionne les doublons ; au-delà de 40 règles, retire les plus faibles. Ne touche pas aux règles E (ligne éditoriale d'Alix). Ajoute une ligne datée au journal (sous le marqueur).
-- `reglages` : seulement si la même erreur chiffrée revient au moins 2 fois (ex. ralenti trop long 2 fois → `ralenti_avant_s` plus bas). Une valeur hors bornes est ramenée dans les bornes.
+- `reglages` : seulement si la même erreur chiffrée revient au moins 2 fois (ex. ralenti trop long 2 fois → `ralenti_avant_s` plus bas ; ralenti en rampe des compils trop long → `rampe_avant_s`/`rampe_apres_s`). Une valeur hors bornes est ramenée dans les bornes.
 - `retours_traites` : les `id` des retours d'Alix que tu as digérés.
 
 ## Décision à pousser
