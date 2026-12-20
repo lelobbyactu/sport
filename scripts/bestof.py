@@ -29,6 +29,42 @@ ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-pix_fmt", "yuv4
        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
 
 
+PROMPT = """Tu es le monteur de « Le Lobby SPORT », un compte Instagram/TikTok français. Format : best-of d'un match de {dmin} à {dmax} secondes, que de l'action, comme les meilleurs comptes officiels.
+
+Regarde ce résumé et choisis les {nmin} à {nmax} plus belles actions (celles qu'un fan partagerait : essais, buts, paniers spectaculaires, franchissements, gros plaquages, arrêts, gestes techniques). Soit les meilleures actions du match, soit celles du joueur qui a fait le match si un joueur domine. Pour chaque action, les temps depuis le début de la vidéo au format TEXTE "MM:SS.d" (ex. "01:23.5") :
+- "debut" : quand l'action se lance (assez tôt pour la comprendre, 2 à 5 s avant le geste), "fin" : juste après le geste décisif (pas la célébration), "impact" : l'instant précis du geste (aplatissement, ballon dans le filet / le cercle, plaquage, arrêt) ;
+- "type" : un de {types} ; "joueur" : nom usuel en France ; "note" : spectacle sur 10 ; "rang" : position dans le montage (1 = la première montrée).
+Règles : plans en direct seulement (pas de replay, pas de ralenti, pas de plan trop large où l'on ne voit rien, pas de tableau de score, pas les 25 dernières secondes) ; les plus belles actions d'abord ; chaque action fait 3 à 8 secondes.
+Donne aussi "accroche" : le rang de l'action la plus forte, rejouée au ralenti en ouverture ; "titre" (français, MAJUSCULES, 3 à 6 mots, accrocheur) ; "mot" (1 ou 2 mots du titre à surligner) ; "legende" (1 à 2 phrases, ton direct, finit par une question au public).
+Ligne éditoriale : public FRANÇAIS ; à spectacle égal, préfère un joueur français ({fr}).
+Réponds uniquement en JSON : {{"match": "équipe A vs équipe B", "titre": "…", "mot": "…", "legende": "…", "accroche": 1, "actions": [ … ]}}"""
+
+
+def analyser(url):
+    """1 appel Gemini : les actions du best-of, dans l'ordre de montage (les temps sont affinés ensuite par action)."""
+    import analyse as A
+    c = C.cfg(); k = c.get("bestof", {})
+    txt = PROMPT.format(dmin=k.get("duree_min_s", 20), dmax=k.get("duree_max_s", 40), nmin=k.get("actions_min", 4),
+                        nmax=k.get("actions_max", 7), types=", ".join(A.TYPES), fr=", ".join(c.get("joueurs_fr", [])) or "aucun")
+    body = {"contents": [{"parts": [{"file_data": {"file_uri": url, "mime_type": "video/*"}}, {"text": txt + A.bloc_consignes()}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
+    model = c.get("gemini_model", "gemini-flash-latest")
+    for essai in range(2):
+        try: out = A._analyser(body, model); break
+        except json.JSONDecodeError as e:
+            print("JSON Gemini illisible :", e)
+            if essai: raise
+    def rang(a):
+        try: return float(a.get("rang"))
+        except (TypeError, ValueError): return 99 + a["debut"] / 1e4
+    acts = sorted(out.get("actions", []), key=rang)
+    try: r = float(out.get("accroche", 1))
+    except (TypeError, ValueError): r = 1
+    out["accroche"] = next((i for i, a in enumerate(acts) if rang(a) == r), 0)
+    out["actions"] = acts
+    return out
+
+
 def run(a):
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", *a], capture_output=True, text=True)
     if r.returncode: raise RuntimeError(r.stderr[-1200:])
