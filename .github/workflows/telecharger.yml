@@ -26,7 +26,7 @@ jobs:
           while read -r q; do
             [ -z "$q" ] && continue; i=$((i+1))
             sec=""; case "$q" in *"|"*) sec="--download-sections ${q#*|}"; q="${q%%|*}";; esac
-            yt-dlp $sec --force-keyframes-at-cuts --cookies /tmp/cookies.txt --no-playlist -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 \
+            yt-dlp -4 $sec --force-keyframes-at-cuts --cookies /tmp/cookies.txt --no-playlist -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 \
               --print-to-file "%(id)s | %(title)s | %(channel)s | %(duration)s s" out/info.txt -o "/tmp/src$i.%(ext)s" "$q" 2>&1 | grep -E "ERROR" | cut -c1-300 || true
             f=$(ls /tmp/src$i.mp4 2>/dev/null) || continue
             # < 95 Mo pour GitHub
