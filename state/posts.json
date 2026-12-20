@@ -1582,7 +1582,7 @@
   },
   {
    "id": "0017-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "rejete_juge",
    "titre": "LE CONTRE DÉCISIF AU BUZZER",
    "legende": "Kyshawn George surgit pour bâcher Jalen Brunson et offrir la victoire aux Wizards dans les ultimes secondes. Le clutch play de la nuit ?\n\n#NBA #basket",
    "action": {
@@ -1788,11 +1788,17 @@
    },
    "cree_utc": "2026-12-19T17:51:28Z",
    "expires_utc": "2026-12-20T23:51:28Z",
-   "alerte": "2026-12-20T01:26:33Z"
+   "alerte": "2026-12-20T01:26:33Z",
+   "juge": {
+    "verdict": "non",
+    "raison": "Contre décisif filmé de très loin : le geste se passe en haut à gauche, hors du cadre vertical, et le ralenti reprend le même plan large.",
+    "date": "2026-12-20T06:53:28Z",
+    "decision": "20261220-065307.json"
+   }
   },
   {
    "id": "0018-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "v2_demandee",
    "titre": "ALEX SARR DÉTRUIT LE CERCLE",
    "legende": "Servi sur un plateau par Trae Young, le Français Alex Sarr sanctionne avec un énorme dunk à deux mains. Jusqu'où peut-il monter ?\n\n#NBA #basket",
    "action": {
@@ -1960,11 +1966,24 @@
    },
    "cree_utc": "2026-12-19T17:54:17Z",
    "expires_utc": "2026-12-20T23:54:17Z",
-   "alerte": "2026-12-20T01:26:33Z"
+   "alerte": "2026-12-20T01:26:33Z",
+   "juge": {
+    "verdict": "v2",
+    "raison": "Dunk de Sarr lisible au cercle, mais la réaction montre un autre joueur au visage neutre : retirée.",
+    "date": "2026-12-20T06:53:28Z",
+    "decision": "20261220-065307.json"
+   },
+   "consignes_v2": {
+    "raison": "Réaction retirée (joueur neutre, pas l'auteur du dunk).",
+    "reaction": false,
+    "options": {
+     "reaction": false
+    }
+   }
   },
   {
    "id": "0019-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "v2_demandee",
    "titre": "GIANNIS ÉCRASE TOUT SUR SON PASSAGE",
    "legende": "Giannis Antetokounmpo s'impose au rebond offensif et pulvérise le cercle en pivotant. Qui peut vraiment stopper le Greek Freak lancé vers l'arceau ?\n\n#NBA #basket",
    "action": {
@@ -2109,11 +2128,24 @@
    },
    "cree_utc": "2026-12-19T17:59:24Z",
    "expires_utc": "2026-12-20T23:59:24Z",
-   "alerte": "2026-12-20T01:26:33Z"
+   "alerte": "2026-12-20T01:26:33Z",
+   "juge": {
+    "verdict": "v2",
+    "raison": "Dunk de Giannis visible, mais la « réaction » est un plan large de la remontée de balle : retirée.",
+    "date": "2026-12-20T06:53:28Z",
+    "decision": "20261220-065307.json"
+   },
+   "consignes_v2": {
+    "raison": "Réaction en plan large retirée.",
+    "reaction": false,
+    "options": {
+     "reaction": false
+    }
+   }
   },
   {
    "id": "0020-19_12_2026-Sport",
-   "status": "a_juger",
+   "status": "v2_demandee",
    "titre": "BABA MILLER DÉCOLLE EN ALLEY-OOP",
    "legende": "Contre-attaque éclair des Clippers conclue par un alley-oop monumental de Baba Miller. Le plus beau dunk de la rencontre ?\n\n#NBA #basket",
    "action": {
@@ -2168,7 +2200,20 @@
    },
    "cree_utc": "2026-12-19T18:03:31Z",
    "expires_utc": "2026-12-21T00:03:31Z",
-   "alerte": "2026-12-20T01:26:33Z"
+   "alerte": "2026-12-20T01:26:33Z",
+   "juge": {
+    "verdict": "v2",
+    "raison": "Alley-oop de Miller bien cadré, mais la réaction commence par un plan large : recalée sur le gros plan de Miller.",
+    "date": "2026-12-20T06:53:28Z",
+    "decision": "20261220-065307.json"
+   },
+   "consignes_v2": {
+    "raison": "Réaction recalée sur le gros plan de Miller.",
+    "reaction": [
+     439.0,
+     440.8
+    ]
+   }
   }
  ]
 }
