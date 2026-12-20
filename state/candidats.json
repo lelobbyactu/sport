@@ -1430,7 +1430,7 @@
    "note": 3.21
   },
   "MA2sCf1lPzA": {
-   "statut": "nouveau",
+   "statut": "produit",
    "vu_utc": "2026-12-20T06:11:22Z",
    "titre": "TRAIL BLAZERS at HORNETS | FULL GAME HIGHLIGHTS | December 19, 2026",
    "publie": "2026-12-20T02:21:25+00:00",
@@ -1444,7 +1444,40 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 4.74
+   "note": 4.74,
+   "erreur": null,
+   "actions": [
+    {
+     "type": "contre",
+     "joueur": "Moussa Diabaté",
+     "note": 9,
+     "impact": 457.3
+    },
+    {
+     "type": "dunk",
+     "joueur": "Brandon Miller",
+     "note": 8,
+     "impact": 468.3
+    },
+    {
+     "type": "dunk",
+     "joueur": "Naz Reid",
+     "note": 8,
+     "impact": 878.0
+    },
+    {
+     "type": "autre",
+     "joueur": "Moussa Diabaté",
+     "note": 8,
+     "impact": 946.3
+    },
+    {
+     "type": "dunk",
+     "joueur": "Naz Reid",
+     "note": 7,
+     "impact": 867.3
+    }
+   ]
   },
   "9aWLFsf7xk0": {
    "statut": "ecarte",
