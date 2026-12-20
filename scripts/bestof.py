@@ -33,9 +33,13 @@ PROMPT = """Tu es le monteur de « Le Lobby SPORT », un compte Instagram/TikTok
 
 Regarde ce résumé et choisis les {nmin} à {nmax} plus belles actions (celles qu'un fan partagerait : essais, buts, paniers spectaculaires, franchissements, gros plaquages, arrêts, gestes techniques). Soit les meilleures actions du match, soit celles du joueur qui a fait le match si un joueur domine. Pour chaque action, les temps depuis le début de la vidéo au format TEXTE "MM:SS.d" (ex. "01:23.5") :
 - "debut" : quand l'action se lance (assez tôt pour la comprendre, 2 à 5 s avant le geste), "fin" : juste après le geste décisif (pas la célébration), "impact" : l'instant précis du geste (aplatissement, ballon dans le filet / le cercle, plaquage, arrêt) ;
-- "type" : un de {types} ; "joueur" : nom usuel en France ; "note" : spectacle sur 10 ; "rang" : position dans le montage (1 = la première montrée).
-Règles : plans en direct seulement (pas de replay, pas de ralenti, pas de plan trop large où l'on ne voit rien, pas de tableau de score, pas les 25 dernières secondes) ; les plus belles actions d'abord ; chaque action fait 3 à 8 secondes.
-Donne aussi "accroche" : le rang de l'action la plus forte, rejouée au ralenti en ouverture ; "titre" (français, MAJUSCULES, 3 à 6 mots, accrocheur) ; "mot" (1 ou 2 mots du titre à surligner) ; "legende" (1 à 2 phrases, ton direct, finit par une question au public).
+- "type" : un de {types} ; "joueur" : nom usuel en France ; "equipe" : l'équipe qui réussit l'action ; "pour_france" : true si c'est l'équipe de France ou un joueur français (ou, sans Français dans le match, le camp du joueur mis en avant), false pour l'adversaire ;
+- "note" : spectacle sur 10 ; "rang" : position dans le montage (1 = la première montrée) ; "cadre" : "serre" si on voit bien les joueurs (plan serré, caméra proche), "large" si ce sont des silhouettes lointaines.
+Règles : plans en direct seulement (pas de replay, pas de ralenti, pas de tableau de score, pas les 25 dernières secondes) ;
+- on doit COMPRENDRE l'action : "debut" = le moment où elle naît (récupération du ballon, turnover, interception, coup d'envoi du mouvement, passe qui lance l'attaque), "impact" = le geste final (essai, but, panier). Entre "debut" et "impact" il y a 5 à 9 secondes, JAMAIS plus de 10 s au total : si le mouvement est plus long, ne le retiens pas ; ne montre pas seulement le ballon qui passe la ligne ;
+- "fin" = 1 seconde après le geste final, sans la célébration ;
+- uniquement des actions où "pour_france" est true ; préfère les plans serrés ; les plus belles actions d'abord.
+Donne aussi "accroche" : le rang de l'action la plus forte ET en plan serré (c'est elle qui ouvre la vidéo, rejouée au ralenti : jamais un plan large) ; "titre" (français, MAJUSCULES, 3 à 6 mots, accrocheur) ; "mot" (1 ou 2 mots du titre à surligner) ; "legende" (1 à 2 phrases, ton direct, finit par une question au public).
 Ligne éditoriale : public FRANÇAIS ; à spectacle égal, préfère un joueur français ({fr}).
 Réponds uniquement en JSON : {{"match": "équipe A vs équipe B", "titre": "…", "mot": "…", "legende": "…", "accroche": 1, "actions": [ … ]}}"""
 
@@ -57,7 +61,8 @@ def analyser(url):
     def rang(a):
         try: return float(a.get("rang"))
         except (TypeError, ValueError): return 99 + a["debut"] / 1e4
-    acts = sorted(out.get("actions", []), key=rang)
+    acts = [a for a in out.get("actions", []) if a.get("pour_france") is not False]     # jamais une action adverse
+    acts = sorted(acts, key=rang)
     try: r = float(out.get("accroche", 1))
     except (TypeError, ValueError): r = 1
     out["accroche"] = next((i for i, a in enumerate(acts) if rang(a) == r), 0)
@@ -90,19 +95,24 @@ def fin_de_phrase(src, fin, mini=0.5, maxi=3.0):
     return fin + min(lisse)[1] * pas
 
 
-def cadre(sw, sh, centre, a, b):
+ZOOM_LARGE = 1.3          # plan large : on resserre sur l'action pour qu'on voie les joueurs (la source doit être en 1440p+)
+
+
+def cadre(sw, sh, centre, a, b, large=False):
     if sw > sh:
         pts = [p for p in (centre or []) if a - 1 <= p[0] <= b + 1]
         cx = M.expr_x(M.lisse(pts), a) if len(pts) >= 2 else "0.5"
-        return (f"crop=w=ih*4/5:h=ih:x=clip(({cx})*iw-ih*2/5\\,0\\,iw-ih*4/5):y=0,"
-                f"scale={VW}:{VH}:flags=lanczos,unsharp=5:5:0.4,setsar=1")
+        z = ZOOM_LARGE if large else 1.0
+        w = f"ih*4/5/{z}"; h = f"ih/{z}"
+        return (f"hqdn3d=1.2:1.2:4:4,crop=w={w}:h={h}:x=clip(({cx})*iw-({w})/2\\,0\\,iw-({w})):y=ih*0.38-({h})*0.38,"
+                f"scale={VW}:{VH}:flags=lanczos,unsharp=5:5:0.6,setsar=1")
     return f"scale={VW}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,crop={VW}:{VH},setsar=1"
 
 
 def morceau(src, sw, sh, act, a, b, out, vitesse=1.0):
     """Un plan 4:5 avec son. Au ralenti : vidéo étirée sans interpolation, son d'ambiance du même moment
     (la voix ralentie sonne faux), baissé."""
-    vf = cadre(sw, sh, act.get("centre"), a, b)
+    vf = cadre(sw, sh, act.get("centre"), a, b, large=act.get("cadre") == "large")
     if vitesse < 1:
         vf += f",setpts={1 / vitesse:.4f}*PTS"
         d = (b - a) / vitesse
@@ -115,9 +125,17 @@ def morceau(src, sw, sh, act, a, b, out, vitesse=1.0):
     return duree(out)
 
 
+def borner(a, dmax=10.0, apres=1.0):
+    """Règle d'Alix : 6 à 10 s par action au grand maximum, que le contexte (la récupération du ballon) et la fin du geste.
+    Fin = impact + 1 s (pas de célébration) ; si c'est plus long que dmax, on garde les dmax dernières secondes."""
+    a["fin"] = min(a["fin"], a["impact"] + apres)
+    if a["fin"] - a["debut"] > dmax: a["debut"] = a["fin"] - dmax
+    return a
+
+
 def monter_bestof(src, plan, out):
     sw, sh, _ = M.probe(src); tmp = tempfile.mkdtemp(prefix="bestof_")
-    acts = plan["actions"]; clips, segs, drops = [], [], []
+    acts = [borner(a) for a in plan["actions"]]; clips, segs, drops = [], [], []
     k = plan.get("accroche", 0)
     if k is not None and 0 <= k < len(acts):           # accroche : l'action phare au ralenti, geste ~1,2 s après le début
         a = acts[k]; d0, f0 = a["impact"] - 1.3, a["impact"] + 0.7

@@ -109,5 +109,7 @@
   "juge": {
     "actif": true,
     "alerte_h": 6
-  }
+  },
+  "source_hauteur_max": 1440,
+  "_doc_source": "Résolution max téléchargée (yt-dlp -S res:N prend la plus proche en dessous). 1440 : un plan large recadré de près reste net."
 }
