@@ -6,7 +6,7 @@ Pour les meilleures vidéos du sourcing : Gemini choisit les actions -> yt-dlp t
 
   produire.py [--n 2] [--video ID_YOUTUBE]
 """
-import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile
+import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C, analyse, montage, bot, controle, compil, bestof
 
@@ -144,10 +144,12 @@ def produire_bestof(vid, x, c, apercu=None):
         pb = controle.action_ok(a, dsrc)
         if pb: rejet_auto(vid, a, pb); continue
         if k.get("affiner", True):                     # 2e passe : impact et cadrage précis (le 4:5 suit l'action)
-            fin0 = a["fin"]; a2 = analyse.affiner(src, a, dsrc)
+            if ok: time.sleep(k.get("pause_affinage_s", 15))      # palier gratuit : quelques requêtes par minute
+            fin0 = a["fin"]; a2 = dict(analyse.affiner(src, dict(a), dsrc))
             a2["fin"] = max(a2.get("fin", fin0), fin0)
             if a2.get("visible") is False: rejet_auto(vid, a, "geste pas visible (2e passe Gemini)"); continue
-            a.clear(); a.update(a2)
+            if a is phare: phare = a2
+            a = a2
         ok.append(a)
     if len(ok) < k.get("actions_min", 4): print(f"  seulement {len(ok)} actions valables"); return [], res
     plan = {"titre": res.get("titre") or x["titre"], "mot": res.get("mot", ""), "actions": ok,
