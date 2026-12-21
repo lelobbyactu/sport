@@ -1,0 +1,101 @@
+{
+ "id": "0023-21_12_2026-Sport",
+ "status": "a_valider",
+ "format": "top50",
+ "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
+ "mot": "ZIDANE DE LA TÊTE",
+ "legende": "N°1/50 des moments marquants du sport français : Finale de la Coupe du monde, France-Brésil 3-0, doublé de tête de Zidane (12/07/1998). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+ "action": {
+  "type": "top50",
+  "joueur": "",
+  "note": 10,
+  "fr": true,
+  "impact": 145.0
+ },
+ "actions": [
+  {
+   "debut": 139.5,
+   "fin": 156.0,
+   "impact": 145.0,
+   "note": 9.5,
+   "cadre": "serre",
+   "description": "Zinédine Zidane ouvre le score d'une tête puissante sur corner avant d'exulter avec ses coéquipiers.",
+   "fin_coupe": 157.5
+  },
+  {
+   "debut": 220.0,
+   "fin": 233.0,
+   "impact": 223.0,
+   "note": 10.0,
+   "cadre": "serre",
+   "description": "Juste avant la mi-temps, Zidane s'élève à nouveau sur corner pour inscrire un doublé de la tête légendaire.",
+   "fin_coupe": 233.5
+  },
+  {
+   "debut": 408.0,
+   "fin": 424.0,
+   "impact": 411.0,
+   "note": 9.0,
+   "cadre": "serre",
+   "description": "Emmanuel Petit parachève le triomphe français d'un tir croisé imparable pour le 3-0 en toute fin de match.",
+   "fin_coupe": 426.9
+  },
+  {
+   "debut": 433.0,
+   "fin": 447.0,
+   "impact": 444.0,
+   "note": 10.0,
+   "cadre": "serre",
+   "description": "Sur les mots mythiques de Thierry Roland, Didier Deschamps soulève la première Coupe du monde de l'histoire des Bleus.",
+   "fin_coupe": 450.0
+  }
+ ],
+ "accroche": null,
+ "montage": {
+  "format": "top50",
+  "duree": 67.08,
+  "nb_actions": 4,
+  "drops": [],
+  "segments_edit": [
+   [
+    "action",
+    0.0,
+    139.5,
+    1.0,
+    0
+   ],
+   [
+    "action",
+    17.88,
+    220.0,
+    1.0,
+    1
+   ],
+   [
+    "action",
+    31.27,
+    408.0,
+    1.0,
+    2
+   ],
+   [
+    "action",
+    50.05,
+    433.0,
+    1.0,
+    3
+   ]
+  ]
+ },
+ "source": {
+  "id": "FPIDrQcyKuo",
+  "titre": "Finale de la Coupe du monde, France-Brésil 3-0, doublé de tête de Zidane",
+  "url": "https://www.youtube.com/watch?v=FPIDrQcyKuo",
+  "chaine": "top50"
+ },
+ "top50": {
+  "rang": 1
+ },
+ "cree_utc": "2026-12-21T12:06:02Z",
+ "expires_utc": "2026-12-25T06:06:02Z"
+}
