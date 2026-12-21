@@ -8,7 +8,7 @@ Pour les meilleures vidéos du sourcing : Gemini choisit les actions -> yt-dlp t
 """
 import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C, analyse, montage, bot, controle, compil, bestof
+import common as C, analyse, montage, bot, controle, compil, bestof, top50
 
 
 def telecharger(url, dossier):
@@ -189,6 +189,46 @@ def produire_bestof(vid, x, c, apercu=None):
     return [post], res
 
 
+def prochain_moment():
+    """Série Top 50 : le plus petit rang « a_faire » qui a un titre (3 lignes) dans state/top50.json."""
+    ms = C.load(f"{C.ROOT}/state/top50.json", {"moments": []})["moments"]
+    return next((m for m in sorted(ms, key=lambda m: m["rang"]) if m.get("statut") == "a_faire" and m.get("titre")), None)
+
+
+def produire_top50(c):
+    """Format top50 (config "format": "top50", choix d'Alix du 21/12/2026) : 1 clip de 40 s à 1 min 10 par moment de la série,
+    template Top 50 (bandeau, numéro /50, titre qui part en pop à 2,5 s), séquences choisies par Gemini sur la vidéo FR du moment."""
+    m = prochain_moment()
+    if not m: return print("série Top 50 : aucun moment prêt (titre manquant ou tous faits)")
+    print(f"\n== TOP 50 #{m['rang']} {m['moment']} ({m['url']})")
+    n = prochain_numero(C.load(C.POSTS, {"posts": []})["posts"])
+    pid = f"{n:04d}-{C.now().astimezone(C.PARIS):%d_%m_%Y}-Sport"; dossier = f"{C.ROOT}/posts/{pid}"; os.makedirs(dossier, exist_ok=True)
+    try:
+        out, seqs, meta, tokens, src = top50.produire(m, dossier)
+        os.replace(out, f"{dossier}/{pid}.mp4"); os.replace(out.replace(".mp4", "_cover.jpg"), f"{dossier}/{pid}_cover.jpg"); out = f"{dossier}/{pid}.mp4"
+        pb = controle.video_ok(out, top50.DMIN - 3, top50.DMAX + 5)
+    except analyse.QuotaJour: shutil.rmtree(dossier, ignore_errors=True); raise
+    except Exception as e: pb = [f"montage raté : {str(e)[:250]}"]
+    if pb:
+        shutil.rmtree(dossier, ignore_errors=True); bot.say(f"⚠️ SPORT Top 50 #{m['rang']} : {' ; '.join(pb)}")
+        raise RuntimeError(" ; ".join(pb))
+    planches_compil(src, seqs, out, meta, pid)
+    titre = " ".join(m["titre"]); mot = m["titre"][m.get("hl", 1)]
+    legende_ = f"N°{m['rang']}/50 des moments marquants du sport français : {m['moment']} ({m['date']}). C'est quoi ton moment préféré ?\n\n{c.get('hashtags_top50', c.get('hashtags', ''))}"
+    post = {"id": pid, "status": "a_valider", "format": "top50", "titre": titre, "mot": mot, "legende": legende_,
+            "action": {"type": "top50", "joueur": "", "note": 10, "fr": True, "impact": seqs[0]["impact"]}, "actions": seqs, "accroche": None,
+            "montage": meta, "source": {"id": m["url"].split("v=")[-1], "titre": m["moment"], "url": m["url"], "chaine": "top50"},
+            "top50": {"rang": m["rang"]}, "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"] * 3))}
+    json.dump(post, open(f"{dossier}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
+    C.commit(f"production: Top 50 #{m['rang']}", ["posts"])
+    C.transact(C.POSTS, lambda d: d.setdefault("posts", []).append(post), f"production: Top 50 #{m['rang']} {statut_initial(c)}")
+    def marque(d):
+        for x in d["moments"]:
+            if x["rang"] == m["rang"]: x["statut"] = "produit"; x["post"] = pid
+    C.transact(f"{C.ROOT}/state/top50.json", marque, f"production: Top 50 #{m['rang']} produit")
+    print(f"  -> {pid} : Top 50 #{m['rang']} ({meta['duree']} s, {len(seqs)} séquences)")
+
+
 def produire_video(vid, x, c, apercu=None):
     if c.get("format") == "bestof": return produire_bestof(vid, x, c, apercu)
     if c.get("format") == "compil": return produire_compil(vid, x, c, apercu)
@@ -339,6 +379,11 @@ def main():
         todo = sorted(((k, v) for k, v in vids.items() if v["statut"] == "nouveau" and "note" in v), key=lambda kv: -kv[1]["note"])
         todo = todo[: o.n or c["videos_par_session"]]
     if not o.video: produire_v2(c)                      # V2 en attente (si juge.yml ne les a pas déjà faites)
+    if c.get("format") == "top50" and not o.video:     # série Top 50 : 1 moment par session, la veille YouTube n'est pas utilisée
+        try: produire_top50(c)
+        except analyse.QuotaJour as e: print(f"{e} : le moment reste à faire pour la prochaine session")
+        except Exception as e: print("ERREUR :", e)
+        return bot.envoyer()
     if not todo: return print("rien à produire")
     for vid, x in todo:
         if analyse.QUOTA_JOUR_EPUISE: print("quota Gemini du jour épuisé : fin de la session"); break
