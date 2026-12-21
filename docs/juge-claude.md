@@ -57,6 +57,12 @@ Pour une **compil**, corrige le plan au lieu des champs d'une action :
 - `ordre` : `[3, 0, 1, 2, 4]` nouvel ordre de montage (indices du plan d'origine), appliqué après `plan` ;
 - `titre`, `mot`, `legende_complete` comme pour un post simple.
 
+Pour un **best-of** (`"format": "bestof"`, format actuel depuis le 20/12), même principe : le dossier donne le `plan` (actions dans l'ordre de montage, `i` = 0 pour la première, temps source `debut`/`impact`/`fin`, `cadre`) et `accroche` (index de l'action rejouée au ralenti x0,65 en ouverture). Corrige avec :
+- `plan` : `[{"i": 1, "debut": 210.4, "impact": 217.9}, {"i": 3, "retirer": true}, {"i": 0, "cadre": "large"}]` : champs `debut`, `fin`, `impact`, `centre`, `cadre`, `garder_phrase`, `joueur`, ou `retirer` (si tu changes `impact` sans `fin`, la fin passe à impact + 1 s ; chaque action reste bornée à 10 s) ;
+- `ordre` : nouvel ordre (indices d'origine ; une action absente de l'ordre est retirée) ;
+- `accroche` : index d'origine de l'action à rejouer en ouverture (une action en plan serré, la plus forte) ;
+- `titre`, `mot`, `legende_complete` comme ci-dessus. Il faut au moins 3 actions après corrections, sinon choisis `non`.
+
 ## Mettre à jour la mémoire
 - `memoire/consignes.md` : renvoie le fichier COMPLET dans `consignes_md`. Garde la structure (sections, marqueur `<!-- fin des consignes -->`). Une règle = une ligne à l'impératif, concrète, que Gemini peut appliquer en choisissant l'action, les instants ou le titre (« Ne choisis pas… », « Le titre doit… »), avec origine et compteur `vue N fois`. Si l'erreur existe déjà, incrémente le compteur et précise la règle au lieu d'en ajouter une. Fusionne les doublons ; au-delà de 40 règles, retire les plus faibles. Ne touche pas aux règles E (ligne éditoriale d'Alix). Ajoute une ligne datée au journal (sous le marqueur).
 - `reglages` : seulement si la même erreur chiffrée revient au moins 2 fois (ex. ralenti trop long 2 fois → `ralenti_avant_s` plus bas ; ralenti en rampe des compils trop long → `rampe_avant_s`/`rampe_apres_s`). Une valeur hors bornes est ramenée dans les bornes.

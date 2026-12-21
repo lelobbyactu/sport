@@ -133,6 +133,36 @@ def borner(a, dmax=10.0, apres=1.0):
     return a
 
 
+CHAMPS_CORRIGEABLES = ("debut", "fin", "impact", "centre", "cadre", "garder_phrase", "joueur", "type", "note")
+
+
+def appliquer_corrections(actions, accroche, cons):
+    """V2 demandée par le juge Claude (consignes_v2), sans nouvel appel Gemini.
+    plan = [{"i": n, champ: valeur, "retirer": bool}] (i = index dans le plan d'origine), ordre = [indices d'origine],
+    accroche = index d'origine de l'action rejouée au ralenti en ouverture (sinon on garde l'actuelle).
+    Renvoie (actions, index de l'accroche dans la nouvelle liste)."""
+    acts = [dict(a, _i=i) for i, a in enumerate(actions)]
+    for p in cons.get("plan") or []:
+        i = p.get("i")
+        if not (isinstance(i, int) and 0 <= i < len(acts)): continue
+        a = acts[i]
+        if p.get("retirer"): a["retirer"] = True
+        for k in CHAMPS_CORRIGEABLES:
+            if p.get(k) is not None: a[k] = p[k]
+        if p.get("impact") is not None and p.get("fin") is None:      # nouvel impact : fin = impact + 1 s (borner)
+            a["fin"] = float(p["impact"]) + 1.0
+        for k in ("debut", "fin", "impact"): a[k] = float(a[k])
+        a.pop("fin_coupe", None)
+    o = cons.get("ordre")
+    if isinstance(o, list) and o and all(isinstance(i, int) and 0 <= i < len(acts) for i in o) and len(set(o)) == len(o):
+        acts = [acts[i] for i in o]                                  # une action absente de l'ordre est retirée
+    acts = [a for a in acts if not a.get("retirer")]
+    k = cons.get("accroche")
+    if not isinstance(k, int): k = accroche
+    pos = next((j for j, a in enumerate(acts) if a["_i"] == k), 0)
+    return [{kk: v for kk, v in a.items() if kk != "_i"} for a in acts], pos
+
+
 def monter_bestof(src, plan, out):
     sw, sh, _ = M.probe(src); tmp = tempfile.mkdtemp(prefix="bestof_")
     acts = [borner(a) for a in plan["actions"]]; clips, segs, drops = [], [], []

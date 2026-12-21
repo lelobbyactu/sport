@@ -246,6 +246,23 @@ def v2_compil(x, cons, src, c):
     return plan, meta, pb
 
 
+def v2_bestof(x, cons, src, c):
+    """V2 d'un best-of : le juge corrige les instants, retire ou réordonne des actions, change l'accroche ; on remonte."""
+    k = c.get("bestof", {})
+    acts, acc = bestof.appliquer_corrections(x["actions"], x.get("accroche", 0), cons)
+    if len(acts) < k.get("actions_min_apres_controle", 3): raise RuntimeError(f"plus que {len(acts)} actions après corrections")
+    dsrc = controle.duree(src)
+    for a in acts:
+        pb = controle.action_ok(a, dsrc)
+        if pb: raise RuntimeError(f"action « {a.get('joueur') or a.get('type')} » : {pb}")
+    plan = {"titre": cons.get("titre") or x["titre"], "mot": cons.get("mot") or x.get("mot", ""), "actions": acts, "accroche": acc}
+    os.makedirs(f"{C.ROOT}/posts/{x['id']}", exist_ok=True); out = f"{C.ROOT}/posts/{x['id']}/{x['id']}.mp4"
+    meta = bestof.monter_bestof(src, plan, out)
+    pb = "; ".join(controle.video_ok(out, k.get("duree_min_s", 20) - 5, k.get("duree_max_s", 40) + 10)) or None
+    if not pb: planches_compil(src, acts, out, meta, x["id"])
+    return plan, meta, pb
+
+
 def appliquer_v2(action, cons):
     a = {**action}
     for k in CHAMPS_V2:
@@ -266,17 +283,20 @@ def produire_v2(c):
             if x["source"]["id"] not in sources:
                 sources[x["source"]["id"]] = telecharger(x["source"]["url"], tempfile.mkdtemp(prefix="dl_"))
             src = sources[x["source"]["id"]]
-            if x.get("format") == "compil":
-                plan, meta, pb = v2_compil(x, cons, src, c)
+            if x.get("format") in ("compil", "bestof"):
+                bo = x["format"] == "bestof"
+                plan, meta, pb = (v2_bestof if bo else v2_compil)(x, cons, src, c)
                 if not pb:
-                    champs = {"status": "a_valider", "v2": True, "actions": plan["actions"], "action": resume_compil(plan["actions"]),
+                    champs = {"status": "a_valider", "v2": True, "actions": plan["actions"],
+                              "action": {**resume_compil(plan["actions"]), **({"type": "bestof"} if bo else {})},
+                              **({"accroche": plan["accroche"]} if bo else {}),
                               "montage": meta, "titre": plan["titre"], "mot": plan["mot"],
                               "legende": cons.get("legende_complete") or x["legende"], "telegram_msg": None,
                               "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
                     json.dump({**x, **champs}, open(f"{C.ROOT}/posts/{pid}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
                     C.commit(f"production: V2 {pid}", ["posts"])
                     C.transact(C.POSTS, lambda d: next(p for p in d["posts"] if p["id"] == pid).update(champs), f"production: V2 {pid} prête")
-                    print(f"  -> V2 compil {pid} prête ({meta['duree']} s)"); continue
+                    print(f"  -> V2 {x['format']} {pid} prête ({meta['duree']} s)"); continue
                 raise RuntimeError(pb)
             a = appliquer_v2(x["action"], cons)
             pb = controle.action_ok(a, controle.duree(src))
