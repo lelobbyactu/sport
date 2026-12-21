@@ -1,7 +1,7 @@
+# Horloge : lancé par le Worker Cloudflare (lelobbyactu/medias, worker/index.js, PLANNING), plus fiable que le cron GitHub.
 # Le Lobby SPORT — production : Gemini choisit les actions, yt-dlp télécharge, ffmpeg monte, Telegram pour valider.
 name: production
 on:
-  schedule: [{cron: "15 6,12,17 * * *"}]   # 7 h 15, 13 h 15, 18 h 15 Paris (hiver)
   workflow_dispatch:
     inputs:
       video: {description: "ID YouTube à monter (facultatif)", required: false, default: ""}

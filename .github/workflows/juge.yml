@@ -1,3 +1,4 @@
+# Horloge : lancé par le Worker Cloudflare (lelobbyactu/medias, worker/index.js, PLANNING), plus fiable que le cron GitHub.
 # Le Lobby SPORT — applique les décisions du juge Claude (verdicts ok / v2 / non, consignes, réglages), puis
 # remonte les V2 (sans Gemini) et envoie sur Telegram ce qui est prêt.
 # Le juge (session Claude planifiée, voir docs/juge-claude.md) pousse juge/inbox/<horodatage>.json sur sa branche claude/… :
@@ -7,7 +8,6 @@ on:
   push:
     branches: ["claude/**"]
     paths: ["juge/inbox/**"]
-  schedule: [{cron: "5,35 * * * *"}]
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: juge, cancel-in-progress: false}
