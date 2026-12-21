@@ -11,9 +11,10 @@ Format d'une règle : `- [ID] règle à l'impératif, concrète et vérifiable. 
 
 ## Choix des actions
 - [S1] Ne jamais choisir un moment des 25 dernières secondes d'un résumé : c'est le tableau du score final, pas une action. (post 0004, 18/12 : edit de 0,9 s sur le tableau « FINAL 122-115 » ; vue 1 fois)
-- [S2] Ne retenir que des actions filmées d'assez près pour qu'on voie le joueur et le geste ; un plan très large où les joueurs sont minuscules ne marche pas en vertical. (posts 0005 18/12, 0012 19/12 ; vue 2 fois)
+- [S2] Ne retenir que des actions filmées d'assez près pour qu'on voie le joueur et le geste ; un plan très large où les joueurs sont minuscules ne marche pas en vertical. Dans un best-of, la caméra principale de la NBA (vue de la tribune, terrain entier) est un plan LARGE : marque-la "cadre": "large" et ne retiens que les actions qui ont un plan serré ou un angle proche (caméra au-dessus du cercle, bord de terrain). (posts 0005 18/12, 0012 19/12, best-of 0021 et 0022 20/12 ; vue 4 fois)
 - [S3] Ne choisis pas un tir à 3 points filmé en plan large : le tireur est minuscule et on ne voit pas le ballon entrer dans le panier en vertical. Préfère dunks, contres et alley-oops près du cercle. (post 0012, 19/12 : trois points de Curry ; vue 1 fois)
-- [S4] Vérifie l'action au tableau de score avant de la nommer : un dunk ou un alley-oop doit faire monter le score de l'équipe du joueur juste après. Si le score ne bouge pas et que c'est l'équipe adverse qui attaque, ce n'est pas un panier du joueur ; ne l'invente pas. (post 0015, 19/12 : « alley-oop de Wemby » sur une attaque des Bulls sans panier ; vue 1 fois)
+- [S4] Vérifie l'action au tableau de score avant de la nommer : un dunk ou un alley-oop doit faire monter le score de l'équipe du joueur juste après. Si le score ne bouge pas et que c'est l'équipe adverse qui attaque, ce n'est pas un panier du joueur ; ne l'invente pas. Vérifie aussi que le joueur nommé joue bien dans ce match et pour cette équipe (maillot, numéro). (post 0015, 19/12 : « alley-oop de Wemby » sur une attaque des Bulls sans panier ; best-of 0021, 20/12 : « Naz Reid » donné aux Hornets face aux Blazers ; vue 2 fois)
+- [S6] Best-of : l'accroche (ralenti x0,65 en ouverture) doit être un plan SERRÉ où le geste occupe le centre de l'image ; un dunk filmé de loin, au bord haut de l'image, ne fait pas une accroche. Sans au moins 3 actions en plan serré dans le match, ne fais pas de best-of de ce match. (best-of 0021 et 0022, 20/12 ; vue 2 fois)
 - [S5] Ne propose jamais deux fois la même action (même match, même chrono) depuis deux résumés différents : garde la source où l'action est la mieux cadrée. (posts 0013 et 0016, 19/12 : même contre de Wemby sur Buzelis ; vue 1 fois)
 
 ## Timings
@@ -25,6 +26,7 @@ Format d'une règle : `- [ID] règle à l'impératif, concrète et vérifiable. 
 ## Titres et légendes
 - [L1] Titre en français correct : verbes conjugués et orthographe exacte (« CLAQUE », pas « CLAC »). (post 0005, 18/12 ; vue 1 fois)
 - [L3] Varie les verbes du titre : pas deux titres du même jour avec le même verbe surligné (« S'ENVOLE » deux fois le 19/12), et pas d'image bancale (« S'ENVOLE AU PLAFOND »). (posts 0010-0011, 19/12 ; vue 1 fois)
+- [L4] Best-of : le titre parle de ce que montre tout le best-of ; ne nomme un joueur que s'il est l'auteur d'au moins la moitié des actions, sinon titre sur l'équipe ou le match. (best-of 0022, 20/12 : « OKONGWU DÉTRUIT LE CERCLE » pour 2 actions d'Okongwu sur 5 ; vue 1 fois)
 - [L2] Pas de hashtag d'un joueur absent de l'action (#Wemby sur un match Hawks-Nuggets). (post 0005, 18/12 ; vue 1 fois)
 
 ## Cadrage et rendu
@@ -38,3 +40,4 @@ Format d'une règle : `- [ID] règle à l'impératif, concrète et vérifiable. 
 - 18/12 : fichier créé à partir des posts 0001 à 0005 (deux derniers jugés catastrophiques par Alix).
 - 19/12 : posts 0009-0012 jugés : 0009 ok (Gobert, dunk lisible), 0010 v2 (replay de derrière le panier inutilisable, titre bancal), 0011 ok, 0012 non (trois points de Curry en plan large, réaction hors sujet). Ajout S3, T2, T3, L3 ; S2 et T1 renforcées.
 - 19/12 : posts 0013-0016 jugés : 0013 non (doublon de 0016, contre décentré), 0014 v2 (ralenti sans Giddey, direct coupé avant le tir égalisateur), 0015 non (pas un alley-oop de Wemby : attaque des Bulls sans panier), 0016 v2 (recadrage à gauche, réaction en plan large retirée). Ajout S4, S5, T4, C3 ; T1 et T3 renforcées.
+- 21/12 : best-of 0021 et 0022 jugés : 0021 non (caméra large, joueurs minuscules, Naz Reid attribué aux Hornets), 0022 non (accroche d'Okongwu de loin et au bord de l'image, 4 actions sur 5 en plan large, titre sur un joueur pour 2 actions sur 5). Pas de V2 possible en best-of. Ajout S6, L4 ; S2 et S4 renforcées.
