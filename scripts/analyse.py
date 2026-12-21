@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
 API = "https://generativelanguage.googleapis.com/v1beta/models"
-TYPES = ["dunk", "alley-oop", "contre", "trois_points", "crossover", "panier_decisif", "passe", "autre"]
+TYPES = ["dunk", "alley-oop", "contre", "trois_points", "crossover", "panier_decisif", "passe", "but", "essai", "arret", "plaquage", "geste_technique", "autre"]
 
 PROMPT = """Tu es monteur vidéo pour « Le Lobby SPORT », un compte Instagram/TikTok français qui publie des edits courts (10-15 s) d'UNE action de sport, très soignés (ralentis, flashs, noir et blanc).
 

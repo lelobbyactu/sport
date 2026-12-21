@@ -40,9 +40,9 @@ def statut_initial(c):
     return "a_juger" if c.get("juge", {}).get("actif") else "a_valider"
 
 
-def legende(a, c):
-    """Légende Gemini + hashtags de base + hashtag d'un joueur SEULEMENT s'il est dans l'action (consigne L2)."""
-    tags = [c.get("hashtags", "")]
+def legende(a, c, sport=None):
+    """Légende Gemini + hashtags du sport de la vidéo (config hashtags_sport, sinon hashtags) + hashtag d'un joueur SEULEMENT s'il est dans l'action (consigne L2)."""
+    tags = [c.get("hashtags_sport", {}).get(sport) or c.get("hashtags", "")]
     qui = f"{a.get('joueur', '')} {a.get('titre', '')}".lower()
     tags += [t for k, t in c.get("hashtags_joueurs", {}).items() if k.lower() in qui]
     return f"{a.get('legende', '').strip()}\n\n{' '.join(t for t in tags if t)}".strip()
@@ -118,7 +118,7 @@ def produire_compil(vid, x, c, apercu=None):
     planches_compil(src, plan["actions"], out, meta, pid)
     post = {"id": pid, "status": statut_initial(c), "format": "compil", "titre": plan["titre"], "mot": plan["mot"],
             "legende": legende({"legende": res.get("legende", ""), "joueur": " ".join(a.get("joueur") or "" for a in ok),
-                                "titre": plan["titre"]}, c),
+                                "titre": plan["titre"]}, c, x.get("sport")),
             "action": resume_compil(plan["actions"]), "actions": plan["actions"], "montage": meta,
             "source": {"id": vid, "titre": x["titre"], "url": x["url"], "chaine": x["chaine"]},
             "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
@@ -180,7 +180,7 @@ def produire_bestof(vid, x, c, apercu=None):
     planches_compil(src, ok, out, meta, pid)
     post = {"id": pid, "status": statut_initial(c), "format": "bestof", "titre": plan["titre"], "mot": plan["mot"],
             "legende": legende({"legende": res.get("legende", ""), "joueur": " ".join(a.get("joueur") or "" for a in ok),
-                                "titre": plan["titre"]}, c),
+                                "titre": plan["titre"]}, c, x.get("sport")),
             "action": {**resume_compil(ok), "type": "bestof"}, "actions": ok, "accroche": plan["accroche"], "montage": meta,
             "source": {"id": vid, "titre": x["titre"], "url": x["url"], "chaine": x["chaine"]},
             "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
@@ -222,7 +222,7 @@ def produire_video(vid, x, c, apercu=None):
         if pb:
             shutil.rmtree(f"{C.ROOT}/posts/{pid}", ignore_errors=True); rejet_auto(vid, a, " ; ".join(pb)); continue
         planches(src, a, out, meta, pid)
-        post = {"id": pid, "status": statut_initial(c), "titre": a["titre"], "legende": legende(a, c), "action": a,
+        post = {"id": pid, "status": statut_initial(c), "titre": a["titre"], "legende": legende(a, c, x.get("sport")), "action": a,
                 "montage": meta, "source": {"id": vid, "titre": x["titre"], "url": x["url"], "chaine": x["chaine"]},
                 "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
         json.dump(post, open(f"{C.ROOT}/posts/{pid}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)

@@ -18,6 +18,186 @@
       "sport": "basket",
       "filtre": "",
       "poids": 1.2
+    },
+    {
+      "handle": "@Ligue1",
+      "sport": "foot",
+      "filtre": "",
+      "poids": 1.2
+    },
+    {
+      "handle": "@beINSPORTSFrance",
+      "sport": "foot",
+      "filtre": "résum|resume|highlights|buts|goals|meilleur",
+      "poids": 1.2
+    },
+    {
+      "handle": "@CanalPlusSport",
+      "sport": "foot",
+      "filtre": "résum|resume|highlights|buts|goals|meilleur|essai",
+      "poids": 1.2
+    },
+    {
+      "handle": "@psg",
+      "sport": "foot",
+      "filtre": "résum|resume|highlights|buts|goals|meilleur",
+      "poids": 1.2
+    },
+    {
+      "handle": "@FFF",
+      "sport": "foot",
+      "filtre": "résum|resume|highlights|buts|goals|bleus|meilleur",
+      "poids": 1.2
+    },
+    {
+      "handle": "@lequipe",
+      "sport": "multi",
+      "filtre": "résum|resume|highlights|buts|goals|meilleur|essai|top",
+      "poids": 1.0
+    },
+    {
+      "handle": "@RMCSport",
+      "sport": "multi",
+      "filtre": "résum|resume|highlights|buts|goals|meilleur|essai|top",
+      "poids": 1.0
+    },
+    {
+      "handle": "@olympiquelyonnais",
+      "sport": "foot",
+      "filtre": "résum|resume|highlights|buts|goals|meilleur",
+      "poids": 1.1
+    },
+    {
+      "handle": "@DAZNFrance",
+      "sport": "foot",
+      "filtre": "résum|resume|highlights|buts|goals|meilleur",
+      "poids": 1.0
+    },
+    {
+      "handle": "@PrimeVideoSportFR",
+      "sport": "multi",
+      "filtre": "résum|resume|highlights|buts|essai|meilleur|nba|rugby|tennis",
+      "poids": 1.1
+    },
+    {
+      "handle": "@canalplus",
+      "sport": "multi",
+      "filtre": "résum|resume|highlights|buts|essai|meilleur",
+      "poids": 1.0
+    },
+    {
+      "handle": "@FranceTV",
+      "sport": "multi",
+      "filtre": "résum|resume|highlights|buts|essai|meilleur",
+      "poids": 1.0
+    },
+    {
+      "handle": "@FranceRugby",
+      "sport": "rugby",
+      "filtre": "",
+      "poids": 1.3
+    },
+    {
+      "handle": "@CanalPlusRugby",
+      "sport": "rugby",
+      "filtre": "",
+      "poids": 1.3
+    },
+    {
+      "handle": "@Top14",
+      "sport": "rugby",
+      "filtre": "résum|resume|highlights|essai|meilleur",
+      "poids": 1.2
+    },
+    {
+      "handle": "@WorldRugby",
+      "sport": "rugby",
+      "filtre": "highlights|résum|tries|best",
+      "poids": 1.1
+    },
+    {
+      "handle": "@rolandgarros",
+      "sport": "tennis",
+      "filtre": "highlights|résum|best|point|match",
+      "poids": 1.1
+    },
+    {
+      "handle": "@TennisTV",
+      "sport": "tennis",
+      "filtre": "highlights|best|points|shot",
+      "poids": 1.0
+    },
+    {
+      "handle": "@ATPTour",
+      "sport": "tennis",
+      "filtre": "highlights|best|shot|point",
+      "poids": 1.0
+    },
+    {
+      "handle": "@WTA",
+      "sport": "tennis",
+      "filtre": "highlights|best|shot|point",
+      "poids": 1.0
+    },
+    {
+      "handle": "@FFTennis",
+      "sport": "tennis",
+      "filtre": "",
+      "poids": 1.1
+    },
+    {
+      "handle": "@LeTourdeFrance",
+      "sport": "cyclisme",
+      "filtre": "résum|resume|highlights|étape|sprint|final",
+      "poids": 1.1
+    },
+    {
+      "handle": "@FIAWEC",
+      "sport": "auto",
+      "filtre": "highlights|résum|best",
+      "poids": 1.0
+    },
+    {
+      "handle": "@MotoGP",
+      "sport": "moto",
+      "filtre": "highlights|best|overtake|crash",
+      "poids": 0.9
+    },
+    {
+      "handle": "@Formula1",
+      "sport": "f1",
+      "filtre": "highlights|best|overtake|onboard",
+      "poids": 0.9
+    },
+    {
+      "handle": "@UFC",
+      "sport": "mma",
+      "filtre": "highlights|knockout|ko|best|finish",
+      "poids": 0.9
+    },
+    {
+      "handle": "@VolleyballWorld",
+      "sport": "volley",
+      "filtre": "highlights|best|point|france",
+      "poids": 1.0
+    },
+    {
+      "handle": "@EuroLeague",
+      "sport": "basket",
+      "filtre": "highlights|top|best|play",
+      "poids": 1.0
+    },
+    {
+      "handle": "@UEFA",
+      "sport": "foot",
+      "filtre": "highlights|résum|goals|best",
+      "poids": 1.0
+    },
+    {
+      "handle": "@olympics",
+      "sport": "multi",
+      "filtre": "highlights|best|moment|france",
+      "poids": 1.0
     }
   ],
   "subreddits": [
@@ -111,5 +291,18 @@
     "alerte_h": 6
   },
   "source_hauteur_max": 1440,
-  "_doc_source": "Résolution max téléchargée (yt-dlp -S res:N prend la plus proche en dessous). 1440 : un plan large recadré de près reste net."
+  "_doc_source": "Résolution max téléchargée (yt-dlp -S res:N prend la plus proche en dessous). 1440 : un plan large recadré de près reste net.",
+  "hashtags_sport": {
+    "basket": "#NBA #basket",
+    "foot": "#foot #football",
+    "rugby": "#rugby #XVdeFrance",
+    "tennis": "#tennis",
+    "cyclisme": "#cyclisme #TourdeFrance",
+    "auto": "#endurance #motorsport",
+    "moto": "#MotoGP",
+    "f1": "#F1",
+    "mma": "#UFC #MMA",
+    "volley": "#volley",
+    "multi": "#sport"
+  }
 }
