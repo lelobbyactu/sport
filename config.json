@@ -45,7 +45,7 @@
     "affiner": true
   },
   "actions_par_video": 2,
-  "videos_par_session": 2,
+  "videos_par_session": 1,
   "note_min_action": 7,
   "creneaux_paris": [
     "12:30",

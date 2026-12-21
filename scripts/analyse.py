@@ -58,6 +58,20 @@ def propre(a):
     return a
 
 
+# Quota gratuit Gemini Flash : ~20 requêtes par jour et par projet (jour du Pacifique). Une fois épuisé, inutile de
+# réessayer jusqu'au lendemain : on arrête net la session (la vidéo reste « nouveau » pour la prochaine).
+QUOTA_JOUR_EPUISE = False
+
+class QuotaJour(RuntimeError):
+    pass
+
+def _quota_jour(code, j):
+    global QUOTA_JOUR_EPUISE
+    if code == 429 and "PerDay" in json.dumps(j):
+        QUOTA_JOUR_EPUISE = True
+    return QUOTA_JOUR_EPUISE
+
+
 def analyser(url, n=None):
     c = C.cfg(); n = n or c.get("actions_par_video", 2)
     body = {"contents": [{"parts": [{"file_data": {"file_uri": url, "mime_type": "video/*"}},
@@ -80,6 +94,7 @@ def _analyser(body, model):
                             {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=600)
         if code == 200: break
         print(f"Gemini {code} : {str(j)[:300]}")
+        if _quota_jour(code, j): raise QuotaJour("quota Gemini du jour épuisé")
         if code in (429, 500, 503): time.sleep(30 * (essai + 1)); continue
         raise RuntimeError(f"Gemini {code}")
     else: raise RuntimeError("Gemini indisponible (quota ?)")
@@ -123,6 +138,7 @@ def extrait_chrono(src, a, b, out):
 
 def affiner(src, action, duree_src=None):
     """Renvoie l'action avec impact/direct/replay/centre précis (lecture à 6 i/s d'un extrait de ~20 s). En cas d'échec : action inchangée."""
+    if QUOTA_JOUR_EPUISE: return action
     c = C.cfg(); a = max(0.0, action["debut"] - 3); b = action["fin"] + 14
     if duree_src: b = min(b, duree_src)
     desc = f"{action.get('type')} de {action.get('joueur')} (« {action.get('titre')} »), vers {action['impact']:.0f} s"
@@ -138,6 +154,7 @@ def affiner(src, action, duree_src=None):
                                 {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=300)
             if code == 200: break
             print(f"Gemini (affinage) {code} : {str(j)[:200]}")
+            if _quota_jour(code, j): return action
             time.sleep(20 * (essai + 1))
         else: return action
         txt = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])

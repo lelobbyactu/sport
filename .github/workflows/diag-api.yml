@@ -1,0 +1,27 @@
+# Diagnostic des API (sport) : appels en lecture seule, sans quota de génération Gemini. Lancé à chaque push sur la branche de diagnostic, ou à la main.
+name: diag-api
+on:
+  push:
+    branches: [claude/project-thread-1icm8k]
+    paths: [".github/workflows/diag-api.yml", "scripts/diag_api.py"]
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: yt-dlp
+        run: |
+          pip install -q -U "yt-dlp[default]"
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y >/dev/null 2>&1 || true
+          echo "$HOME/.deno/bin" >> $GITHUB_PATH
+      - name: Tests
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: python3 scripts/diag_api.py sport

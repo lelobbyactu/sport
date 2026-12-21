@@ -90,6 +90,7 @@ def produire_compil(vid, x, c, apercu=None):
         if pb: rejet_auto(vid, a, pb); continue
         if k.get("affiner", True):                         # 2e passe Gemini par action : impact et cadrage précis
             a = {**a, **analyse.affiner(src, a, dsrc)}
+            if analyse.QUOTA_JOUR_EPUISE: raise analyse.QuotaJour("quota Gemini du jour épuisé pendant l'affinage")
             if a.get("visible") is False: rejet_auto(vid, a, "geste final pas visible (2e passe Gemini)"); continue
             pb = controle.action_ok(a, dsrc)
             if pb: rejet_auto(vid, a, pb); continue
@@ -151,6 +152,7 @@ def produire_bestof(vid, x, c, apercu=None):
         if k.get("affiner", True):                     # 2e passe : impact et cadrage précis (le 4:5 suit l'action)
             if ok: time.sleep(k.get("pause_affinage_s", 15))      # palier gratuit : quelques requêtes par minute
             fin0 = a["fin"]; a2 = dict(analyse.affiner(src, dict(a), dsrc))
+            if analyse.QUOTA_JOUR_EPUISE: raise analyse.QuotaJour("quota Gemini du jour épuisé pendant l'affinage")
             a2["fin"] = max(a2.get("fin", fin0), fin0)
             if a2.get("visible") is False: rejet_auto(vid, a, "geste pas visible (2e passe Gemini)"); continue
             if a is phare: phare = a2
@@ -319,8 +321,11 @@ def main():
     if not o.video: produire_v2(c)                      # V2 en attente (si juge.yml ne les a pas déjà faites)
     if not todo: return print("rien à produire")
     for vid, x in todo:
+        if analyse.QUOTA_JOUR_EPUISE: print("quota Gemini du jour épuisé : fin de la session"); break
         try:
             faits, res = produire_video(vid, x, c); statut = "produit" if faits else "sans_action"; err = None
+        except analyse.QuotaJour as e:
+            print(f"{e} : « {x['titre']} » reste en attente pour la prochaine session"); break
         except Exception as e:
             faits, res, statut, err = [], {}, "erreur", str(e)[:300]; print("ERREUR :", err)
             if "yt-dlp" in err:
