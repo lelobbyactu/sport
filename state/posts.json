@@ -2216,7 +2216,7 @@
   },
   {
    "id": "0021-20_12_2026-Sport",
-   "status": "a_juger",
+   "status": "rejete_juge",
    "format": "bestof",
    "titre": "MOUSSA DIABATÉ FERME LA BOUTIQUE",
    "mot": "FERME LA BOUTIQUE",
@@ -2352,11 +2352,17 @@
    },
    "cree_utc": "2026-12-20T20:48:59Z",
    "expires_utc": "2026-12-22T02:48:59Z",
-   "alerte": "2026-12-21T03:01:08Z"
+   "alerte": "2026-12-21T03:01:08Z",
+   "juge": {
+    "verdict": "non",
+    "raison": "Best-of tout en caméra large : joueurs minuscules en vertical, on ne voit ni le contre ni les dunks ; « Naz Reid » attribué aux Hornets (erreur d'identification).",
+    "date": "2026-12-21T03:52:19Z",
+    "decision": "20261221-035202.json"
+   }
   },
   {
    "id": "0022-20_12_2026-Sport",
-   "status": "a_juger",
+   "status": "rejete_juge",
    "format": "bestof",
    "titre": "OKONGWU DÉTRUIT LE CERCLE",
    "mot": "DÉTRUIT",
@@ -2516,7 +2522,13 @@
    },
    "cree_utc": "2026-12-20T21:04:12Z",
    "expires_utc": "2026-12-22T03:04:12Z",
-   "alerte": "2026-12-21T03:11:05Z"
+   "alerte": "2026-12-21T03:11:05Z",
+   "juge": {
+    "verdict": "non",
+    "raison": "Accroche (dunk d'Okongwu) filmée de loin et au bord de l'image, 4 actions sur 5 en plan large, titre sur Okongwu pour 2 actions sur 5, aucun Français.",
+    "date": "2026-12-21T03:52:19Z",
+    "decision": "20261221-035202.json"
+   }
   }
  ]
 }
