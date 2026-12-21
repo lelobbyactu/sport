@@ -207,8 +207,8 @@
   "duree_min_s": 60,
   "duree_max_s": 1200,
   "gemini_model": "gemini-flash-latest",
-  "_doc_format": "Format des posts : « bestof » (choix d'Alix du 20/12 : best-of d'un match, accroche au ralenti x0,65, actions en direct, phrase du commentateur gardée, fondus courts, scripts/bestof.py) ; « compil » (effets par action, abandonné) ; « action » (un edit par action).",
-  "format": "bestof",
+  "_doc_format": "Format des posts : « top50 » (21/12/2026 : série Top 50 des moments du sport FR, 1 clip de 40 s à 1 min 10 par moment, file state/top50.json, scripts/top50.py) ; « bestof » (choix d'Alix du 20/12 : best-of d'un match, accroche au ralenti x0,65, actions en direct, phrase du commentateur gardée, fondus courts, scripts/bestof.py) ; « compil » (effets par action, abandonné) ; « action » (un edit par action).",
+  "format": "top50",
   "compil": {
     "duree_min_s": 20,
     "duree_max_s": 40,
@@ -276,6 +276,7 @@
   "bonus_joueur_fr_titre": 1.5,
   "bonus_fr_action": 1.0,
   "hashtags": "#NBA #basket",
+  "hashtags_top50": "#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
   "da": {
     "fond": "#111114",
     "accent": "#00FF88",

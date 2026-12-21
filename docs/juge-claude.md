@@ -86,3 +86,6 @@ Pour un **best-of** (`"format": "bestof"`, format actuel depuis le 20/12), même
 Puis : `git add juge/inbox/ && git commit -m "juge: <résumé>" && git push -u origin HEAD`. Le workflow `juge.yml` applique la décision sur `main` (immédiatement au push, sinon dans les 30 min), remonte les V2 sans Gemini et envoie à Alix ce qui est prêt.
 
 Termine par un résumé court : verdicts, règles ajoutées ou renforcées, réglages changés.
+
+## Série Top 50 (format `top50`, depuis le 21/12/2026)
+Les posts `"format": "top50"` (clips de la série « Top 50 des moments du sport FR », template validé par Alix) partent directement en `a_valider` : le juge ne les traite pas. Retours d'Alix (❌/🎨/🏷️) à lire comme d'habitude.
