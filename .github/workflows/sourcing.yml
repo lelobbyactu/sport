@@ -1,7 +1,7 @@
+# Horloge : lancé par le Worker Cloudflare (lelobbyactu/medias, worker/index.js, PLANNING), plus fiable que le cron GitHub.
 # Le Lobby SPORT — sourcing YouTube (RSS + API) + Reddit, sans IA.
 name: sourcing
 on:
-  schedule: [{cron: "7,37 * * * *"}]
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: sourcing, cancel-in-progress: false}

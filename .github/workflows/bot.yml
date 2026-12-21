@@ -1,7 +1,7 @@
+# Horloge : lancé par le Worker Cloudflare (lelobbyactu/medias, worker/index.js, PLANNING), plus fiable que le cron GitHub.
 # Le Lobby SPORT — clics Telegram, publication aux créneaux via Zernio, envoi des posts à valider. Sans IA.
 name: bot
 on:
-  schedule: [{cron: "*/10 * * * *"}]
   workflow_dispatch:
     inputs:
       cmd: {description: "tout | lire | publier | envoyer", required: false, default: "tout"}
