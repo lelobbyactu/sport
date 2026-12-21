@@ -228,12 +228,11 @@
   "videos_par_session": 1,
   "note_min_action": 7,
   "creneaux_paris": [
-    "12:30",
-    "18:00",
-    "21:00"
+    "18:30",
+    "21:30"
   ],
   "creneau_fenetre_min": 50,
-  "max_posts_jour": 3,
+  "max_posts_jour": 2,
   "expiration_h": 30,
   "zernio_accounts": {
     "instagram": "6b24a8cae4702aebac3645f2",
