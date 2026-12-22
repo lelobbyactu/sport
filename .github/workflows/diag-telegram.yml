@@ -1,0 +1,30 @@
+# Diagnostic ponctuel, en lecture seule : ne confirme aucune mise à jour Telegram.
+name: diag-telegram
+on:
+  push:
+    branches: ["claude/diag-telegram"]
+    paths: ["tests/diag-telegram.txt"]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          cat > /tmp/d.py <<'P'
+          import datetime as dt, sys
+          sys.path.insert(0, "scripts")
+          import bot
+          me = bot.tg("getMe", {}); print("DIAG bot", me.get("username"))
+          w = bot.tg("getWebhookInfo", {}); print("DIAG webhook", bool(w.get("url")), "en attente", w.get("pending_update_count"), w.get("allowed_updates"), w.get("last_error_message"))
+          ups = bot.tg("getUpdates", {"timeout": 0, "offset": 0})
+          print("DIAG updates", len(ups))
+          for u in ups:
+              q = u.get("callback_query") or {}; m = u.get("message") or q.get("message") or {}
+              print("DIAG", u["update_id"], [k for k in u if k != "update_id"], q.get("data"), "msg", m.get("message_id"),
+                    "bonchat", str(m.get("chat", {}).get("id")) == bot.chat(), dt.datetime.utcfromtimestamp(m.get("date", 0)).strftime("%d %H:%M"))
+          P
+          python3 /tmp/d.py
