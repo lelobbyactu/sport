@@ -208,6 +208,11 @@ def publier(essai=False):
         return say(f"⚠️ #{num(x)} : Zernio a refusé ({code}) {str(j)[:300]}")
     update(x["id"], {"status": "publie", "creneau": slot, "publie_utc": C.iso(t),
                      "zernio_id": (j.get("post") or j).get("_id") or (j.get("post") or j).get("id")}, f"bot: publié {x['id']}")
+    if x.get("top50"):          # la série n'avance qu'ici : ce qui est sur le compte fait foi
+        def f(d):
+            for m in d["moments"]:
+                if m["rang"] == x["top50"]["rang"]: m["statut"] = "publie"; m["post"] = x["id"]
+        C.transact(f"{C.ROOT}/state/top50.json", f, f"bot: Top 50 #{x['top50']['rang']} publié")
     say(f"🚀 #{num(x)} en ligne : {x['titre']}")
 
 
