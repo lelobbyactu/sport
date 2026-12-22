@@ -4,7 +4,8 @@
 Un clip par moment, monté depuis la vidéo YouTube (commentateurs français) :
   - 40 s à 1 min 10, best-of du moment : on comprend l'action en entier (6-10 s avant le geste), commentateur gardé jusqu'au
     bout de sa phrase, la 1re séquence est prolongée de 2,5 s avant (le titre la cache pendant 2,5 s) ;
-  - template : fond terrain, bandeau haut « TOP 50 / SPORT FR » + gros numéro /50, vidéo 4:5 au milieu, titre 3 lignes
+  - cadrage choisi par cadrage.py : plein écran, sinon 4:5, sinon tout le plan (fond = image floutée, plus de terrain vert) ;
+  - template : bandeau haut « TOP 50 / SPORT FR » + gros numéro /50 sur un voile sombre, titre 3 lignes
     (mot clé sur cadre #00FF88) qui disparaît à 2,5 s en « pop » (gonfle 6 % puis se rétracte en s'effaçant, 0,3 s) ;
   - zone sous-titres en bas laissée libre (sous-titres plus tard) ; pas de musique, pas de flash, pas de ralenti.
 
@@ -12,10 +13,10 @@ Un clip par moment, monté depuis la vidéo YouTube (commentateurs français) :
 """
 import glob, json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C, montage as M, bestof as B
+import cadrage, common as C, bestof as B
 from PIL import Image, ImageDraw, ImageFont
 
-W, H, VY, VH = 1080, 1920, 400, 1350
+W, H = 1080, 1920
 G, N, WH = (0, 255, 136), (17, 17, 20), (255, 255, 255)
 FONT = f"{C.ROOT}/scripts/fonts/Unbounded-ExtraBold.ttf"
 AVANT, DMIN, DMAX, POP_T = 2.5, 40.0, 70.0, 2.5
@@ -27,14 +28,14 @@ La vidéo a des commentateurs français. Choisis dans cette vidéo les séquence
 - puis, si la durée l'exige, les autres meilleurs moments de la vidéo (images fortes, émotion, commentateur qui s'enflamme), par ordre d'importance ;
 - le commentateur doit être fort (voix qui monte) et la phrase finie avant la coupe ; pas de générique, pas de plans de publicité, pas de logos plein écran, évite les ralentis si l'action en direct existe ;
 - les séquences se suivent dans l'ordre chronologique de la vidéo ; deux séquences ne se chevauchent pas ; « debut » = début de la séquence.
-Temps depuis le début de la vidéo au format TEXTE "MM:SS.d" (ex. "01:23.5"). Pour chaque séquence : "debut", "fin", "impact" (geste ou émotion maximale), "note" (/10), "cadre" ("serre" si on voit bien les joueurs, "large" sinon), "description" (une phrase).
+Temps depuis le début de la vidéo au format TEXTE "MM:SS.d" (ex. "01:23.5"). Pour chaque séquence : "debut", "fin", "impact" (geste ou émotion maximale), "note" (/10), "cadre" ("serre" si on voit bien les joueurs, "large" sinon), "description" (une phrase), {zone}.
 Réponds uniquement en JSON : {{"sequences": [ ... ]}}"""
 
 
 def analyser(m, dur_src):
     import analyse as A
     c = C.cfg()
-    txt = PROMPT.format(moment=m["moment"], dmin=DMIN, dmax=DMAX, cible=(DMIN + DMAX) / 2) + A.bloc_consignes()
+    txt = PROMPT.format(moment=m["moment"], dmin=DMIN, dmax=DMAX, cible=(DMIN + DMAX) / 2, zone=cadrage.CONSIGNE_ZONE) + A.bloc_consignes()
     body = {"contents": [{"parts": [{"file_data": {"file_uri": m["url"], "mime_type": "video/*"}}, {"text": txt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
     out = A._analyser(body, c.get("gemini_model", "gemini-flash-latest"))
@@ -62,24 +63,11 @@ def ajuster(seqs, src):
     return seqs
 
 
-def pitch():
-    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
-    for i in range(12): d.rectangle([0, i * H / 12, W, (i + 1) * H / 12], fill=(46, 125, 50) if i % 2 else (56, 142, 60))
-    L, m, w = (235, 245, 235), 60, 6
-    d.rectangle([m, m, W - m, H - m], outline=L, width=w); d.line([m, H / 2, W - m, H / 2], fill=L, width=w)
-    d.ellipse([W / 2 - 170, H / 2 - 170, W / 2 + 170, H / 2 + 170], outline=L, width=w)
-    ov = Image.new("L", (W, H), 0); od = ImageDraw.Draw(ov)
-    for i in range(0, 520, 4):
-        od.rectangle([0, i, W, i + 4], fill=int(150 * (1 - i / 520))); od.rectangle([0, H - i - 4, W, H - i], fill=int(150 * (1 - i / 520)))
-    im = Image.composite(Image.new("RGB", (W, H), N), im, ov)
-    return Image.blend(im, Image.new("RGB", (W, H), N), 0.12)
-
-
 def tb(d, t, ft): b = d.textbbox((0, 0), t, font=ft); return b[2] - b[0], b[3] - b[1], b
 
 
 def base_png(rang, path):
-    im = pitch(); d = ImageDraw.Draw(im)
+    B.ombre(path, 420); im = Image.open(path); d = ImageDraw.Draw(im)
     d.text((70, 110), "TOP 50", font=f(46), fill=G); d.text((70, 170), "SPORT FR", font=f(46), fill=WH)
     ft = f(110); w = tb(d, str(rang), ft)[0]; d.text((W - 70 - w, 80), str(rang), font=ft, fill=WH)
     d.text((W - 70 - tb(d, "/50", f(36))[0], 215), "/50", font=f(36), fill=G); im.save(path)
@@ -120,11 +108,11 @@ def frames_titre(lignes, hl, dossier, fps=30):
 
 
 def monter(src, m, seqs, out):
-    sw, sh, _ = M.probe(src); tmp = os.path.dirname(out) + "/tmp_" + os.path.basename(out)[:-4]; os.makedirs(tmp, exist_ok=True)
+    tmp = os.path.dirname(out) + "/tmp_" + os.path.basename(out)[:-4]; os.makedirs(tmp, exist_ok=True)
     clips = []
     for i, s in enumerate(seqs):
         fin = B.fin_de_phrase(src, s["fin"]) if i < len(seqs) else s["fin"]; s["fin_coupe"] = round(fin, 2)
-        fn = f"{tmp}/{i:02d}.mp4"; clips.append((fn, B.morceau(src, sw, sh, s, s["debut"], fin, fn)))
+        fn = f"{tmp}/{i:02d}.mp4"; clips.append((fn, B.morceau(src, s, s["debut"], fin, fn)))
     ins = sum((["-i", fn] for fn, _ in clips), []); fv, fa, pv, pa, off = [], [], "[0:v]", "[0:a]", 0.0
     for i in range(1, len(clips)):
         off += clips[i - 1][1] - B.FONDU
@@ -136,7 +124,7 @@ def monter(src, m, seqs, out):
     else: B.run([*ins, *B.ENC, f"{tmp}/corps.mp4"])
     base_png(m["rang"], f"{tmp}/base.png"); frames_titre(m["titre"], m.get("hl", 1), f"{tmp}/t")
     B.run(["-i", f"{tmp}/corps.mp4", "-loop", "1", "-framerate", "30", "-i", f"{tmp}/base.png", "-framerate", "30", "-i", f"{tmp}/t/%03d.png",
-           "-filter_complex", f"[1:v][0:v]overlay=0:{VY}:shortest=1[a];[a][2:v]overlay=0:960:eof_action=pass,format=yuv420p[v];"
+           "-filter_complex", f"[0:v][1:v]overlay=0:0:shortest=1[a];[a][2:v]overlay=0:960:eof_action=pass,format=yuv420p[v];"
                               f"[0:a]afade=t=out:st={max(0, total - 0.6):.2f}:d=0.6[au]",
            "-map", "[v]", "-map", "[au]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "24M",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out])

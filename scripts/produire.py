@@ -14,7 +14,7 @@ import common as C, analyse, montage, bot, controle, compil, bestof, top50
 def telecharger(url, dossier):
     """Télécharge la vidéo en 1080p max. YouTube bloque les serveurs : on passe par les cookies d'un compte jetable
     (secret YT_COOKIES) et deno pour le défi JS. Testé le 17/12/2026 depuis GitHub Actions : OK sans proxy."""
-    cmd = ["yt-dlp", "-4", "-q", "--no-warnings", "--no-playlist", "-S", f"res:{C.cfg().get('source_hauteur_max', 1440)}", "-f", "bv*+ba/b", "--merge-output-format", "mp4",
+    cmd = ["yt-dlp", "-4", "-q", "--no-warnings", "--no-playlist", "-S", f"res:{C.cfg().get('source_hauteur_max', 1440)},tbr", "-f", "bv*+ba/b", "--merge-output-format", "mp4",
            "-o", f"{dossier}/src.%(ext)s", url]
     ck = os.environ.get("YT_COOKIES")
     if ck:

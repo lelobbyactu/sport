@@ -9,19 +9,19 @@ Prime Video (l'action phare d'abord, en ralenti léger). Règles d'Alix :
   - chaque action garde la phrase du commentateur jusqu'au bout (on coupe dans le creux de voix qui suit la fin
     de l'action, 0,5 à 3 s après) ;
   - entre deux actions, un fondu très court (0,15 s, image et son) : jamais de coupe sèche.
-Mise en page : vidéo 4:5 recadrée sur l'action, fond flou de la même image, titre 2 lignes au-dessus.
+Mise en page : cadrage choisi par cadrage.py (plein écran, sinon 4:5, sinon tout le plan ; fond = image floutée), titre 2 lignes en haut.
 
 plan = {"titre", "mot", "accroche": n (index de l'action rejouée en ouverture), "actions": [
-         {"debut", "fin", "impact", "centre": [[t, x], …] (facultatif), "joueur", "type", "note"}, …]}
+         {"debut", "fin", "impact", "zone": [[t, gauche, droite], …] (facultatif), "cadrage": "A|B|C" (facultatif, imposé), "joueur", "type", "note"}, …]}
 
   bestof.py <source.mp4> <plan.json> <sortie.mp4>      (test local, aucun appel Gemini)
 """
 import json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C, montage as M
+import cadrage, common as C, montage as M
 
 W, H, FPS = 1080, 1920, 30
-VW, VH, VY = 1080, 1350, 400
+TITRE_Y = 110
 RALENTI = 0.65
 FONDU = 0.15
 GRADE = "eq=contrast=1.06:saturation=1.10"
@@ -34,7 +34,7 @@ PROMPT = """Tu es le monteur de « Le Lobby SPORT », un compte Instagram/TikTok
 Regarde ce résumé et choisis les {nmin} à {nmax} plus belles actions (celles qu'un fan partagerait : essais, buts, paniers spectaculaires, franchissements, gros plaquages, arrêts, gestes techniques). Soit les meilleures actions du match, soit celles du joueur qui a fait le match si un joueur domine. Pour chaque action, les temps depuis le début de la vidéo au format TEXTE "MM:SS.d" (ex. "01:23.5") :
 - "debut" : quand l'action se lance (assez tôt pour la comprendre, 2 à 5 s avant le geste), "fin" : juste après le geste décisif (pas la célébration), "impact" : l'instant précis du geste (aplatissement, ballon dans le filet / le cercle, plaquage, arrêt) ;
 - "type" : un de {types} ; "joueur" : nom usuel en France ; "equipe" : l'équipe qui réussit l'action ; "pour_france" : true si c'est l'équipe de France ou un joueur français (ou, sans Français dans le match, le camp du joueur mis en avant), false pour l'adversaire ;
-- "note" : spectacle sur 10 ; "rang" : position dans le montage (1 = la première montrée) ; "cadre" : "serre" si on voit bien les joueurs (plan serré, caméra proche), "large" si ce sont des silhouettes lointaines.
+- "note" : spectacle sur 10 ; "rang" : position dans le montage (1 = la première montrée) ; "cadre" : "serre" si on voit bien les joueurs (plan serré, caméra proche), "large" si ce sont des silhouettes lointaines ; {zone}.
 Règles : plans en direct seulement (pas de replay, pas de ralenti, pas de tableau de score, pas les 25 dernières secondes) ;
 - on doit COMPRENDRE l'action : "debut" = le moment où elle naît (récupération du ballon, turnover, interception, coup d'envoi du mouvement, passe qui lance l'attaque), "impact" = le geste final (essai, but, panier). Entre "debut" et "impact" il y a 5 à 9 secondes, JAMAIS plus de 10 s au total : si le mouvement est plus long, ne le retiens pas ; ne montre pas seulement le ballon qui passe la ligne ;
 - "fin" = 1 seconde après le geste final, sans la célébration ;
@@ -49,7 +49,8 @@ def analyser(url):
     import analyse as A
     c = C.cfg(); k = c.get("bestof", {})
     txt = PROMPT.format(dmin=k.get("duree_min_s", 20), dmax=k.get("duree_max_s", 40), nmin=k.get("actions_min", 4),
-                        nmax=k.get("actions_max", 7), types=", ".join(A.TYPES), fr=", ".join(c.get("joueurs_fr", [])) or "aucun")
+                        nmax=k.get("actions_max", 7), types=", ".join(A.TYPES), fr=", ".join(c.get("joueurs_fr", [])) or "aucun",
+                        zone=cadrage.CONSIGNE_ZONE)
     body = {"contents": [{"parts": [{"file_data": {"file_uri": url, "mime_type": "video/*"}}, {"text": txt + A.bloc_consignes()}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
     model = c.get("gemini_model", "gemini-flash-latest")
@@ -95,34 +96,29 @@ def fin_de_phrase(src, fin, mini=0.5, maxi=3.0):
     return fin + min(lisse)[1] * pas
 
 
-ZOOM_LARGE = 1.3          # plan large : on resserre sur l'action pour qu'on voie les joueurs (la source doit être en 1440p+)
-
-
-def cadre(sw, sh, centre, a, b, large=False):
-    if sw > sh:
-        pts = [p for p in (centre or []) if a - 1 <= p[0] <= b + 1]
-        cx = M.expr_x(M.lisse(pts), a) if len(pts) >= 2 else "0.5"
-        z = ZOOM_LARGE if large else 1.0
-        w = f"ih*4/5/{z}"; h = f"ih/{z}"
-        return (f"hqdn3d=1.2:1.2:4:4,crop=w={w}:h={h}:x=clip(({cx})*iw-({w})/2\\,0\\,iw-({w})):y=ih*0.38-({h})*0.38,"
-                f"scale={VW}:{VH}:flags=lanczos,unsharp=5:5:0.6,setsar=1")
-    return f"scale={VW}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,crop={VW}:{VH},setsar=1"
-
-
-def morceau(src, sw, sh, act, a, b, out, vitesse=1.0):
-    """Un plan 4:5 avec son. Au ralenti : vidéo étirée sans interpolation, son d'ambiance du même moment
-    (la voix ralentie sonne faux), baissé."""
-    vf = cadre(sw, sh, act.get("centre"), a, b, large=act.get("cadre") == "large")
+def morceau(src, act, a, b, out, vitesse=1.0, cad=None):
+    """Un plan 1080x1920 avec son, cadrage choisi par cadrage.py (noté dans act["cadrage_auto"]). Au ralenti : vidéo étirée sans
+    interpolation, son d'ambiance du même moment (la voix ralentie sonne faux), baissé."""
+    cad = cad or cadrage.choisir(src, act, a, b); act["cadrage_auto"] = cadrage.resume(cad)
+    print(f"  cadrage {a:.1f}-{b:.1f} s : {act['cadrage_auto']}")
     if vitesse < 1:
-        vf += f",setpts={1 / vitesse:.4f}*PTS"
-        d = (b - a) / vitesse
+        d = (b - a) / vitesse; fv = cadrage.filtre(cad, a, f",setpts={1 / vitesse:.4f}*PTS")
         af = f"atrim=0:{d:.3f},volume=0.55,afade=t=in:d=0.1,afade=t=out:st={d - 0.2:.3f}:d=0.2"
         run(["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", src, "-ss", f"{max(0, a - d + (b - a)):.3f}", "-t", f"{d:.3f}",
-             "-i", src, "-filter_complex", f"[0:v]{vf},fps={FPS},{GRADE}[v];[1:a]{af}[a]", "-map", "[v]", "-map", "[a]",
+             "-i", src, "-filter_complex", f"{fv};[cad]fps={FPS},{GRADE}[v];[1:a]{af}[a]", "-map", "[v]", "-map", "[a]",
              *ENC, out])
     else:
-        run(["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", src, "-vf", f"{vf},fps={FPS},{GRADE}", *ENC, out])
+        run(["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", src, "-filter_complex", f"{cadrage.filtre(cad, a)};[cad]fps={FPS},{GRADE}[v]",
+             "-map", "[v]", "-map", "0:a:0", *ENC, out])
     return duree(out)
+
+
+def ombre(path, haut=520, force=170):
+    """Voile sombre en haut de l'image : le texte reste lisible quand la vidéo est en plein écran."""
+    from PIL import Image
+    a = Image.new("L", (1, H), 0)
+    for y in range(haut): a.putpixel((0, y), int(force * (1 - y / haut)))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); im.putalpha(a.resize((W, H))); im.save(path)
 
 
 def borner(a, dmax=10.0, apres=1.0):
@@ -133,7 +129,7 @@ def borner(a, dmax=10.0, apres=1.0):
     return a
 
 
-CHAMPS_CORRIGEABLES = ("debut", "fin", "impact", "centre", "cadre", "garder_phrase", "joueur", "type", "note")
+CHAMPS_CORRIGEABLES = ("debut", "fin", "impact", "centre", "zone", "cadrage", "cadre", "garder_phrase", "joueur", "type", "note")
 
 
 def appliquer_corrections(actions, accroche, cons):
@@ -164,16 +160,16 @@ def appliquer_corrections(actions, accroche, cons):
 
 
 def monter_bestof(src, plan, out):
-    sw, sh, _ = M.probe(src); tmp = tempfile.mkdtemp(prefix="bestof_")
+    tmp = tempfile.mkdtemp(prefix="bestof_")
     acts = [borner(a) for a in plan["actions"]]; clips, segs, drops = [], [], []
     k = plan.get("accroche", 0)
     if k is not None and 0 <= k < len(acts):           # accroche : l'action phare au ralenti, geste ~1,2 s après le début
         a = acts[k]; d0, f0 = a["impact"] - 1.3, a["impact"] + 0.7
-        f = f"{tmp}/00_accroche.mp4"; clips.append((f, morceau(src, sw, sh, a, d0, f0, f, RALENTI)))
+        f = f"{tmp}/00_accroche.mp4"; clips.append((f, morceau(src, a, d0, f0, f, RALENTI)))
         segs.append(["accroche", d0, RALENTI, k]); drops.append(1.3 / RALENTI)
     for i, a in enumerate(acts):
         fin = fin_de_phrase(src, a["fin"]) if a.get("garder_phrase", True) else a["fin"]
-        f = f"{tmp}/{i + 1:02d}_action.mp4"; clips.append((f, morceau(src, sw, sh, a, a["debut"], fin, f)))
+        f = f"{tmp}/{i + 1:02d}_action.mp4"; clips.append((f, morceau(src, a, a["debut"], fin, f)))
         a["fin_coupe"] = round(fin, 2); segs.append(["action", a["debut"], 1.0, i])
     # chaîne de fondus courts (image + son)
     ins = sum((["-i", f] for f, _ in clips), []); fv, fa = [], []; pv, pa, off, starts = "[0:v]", "[0:a]", 0.0, [0.0]
@@ -186,10 +182,10 @@ def monter_bestof(src, plan, out):
     if not fv: pv, pa = "[v1]", "[a1]"
     run([*ins, "-filter_complex", fc, "-map", pv, "-map", pa, *ENC, f"{tmp}/corps.mp4"])
     M.image_titre(plan["titre"], plan.get("mot", ""), 300, fond=False, path=f"{tmp}/titre.png")
-    fc2 = (f"[0:v]split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=12:2,"
-           f"eq=brightness=-0.18:saturation=0.9,scale={W}:{H}[bg];[bg][b]overlay=0:{VY}[c];[c][1:v]overlay=0:{VY - 290},format=yuv420p[v];"
+    fc2 = (f"[1:v]format=rgba[t];[0:v][2:v]overlay=0:0[c];[c][t]overlay=0:{TITRE_Y},format=yuv420p[v];"
            f"[0:a]afade=t=out:st={max(0, total - 0.6):.2f}:d=0.6[au]")
-    run(["-i", f"{tmp}/corps.mp4", "-i", f"{tmp}/titre.png", "-filter_complex", fc2, "-map", "[v]", "-map", "[au]",
+    ombre(f"{tmp}/ombre.png")
+    run(["-i", f"{tmp}/corps.mp4", "-i", f"{tmp}/titre.png", "-i", f"{tmp}/ombre.png", "-filter_complex", fc2, "-map", "[v]", "-map", "[au]",
          "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "24M",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out])
     run(["-ss", f"{drops[0] if drops else 1:.2f}", "-i", out, "-frames:v", "1", "-q:v", "3", out.replace(".mp4", "_cover.jpg")])
