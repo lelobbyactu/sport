@@ -2532,7 +2532,7 @@
   },
   {
    "id": "0023-21_12_2026-Sport",
-   "status": "v2_demandee",
+   "status": "a_valider",
    "format": "top50",
    "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
    "mot": "ZIDANE DE LA TÊTE",
@@ -2569,12 +2569,12 @@
        0.7
       ]
      ],
-     "fin_coupe": 157.5,
      "cadrage_auto": {
       "cadrage": "A",
       "definition": 363,
       "raison": "C : trop agrandi (x5.3) ; B : trop agrandi (x3.7)"
-     }
+     },
+     "fin_coupe": 157.5
     },
     {
      "debut": 220.0,
@@ -2605,12 +2605,12 @@
        0.85
       ]
      ],
-     "fin_coupe": 233.5,
      "cadrage_auto": {
       "cadrage": "A",
       "definition": 310,
       "raison": "C : trop agrandi (x6.2) ; B : trop agrandi (x4.4)"
-     }
+     },
+     "fin_coupe": 233.5
     },
     {
      "debut": 408.0,
@@ -2636,12 +2636,12 @@
        0.75
       ]
      ],
-     "fin_coupe": 426.9,
      "cadrage_auto": {
       "cadrage": "A",
       "definition": 422,
       "raison": "C : trop agrandi (x4.5) ; B : trop agrandi (x3.2)"
-     }
+     },
+     "fin_coupe": 426.9
     },
     {
      "debut": 433.0,
@@ -2651,12 +2651,12 @@
      "cadre": "serre",
      "description": "Sur les mots mythiques de Thierry Roland, Didier Deschamps soulève la première Coupe du monde de l'histoire des Bleus.",
      "garder_phrase": false,
-     "fin_coupe": 447.0,
      "cadrage_auto": {
       "cadrage": "A",
       "definition": 309,
       "raison": "C : trop agrandi (x6.2) ; B : trop agrandi (x4.4)"
-     }
+     },
+     "fin_coupe": 447.0
     }
    ],
    "accroche": null,
@@ -2705,9 +2705,9 @@
    "top50": {
     "rang": 1
    },
-   "cree_utc": "2026-12-22T03:01:01Z",
-   "expires_utc": "2026-12-25T21:01:01Z",
-   "telegram_msg": 28,
+   "cree_utc": "2026-12-22T04:19:50Z",
+   "expires_utc": "2026-12-25T22:19:50Z",
+   "telegram_msg": null,
    "envoi_utc": "2026-12-22T04:00:54Z",
    "consignes_v2": {
     "raison": "Alix (22/12) : phrase culte « mourir tranquille » à l'écran",
