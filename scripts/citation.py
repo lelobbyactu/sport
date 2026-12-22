@@ -7,7 +7,8 @@ Phrase introuvable = rien n'est affiché.
 
   citation.py <video> ["phrase"]     -> transcription horodatée, et position de la phrase
 """
-import difflib, os, re, sys, unicodedata
+import difflib, os, re, subprocess, sys, unicodedata
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 from PIL import Image, ImageDraw, ImageFont
@@ -22,7 +23,10 @@ def transcrire(video):
     """[(début, fin, mot)] sur la piste son."""
     from faster_whisper import WhisperModel
     m = WhisperModel(os.environ.get("WHISPER_MODELE", "small"), device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(video, language="fr", word_timestamps=True, condition_on_previous_text=False)
+    # le son est décodé par ffmpeg : le lecteur intégré de faster-whisper ne suit pas les dernières versions de PyAV
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    segs, _ = m.transcribe(np.frombuffer(pcm, np.float32), language="fr", word_timestamps=True, condition_on_previous_text=False)
     return [(w.start, w.end, w.word.strip()) for s in segs for w in (s.words or [])]
 
 
