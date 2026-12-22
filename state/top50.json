@@ -21,14 +21,16 @@
    "rang": 2,
    "moment": "Finale de la Coupe du monde Italie-France, coup de tête de Zidane sur Materazzi",
    "date": "09/07/2006",
-   "url": "https://www.youtube.com/watch?v=gM9l6JNfTmU",
+   "url": "https://www.youtube.com/watch?v=AaWfZq3dYXw",
    "statut": "a_faire",
    "titre": [
     "FINALE 2006",
     "LE COUP DE TÊTE",
     "DE ZIDANE"
    ],
-   "hl": 1
+   "hl": 1,
+   "citation": "Oh Zinédine, pas ça Zinédine",
+   "claque": "pas ça Zinédine"
   },
   {
    "rang": 3,
@@ -150,7 +152,9 @@
    "moment": "Huitième de finale Espagne-France 1-3, Zidane renaît",
    "date": "27/06/2006",
    "url": "https://www.youtube.com/watch?v=Lr7ZG2ZuKiA",
-   "statut": "a_faire"
+   "statut": "a_faire",
+   "citation": "Vas-y mon petit",
+   "claque": "mon petit"
   },
   {
    "rang": 17,
@@ -255,7 +259,9 @@
    "moment": "Quart de finale de Coupe du monde Brésil-France, victoire aux tirs au but",
    "date": "21/06/1986",
    "url": "https://www.youtube.com/watch?v=V0l1hAYdzHg",
-   "statut": "a_faire"
+   "statut": "a_faire",
+   "citation": "Allez mon petit bonhomme",
+   "claque": "mon petit bonhomme"
   },
   {
    "rang": 32,
