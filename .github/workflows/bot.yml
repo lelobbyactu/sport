@@ -10,7 +10,7 @@ concurrency: {group: bot, cancel-in-progress: false}
 jobs:
   bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       # main et non le commit du déclenchement : un run mis en file repartirait sinon d'un état périmé
       - uses: actions/checkout@v4
@@ -20,4 +20,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           CMD: ${{ inputs.cmd }}
+          ECOUTE_S: "540"    # écoute les clics jusqu'au lancement suivant (dépôt public : minutes gratuites)
+          PYTHONUNBUFFERED: "1"
         run: python3 scripts/bot.py "${CMD:-tout}"
