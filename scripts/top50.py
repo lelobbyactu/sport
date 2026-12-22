@@ -36,6 +36,7 @@ def analyser(m, dur_src):
     import analyse as A
     c = C.cfg()
     txt = PROMPT.format(moment=m["moment"], dmin=DMIN, dmax=DMAX, cible=(DMIN + DMAX) / 2, zone=cadrage.CONSIGNE_ZONE) + A.bloc_consignes()
+    if m.get("citation"): txt += f"\nUne des séquences DOIT contenir en entier le moment où le commentateur dit « {m['citation']} » (phrase culte, affichée à l'écran)."
     body = {"contents": [{"parts": [{"file_data": {"file_uri": m["url"], "mime_type": "video/*"}}, {"text": txt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
     out = A._analyser(body, c.get("gemini_model", "gemini-flash-latest"))
