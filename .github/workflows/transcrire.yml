@@ -1,0 +1,37 @@
+name: transcrire
+on:
+  push:
+    branches: ["claude/phrases-cultes"]
+    paths: ["tests/transcrire.txt"]
+jobs:
+  chercher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -U "yt-dlp[default]" faster-whisper pillow numpy
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; export PATH="$HOME/.deno/bin:$PATH"
+          cat > /tmp/t.py <<'P'
+          import json, os, subprocess, sys
+          sys.path.insert(0, "scripts")
+          import citation as Q
+          open("/tmp/ck.txt", "w").write(os.environ["YT_COOKIES"].strip() + "\n")
+          Y = ["yt-dlp", "-4", "--no-warnings", "--cookies", "/tmp/ck.txt"]
+          vus = {}
+          for q in ["France Italie 2006 coup de tête Zidane Materazzi Gilardi commentaire TF1", "Zidane Materazzi commentaire français Gilardi pas ça Zinedine"]:
+              r = subprocess.run(Y + ["--flat-playlist", "-J", f"ytsearch10:{q}"], capture_output=True, text=True)
+              for e in json.loads(r.stdout or '{"entries":[]}')["entries"]:
+                  vus[e["id"]] = e
+          for i, e in vus.items(): print("LISTE", i, e.get("duration"), e.get("view_count"), e.get("channel"), "|", e.get("title"))
+          cand = sorted((e for e in vus.values() if 40 <= (e.get("duration") or 0) <= 600), key=lambda e: -(e.get("view_count") or 0))[:8]
+          for e in cand:
+              f = f"/tmp/{e['id']}.m4a"
+              if subprocess.run(Y + ["-q", "-f", "ba/b", "-o", f, f"https://www.youtube.com/watch?v={e['id']}"]).returncode: continue
+              mots = Q.transcrire(f); t = Q.trouver(mots, "Oh Zinédine, oh Zinédine, pas ça")
+              print("RES", e["id"], t and round(t[0], 2), t and round(float(t[1][0][0]), 1), "::", " ".join(w for _, _, w in mots)[:900])
+          P
+          python3 /tmp/t.py
