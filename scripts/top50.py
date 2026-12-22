@@ -13,7 +13,7 @@ Un clip par moment, monté depuis la vidéo YouTube (commentateurs français) :
 """
 import glob, json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cadrage, common as C, bestof as B
+import cadrage, citation, common as C, bestof as B
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
@@ -123,8 +123,12 @@ def monter(src, m, seqs, out):
     if fv: B.run([*ins, "-filter_complex", ";".join(fv + fa), "-map", pv, "-map", pa, *B.ENC, f"{tmp}/corps.mp4"])
     else: B.run([*ins, *B.ENC, f"{tmp}/corps.mp4"])
     base_png(m["rang"], f"{tmp}/base.png"); frames_titre(m["titre"], m.get("hl", 1), f"{tmp}/t")
-    B.run(["-i", f"{tmp}/corps.mp4", "-loop", "1", "-framerate", "30", "-i", f"{tmp}/base.png", "-framerate", "30", "-i", f"{tmp}/t/%03d.png",
-           "-filter_complex", f"[0:v][1:v]overlay=0:0:shortest=1[a];[a][2:v]overlay=0:960:eof_action=pass,format=yuv420p[v];"
+    phrase = citation.preparer(f"{tmp}/corps.mp4", m, f"{tmp}/c")      # phrase culte, au moment où elle est dite
+    entree = ["-itsoffset", f"{phrase[0]:.3f}", "-framerate", "30", "-i", phrase[1]] if phrase else []
+    fin_v = (f"[a][2:v]overlay=0:960:eof_action=pass[b];[b][3:v]overlay=0:{citation.Y_BLOC}:eof_action=pass,format=yuv420p[v];" if phrase
+             else "[a][2:v]overlay=0:960:eof_action=pass,format=yuv420p[v];")
+    B.run(["-i", f"{tmp}/corps.mp4", "-loop", "1", "-framerate", "30", "-i", f"{tmp}/base.png", "-framerate", "30", "-i", f"{tmp}/t/%03d.png", *entree,
+           "-filter_complex", f"[0:v][1:v]overlay=0:0:shortest=1[a];" + fin_v +
                               f"[0:a]afade=t=out:st={max(0, total - 0.6):.2f}:d=0.6[au]",
            "-map", "[v]", "-map", "[au]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "24M",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out])

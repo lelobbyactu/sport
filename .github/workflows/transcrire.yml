@@ -1,0 +1,15 @@
+# Transcrit la piste son d'une vidéo du dépôt (chemin dans tests/transcrire.txt), pour vérifier une phrase culte.
+name: transcrire
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tests/transcrire.txt"]
+jobs:
+  transcrire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q faster-whisper pillow
+          python3 scripts/citation.py "$(head -1 tests/transcrire.txt)" "Après avoir vu ça, on peut mourir tranquille"
