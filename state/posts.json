@@ -2707,8 +2707,8 @@
    },
    "cree_utc": "2026-12-22T04:19:50Z",
    "expires_utc": "2026-12-25T22:19:50Z",
-   "telegram_msg": null,
-   "envoi_utc": "2026-12-22T04:00:54Z",
+   "telegram_msg": 29,
+   "envoi_utc": "2026-12-22T04:20:06Z",
    "consignes_v2": {
     "raison": "Alix (22/12) : phrase culte « mourir tranquille » à l'écran",
     "plan": [
