@@ -16,7 +16,7 @@ VERDICTS = ("ok", "v2", "non")
 CHAMPS_V2 = ("raison", "titre", "mot", "legende", "legende_complete", "impact", "direct_force", "replay", "reaction",
              "centre", "options", "plan", "ordre", "accroche")
 CHAMPS_PLAN = ("type", "joueur", "note", "debut", "fin", "impact", "replay", "reaction", "effet", "effet_gemini", "pourquoi",
-               "flash", "transition", "garder_reaction", "fr", "cadre", "garder_phrase", "fin_coupe", "equipe")
+               "flash", "transition", "garder_reaction", "fr", "cadre", "cadrage", "cadrage_auto", "garder_phrase", "fin_coupe", "equipe")
 FIN = "<!-- fin des consignes -->"
 
 

@@ -10,6 +10,7 @@ Secret : GEMINI_API_KEY.
 import base64, json, os, re, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
+from cadrage import CONSIGNE_ZONE
 
 API = "https://generativelanguage.googleapis.com/v1beta/models"
 TYPES = ["dunk", "alley-oop", "contre", "trois_points", "crossover", "panier_decisif", "passe", "but", "essai", "arret", "plaquage", "geste_technique", "autre"]
@@ -120,6 +121,7 @@ Donne :
 - "replay" : {{"debut": x, "fin": y, "impact": z}} si un ralenti ou un autre angle de CETTE action apparaît, sinon null ;
 - "reaction" : [debut, fin] d'un gros plan du joueur ou d'une célébration juste après, sinon null ;
 - "centre" : liste de [temps, x] toutes les 0,5 s pendant le plan en direct ET le replay, où x (0 = bord gauche, 1 = bord droit) est la position horizontale du ballon ou du joueur qui le porte ; au moment de l'impact, le cercle ;
+- {zone} ;
 - "visible" : true si le geste final se voit nettement, false sinon.
 Réponds uniquement en JSON."""
 
@@ -146,7 +148,7 @@ def affiner(src, action, duree_src=None):
         tmp = tempfile.mkdtemp(prefix="fin_"); f = f"{tmp}/x.mp4"; extrait_chrono(src, a, b, f)
         data = base64.b64encode(open(f, "rb").read()).decode()
         body = {"contents": [{"parts": [{"inline_data": {"mime_type": "video/mp4", "data": data}, "video_metadata": {"fps": 6}},
-                                        {"text": PROMPT_FIN.format(desc=desc) + bloc_consignes()}]}],
+                                        {"text": PROMPT_FIN.format(desc=desc, zone=CONSIGNE_ZONE) + bloc_consignes()}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}
         model = c.get("gemini_model", "gemini-flash-latest")
         for essai in range(3):
@@ -177,6 +179,7 @@ def affiner(src, action, duree_src=None):
         if rc and len(rc) == 2 and secondes(rc[1]) > secondes(rc[0]) > out["impact"]: out["reaction"] = [secondes(rc[0]), secondes(rc[1])]
         pts = sorted((secondes(t), min(1.0, max(0.0, float(x)))) for t, x in (r.get("centre") or []) if dans(secondes(t)))
         if len(pts) >= 2: out["centre"] = pts
+        if r.get("zone"): out["zone"] = r["zone"]
         out["visible"] = r.get("visible", True) is not False
     except Exception as e: print("affinage illisible :", str(e)[:200])
     return out
