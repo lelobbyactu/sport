@@ -2532,7 +2532,7 @@
   },
   {
    "id": "0023-21_12_2026-Sport",
-   "status": "a_valider",
+   "status": "valide",
    "format": "top50",
    "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
    "mot": "ZIDANE DE LA TÊTE",
@@ -2784,7 +2784,9 @@
      }
     ]
    },
-   "v2": true
+   "v2": true,
+   "decision": "ok",
+   "decision_utc": "2026-12-22T08:01:00Z"
   },
   {
    "id": "0024-22_12_2026-Sport",
