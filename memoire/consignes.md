@@ -1,13 +1,15 @@
 # Consignes de montage apprises — Le Lobby SPORT
 
-Ce fichier est la mémoire du montage. Le juge Claude le réécrit après chaque refus ou V2, et après chaque retour d'Alix sur Telegram (❌ / 🎨 / 🏷️ + phrase). La production le relit à chaque montage : tout ce qui est au-dessus de la ligne « fin des consignes » est ajouté tel quel aux consignes de Gemini (choix des actions, timings, titres, légendes). Les réglages chiffrés (durées, ralenti, zoom) sont dans `memoire/reglages.json`.
-
-Format d'une règle : `- [ID] règle à l'impératif, concrète et vérifiable. (origine : post ou retour Alix, date ; vue N fois)`. Les retours d'Alix priment sur l'avis du juge.
+Mémoire du montage, réécrite par le juge Claude. Les retours d'Alix priment. Format : `- [ID] règle à l'impératif. (origine, date ; vue N fois)`.
 
 ## Ligne éditoriale (fixe, posée par Alix)
 - [E1] Le compte raconte les ÉMOTIONS du sport : l'action doit faire réagir (dunk, contre, panier décisif, geste fou, célébration). Référence de montage : les reels Insta de l'équipe de France de foot. (Alix, 18/12)
 - [E2] Public français : à spectacle égal, préférer un joueur français. (Alix, 17/12)
 - [E3] Les edits sortent sans musique (Alix ajoute le son tendance dans l'app) : le son d'ambiance du match suffit. (Alix, 18/12)
+
+## Série Top 50 (exemples validés par Alix : n°1 et n°2)
+- [P1] Ouvre sur le moment clé en entier (15 à 20 s : naissance, geste, réaction), puis ajoute 2 ou 3 séquences de 8 à 19 s qui racontent la suite dans l'ordre : 4 séquences, environ 60 s. (0023 et 0025, ✅ Alix 22/12 ; vue 2 fois)
+- [P2] Termine sur l'image la plus forte de l'histoire (Deschamps et la Coupe, Zidane qui rentre au vestiaire devant le trophée), pas sur un plan de jeu. Garde les gros plans de visages entre les actions. (0023 et 0025, ✅ Alix 22/12 ; vue 2 fois)
 
 ## Choix des actions
 - [S1] Ne jamais choisir un moment des 25 dernières secondes d'un résumé : c'est le tableau du score final, pas une action. (post 0004, 18/12 : edit de 0,9 s sur le tableau « FINAL 122-115 » ; vue 1 fois)
@@ -36,10 +38,13 @@ Format d'une règle : `- [ID] règle à l'impératif, concrète et vérifiable. 
 
 <!-- fin des consignes -->
 
+Mode d'emploi : tout ce qui est au-dessus du marqueur est envoyé tel quel à Gemini à chaque montage, coupé à 6 000 caractères (common.py) : rester en dessous, sinon les dernières règles (cadrage) sont perdues. Le juge réécrit ce fichier après chaque refus, V2 ou retour d'Alix. Réglages chiffrés : `memoire/reglages.json`.
+
 ## Journal du juge (non envoyé à Gemini)
 - 18/12 : fichier créé à partir des posts 0001 à 0005 (deux derniers jugés catastrophiques par Alix).
 - 19/12 : posts 0009-0012 jugés : 0009 ok (Gobert, dunk lisible), 0010 v2 (replay de derrière le panier inutilisable, titre bancal), 0011 ok, 0012 non (trois points de Curry en plan large, réaction hors sujet). Ajout S3, T2, T3, L3 ; S2 et T1 renforcées.
 - 19/12 : posts 0013-0016 jugés : 0013 non (doublon de 0016, contre décentré), 0014 v2 (ralenti sans Giddey, direct coupé avant le tir égalisateur), 0015 non (pas un alley-oop de Wemby : attaque des Bulls sans panier), 0016 v2 (recadrage à gauche, réaction en plan large retirée). Ajout S4, S5, T4, C3 ; T1 et T3 renforcées.
 - 21/12 : best-of 0021 et 0022 jugés : 0021 non (caméra large, joueurs minuscules, Naz Reid attribué aux Hornets), 0022 non (accroche d'Okongwu de loin et au bord de l'image, 4 actions sur 5 en plan large, titre sur un joueur pour 2 actions sur 5). Pas de V2 possible en best-of. Ajout S6, L4 ; S2 et S4 renforcées.
+- 22/12 : aucun post à juger. Deux ✅ d'Alix digérés sur la série Top 50 : 0023 (n°1, finale 98, V2 avec la phrase « mourir tranquille ») et 0025 (n°2, finale 2006, du premier coup, phrase « pas ça Zinédine »). Ce qui marche : 4 séquences, 58 à 64 s, phrase culte à l'écran, cadrage A sur fond flouté accepté pour des images d'archives (310 à 480 lignes nettes). Ajout P1, P2 ; en-tête raccourci pour tenir sous 6 000 caractères.
 
 - TOP 50 (Alix, 21/12/2026) : chaque clip dure 40 s à 1 min 10 ; on garde le moment clé EN ENTIER (6-10 s avant le geste jusqu'à la réaction, jamais seulement les 3 s du but/de l'essai) + les meilleurs moments de la vidéo ; commentateur français fort, phrase finie avant la coupe ; la 1re séquence est prolongée de 2,5 s avant (le titre la cache 2,5 s) ; pas de ralenti, pas de flash, pas de musique.
