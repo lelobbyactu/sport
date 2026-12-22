@@ -2532,7 +2532,7 @@
   },
   {
    "id": "0023-21_12_2026-Sport",
-   "status": "rejete",
+   "status": "a_valider",
    "format": "top50",
    "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
    "mot": "ZIDANE DE LA TÊTE",
@@ -2707,7 +2707,7 @@
    },
    "cree_utc": "2026-12-22T03:01:01Z",
    "expires_utc": "2026-12-25T21:01:01Z",
-   "telegram_msg": 26,
+   "telegram_msg": null,
    "envoi_utc": "2026-12-22T03:01:17Z",
    "consignes_v2": {
     "raison": "Alix (22/12) : remonter le match de 98 avec le nouveau cadrage",
@@ -2784,12 +2784,11 @@
      }
     ]
    },
-   "v2": true,
-   "rejet": "V2 ratée : push impossible"
+   "v2": true
   },
   {
    "id": "0024-22_12_2026-Sport",
-   "status": "a_valider",
+   "status": "rejete",
    "format": "top50",
    "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
    "mot": "ZIDANE DE LA TÊTE",
@@ -3101,7 +3100,8 @@
    "cree_utc": "2026-12-22T03:11:09Z",
    "expires_utc": "2026-12-25T21:11:09Z",
    "telegram_msg": 27,
-   "envoi_utc": "2026-12-22T03:11:24Z"
+   "envoi_utc": "2026-12-22T03:11:24Z",
+   "rejet": "doublon : produit par un run parti d'un état périmé, remplacé par 0023"
   }
  ]
 }
