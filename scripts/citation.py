@@ -84,6 +84,9 @@ def images(mots, claque, fin, dossier, fps=30):
         l.append((t, m))
     if l: lignes.append((l, 62, WH, False))
     lignes += [([g], 118, G, True) for g in gros]
+    # les mots en grand ont tous la taille du plus long, avec la place pour le zoom d'arrivée (x1,45) sans être coupés
+    taille_gros = min((_police(g.upper(), 118, 700).size for _, g in gros), default=118)
+    lignes = [(l, taille_gros if pop else s, c, pop) for l, s, c, pop in lignes]
     pose, y = [], 20
     for l, taille, coul, pop in lignes:
         texte = " ".join(m for _, m in l).upper(); ft = _police(texte, taille)
