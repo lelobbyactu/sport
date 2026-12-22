@@ -2532,7 +2532,7 @@
   },
   {
    "id": "0023-21_12_2026-Sport",
-   "status": "a_valider",
+   "status": "rejete",
    "format": "top50",
    "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
    "mot": "ZIDANE DE LA TÊTE",
@@ -2784,7 +2784,8 @@
      }
     ]
    },
-   "v2": true
+   "v2": true,
+   "rejet": "V2 ratée : push impossible"
   }
  ]
 }
