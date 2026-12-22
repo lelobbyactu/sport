@@ -2532,7 +2532,7 @@
   },
   {
    "id": "0023-21_12_2026-Sport",
-   "status": "v2_demandee",
+   "status": "a_valider",
    "format": "top50",
    "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
    "mot": "ZIDANE DE LA TÊTE",
@@ -2552,7 +2552,29 @@
      "note": 9.5,
      "cadre": "serre",
      "description": "Zinédine Zidane ouvre le score d'une tête puissante sur corner avant d'exulter avec ses coéquipiers.",
-     "fin_coupe": 157.5
+     "zone": [
+      [
+       143.5,
+       0.1,
+       0.65
+      ],
+      [
+       145,
+       0.45,
+       0.9
+      ],
+      [
+       146,
+       0.35,
+       0.7
+      ]
+     ],
+     "fin_coupe": 157.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 363,
+      "raison": "C : trop agrandi (x5.3) ; B : trop agrandi (x3.7)"
+     }
     },
     {
      "debut": 220.0,
@@ -2561,7 +2583,34 @@
      "note": 10.0,
      "cadre": "serre",
      "description": "Juste avant la mi-temps, Zidane s'élève à nouveau sur corner pour inscrire un doublé de la tête légendaire.",
-     "fin_coupe": 233.5
+     "zone": [
+      [
+       221.5,
+       0.2,
+       0.55
+      ],
+      [
+       222.5,
+       0.4,
+       0.85
+      ],
+      [
+       223,
+       0.35,
+       0.9
+      ],
+      [
+       224,
+       0.4,
+       0.85
+      ]
+     ],
+     "fin_coupe": 233.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 310,
+      "raison": "C : trop agrandi (x6.2) ; B : trop agrandi (x4.4)"
+     }
     },
     {
      "debut": 408.0,
@@ -2570,7 +2619,29 @@
      "note": 9.0,
      "cadre": "serre",
      "description": "Emmanuel Petit parachève le triomphe français d'un tir croisé imparable pour le 3-0 en toute fin de match.",
-     "fin_coupe": 426.9
+     "zone": [
+      [
+       409.5,
+       0.1,
+       0.5
+      ],
+      [
+       410.5,
+       0.1,
+       0.55
+      ],
+      [
+       411,
+       0.3,
+       0.75
+      ]
+     ],
+     "fin_coupe": 426.9,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 422,
+      "raison": "C : trop agrandi (x4.5) ; B : trop agrandi (x3.2)"
+     }
     },
     {
      "debut": 433.0,
@@ -2579,13 +2650,19 @@
      "note": 10.0,
      "cadre": "serre",
      "description": "Sur les mots mythiques de Thierry Roland, Didier Deschamps soulève la première Coupe du monde de l'histoire des Bleus.",
-     "fin_coupe": 450.0
+     "garder_phrase": false,
+     "fin_coupe": 447.0,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 309,
+      "raison": "C : trop agrandi (x6.2) ; B : trop agrandi (x4.4)"
+     }
     }
    ],
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 67.08,
+    "duree": 64.08,
     "nb_actions": 4,
     "drops": [],
     "segments_edit": [
@@ -2628,9 +2705,9 @@
    "top50": {
     "rang": 1
    },
-   "cree_utc": "2026-12-21T12:06:02Z",
-   "expires_utc": "2026-12-25T06:06:02Z",
-   "telegram_msg": 25,
+   "cree_utc": "2026-12-22T03:01:01Z",
+   "expires_utc": "2026-12-25T21:01:01Z",
+   "telegram_msg": null,
    "envoi_utc": "2026-12-21T12:06:19Z",
    "consignes_v2": {
     "raison": "Alix (22/12) : remonter le match de 98 avec le nouveau cadrage",
@@ -2706,7 +2783,8 @@
       "garder_phrase": false
      }
     ]
-   }
+   },
+   "v2": true
   }
  ]
 }
