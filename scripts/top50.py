@@ -111,7 +111,7 @@ def monter(src, m, seqs, out):
     tmp = os.path.dirname(out) + "/tmp_" + os.path.basename(out)[:-4]; os.makedirs(tmp, exist_ok=True)
     clips = []
     for i, s in enumerate(seqs):
-        fin = B.fin_de_phrase(src, s["fin"]) if i < len(seqs) else s["fin"]; s["fin_coupe"] = round(fin, 2)
+        fin = B.fin_de_phrase(src, s["fin"]) if s.get("garder_phrase", True) else s["fin"]; s["fin_coupe"] = round(fin, 2)
         fn = f"{tmp}/{i:02d}.mp4"; clips.append((fn, B.morceau(src, s, s["debut"], fin, fn)))
     ins = sum((["-i", fn] for fn, _ in clips), []); fv, fa, pv, pa, off = [], [], "[0:v]", "[0:a]", 0.0
     for i in range(1, len(clips)):

@@ -2532,7 +2532,7 @@
   },
   {
    "id": "0023-21_12_2026-Sport",
-   "status": "a_valider",
+   "status": "v2_demandee",
    "format": "top50",
    "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
    "mot": "ZIDANE DE LA TÊTE",
@@ -2631,7 +2631,82 @@
    "cree_utc": "2026-12-21T12:06:02Z",
    "expires_utc": "2026-12-25T06:06:02Z",
    "telegram_msg": 25,
-   "envoi_utc": "2026-12-21T12:06:19Z"
+   "envoi_utc": "2026-12-21T12:06:19Z",
+   "consignes_v2": {
+    "raison": "Alix (22/12) : remonter le match de 98 avec le nouveau cadrage",
+    "plan": [
+     {
+      "i": 0,
+      "zone": [
+       [
+        143.5,
+        0.1,
+        0.65
+       ],
+       [
+        145,
+        0.45,
+        0.9
+       ],
+       [
+        146,
+        0.35,
+        0.7
+       ]
+      ]
+     },
+     {
+      "i": 1,
+      "zone": [
+       [
+        221.5,
+        0.2,
+        0.55
+       ],
+       [
+        222.5,
+        0.4,
+        0.85
+       ],
+       [
+        223,
+        0.35,
+        0.9
+       ],
+       [
+        224,
+        0.4,
+        0.85
+       ]
+      ]
+     },
+     {
+      "i": 2,
+      "zone": [
+       [
+        409.5,
+        0.1,
+        0.5
+       ],
+       [
+        410.5,
+        0.1,
+        0.55
+       ],
+       [
+        411,
+        0.3,
+        0.75
+       ]
+      ]
+     },
+     {
+      "i": 3,
+      "fin": 447.0,
+      "garder_phrase": false
+     }
+    ]
+   }
   }
  ]
 }

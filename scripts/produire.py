@@ -189,17 +189,26 @@ def produire_bestof(vid, x, c, apercu=None):
     return [post], res
 
 
+EN_ATTENTE = ("a_juger", "v2_demandee", "a_valider", "valide")
+
+
 def prochain_moment():
-    """Série Top 50 : le plus petit rang « a_faire » qui a un titre (3 lignes) dans state/top50.json."""
+    """Série Top 50 : elle n'avance qu'à la publication (règle d'Alix du 22/12, le compte Insta fait foi). Moment = le plus petit
+    rang pas encore « publie » qui a un titre. Tant qu'un de ses montages attend la décision d'Alix, on ne produit rien ;
+    refusé ou expiré, le même rang est refait."""
     ms = C.load(f"{C.ROOT}/state/top50.json", {"moments": []})["moments"]
-    return next((m for m in sorted(ms, key=lambda m: m["rang"]) if m.get("statut") == "a_faire" and m.get("titre")), None)
+    m = next((m for m in sorted(ms, key=lambda m: m["rang"]) if m.get("statut") != "publie" and m.get("titre")), None)
+    if m and any((p.get("top50") or {}).get("rang") == m["rang"] and p["status"] in EN_ATTENTE
+                 for p in C.load(C.POSTS, {"posts": []})["posts"]):
+        print(f"série Top 50 : le n°{m['rang']} attend ta décision sur Telegram, rien à produire"); return None
+    return m
 
 
 def produire_top50(c):
     """Format top50 (config "format": "top50", choix d'Alix du 21/12/2026) : 1 clip de 40 s à 1 min 10 par moment de la série,
     template Top 50 (bandeau, numéro /50, titre qui part en pop à 2,5 s), séquences choisies par Gemini sur la vidéo FR du moment."""
     m = prochain_moment()
-    if not m: return print("série Top 50 : aucun moment prêt (titre manquant ou tous faits)")
+    if not m: return print("série Top 50 : rien à produire")
     print(f"\n== TOP 50 #{m['rang']} {m['moment']} ({m['url']})")
     n = prochain_numero(C.load(C.POSTS, {"posts": []})["posts"])
     pid = f"{n:04d}-{C.now().astimezone(C.PARIS):%d_%m_%Y}-Sport"; dossier = f"{C.ROOT}/posts/{pid}"; os.makedirs(dossier, exist_ok=True)
@@ -224,8 +233,8 @@ def produire_top50(c):
     C.transact(C.POSTS, lambda d: d.setdefault("posts", []).append(post), f"production: Top 50 #{m['rang']} {statut_initial(c)}")
     def marque(d):
         for x in d["moments"]:
-            if x["rang"] == m["rang"]: x["statut"] = "produit"; x["post"] = pid
-    C.transact(f"{C.ROOT}/state/top50.json", marque, f"production: Top 50 #{m['rang']} produit")
+            if x["rang"] == m["rang"]: x["post"] = pid        # statut « publie » posé par bot.py à la publication
+    C.transact(f"{C.ROOT}/state/top50.json", marque, f"production: Top 50 #{m['rang']} en attente")
     print(f"  -> {pid} : Top 50 #{m['rang']} ({meta['duree']} s, {len(seqs)} séquences)")
 
 
@@ -303,6 +312,18 @@ def v2_bestof(x, cons, src, c):
     return plan, meta, pb
 
 
+def v2_top50(x, cons, src, c):
+    """Remontage d'un Top 50 avec les séquences déjà choisies (aucun appel Gemini)."""
+    rang = x["top50"]["rang"]
+    m = next(m for m in C.load(f"{C.ROOT}/state/top50.json", {"moments": []})["moments"] if m["rang"] == rang)
+    seqs, _ = bestof.appliquer_corrections(x["actions"], 0, cons)
+    dossier = f"{C.ROOT}/posts/{x['id']}"; os.makedirs(dossier, exist_ok=True); out = f"{dossier}/{x['id']}.mp4"
+    meta = top50.monter(src, m, seqs, out)
+    pb = "; ".join(controle.video_ok(out, top50.DMIN - 3, top50.DMAX + 5)) or None
+    if not pb: planches_compil(src, seqs, out, meta, x["id"])
+    return {"actions": seqs, "titre": x["titre"], "mot": x.get("mot", "")}, meta, pb
+
+
 def appliquer_v2(action, cons):
     a = {**action}
     for k in CHAMPS_V2:
@@ -323,16 +344,16 @@ def produire_v2(c):
             if x["source"]["id"] not in sources:
                 sources[x["source"]["id"]] = telecharger(x["source"]["url"], tempfile.mkdtemp(prefix="dl_"))
             src = sources[x["source"]["id"]]
-            if x.get("format") in ("compil", "bestof"):
+            if x.get("format") in ("compil", "bestof", "top50"):
                 bo = x["format"] == "bestof"
-                plan, meta, pb = (v2_bestof if bo else v2_compil)(x, cons, src, c)
+                plan, meta, pb = {"compil": v2_compil, "bestof": v2_bestof, "top50": v2_top50}[x["format"]](x, cons, src, c)
                 if not pb:
                     champs = {"status": "a_valider", "v2": True, "actions": plan["actions"],
-                              "action": {**resume_compil(plan["actions"]), **({"type": "bestof"} if bo else {})},
+                              "action": x["action"] if x["format"] == "top50" else {**resume_compil(plan["actions"]), **({"type": "bestof"} if bo else {})},
                               **({"accroche": plan["accroche"]} if bo else {}),
                               "montage": meta, "titre": plan["titre"], "mot": plan["mot"],
                               "legende": cons.get("legende_complete") or x["legende"], "telegram_msg": None,
-                              "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"]))}
+                              "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"] * (3 if x["format"] == "top50" else 1)))}
                     json.dump({**x, **champs}, open(f"{C.ROOT}/posts/{pid}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
                     C.commit(f"production: V2 {pid}", ["posts"])
                     C.transact(C.POSTS, lambda d: next(p for p in d["posts"] if p["id"] == pid).update(champs), f"production: V2 {pid} prête")
