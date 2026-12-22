@@ -189,19 +189,20 @@ def produire_bestof(vid, x, c, apercu=None):
     return [post], res
 
 
-EN_ATTENTE = ("a_juger", "v2_demandee", "a_valider", "valide")
+EN_ATTENTE = ("a_juger", "v2_demandee", "a_valider")
 
 
 def prochain_moment():
-    """Série Top 50 : elle n'avance qu'à la publication (règle d'Alix du 22/12, le compte Insta fait foi). Moment = le plus petit
-    rang pas encore « publie » qui a un titre. Tant qu'un de ses montages attend la décision d'Alix, on ne produit rien ;
-    refusé ou expiré, le même rang est refait."""
+    """Série Top 50 : un numéro est pris quand il est publié, ou validé par Alix et en attente de son créneau (2 posts par jour,
+    22/12). Moment = le plus petit rang libre qui a un titre (3 lignes). Tant qu'un montage attend la décision d'Alix, on ne
+    produit rien ; refusé ou expiré, le même rang est refait."""
     ms = C.load(f"{C.ROOT}/state/top50.json", {"moments": []})["moments"]
-    m = next((m for m in sorted(ms, key=lambda m: m["rang"]) if m.get("statut") != "publie" and m.get("titre")), None)
-    if m and any((p.get("top50") or {}).get("rang") == m["rang"] and p["status"] in EN_ATTENTE
-                 for p in C.load(C.POSTS, {"posts": []})["posts"]):
-        print(f"série Top 50 : le n°{m['rang']} attend ta décision sur Telegram, rien à produire"); return None
-    return m
+    posts = [p for p in C.load(C.POSTS, {"posts": []})["posts"] if p.get("top50")]
+    attente = sorted(p["top50"]["rang"] for p in posts if p["status"] in EN_ATTENTE)
+    if attente: print(f"série Top 50 : le n°{attente[0]} attend ta décision sur Telegram, rien à produire"); return None
+    pris = {p["top50"]["rang"] for p in posts if p["status"] == "valide"}
+    return next((m for m in sorted(ms, key=lambda m: m["rang"])
+                 if m.get("statut") != "publie" and m["rang"] not in pris and m.get("titre")), None)
 
 
 def produire_top50(c):

@@ -34,6 +34,13 @@ def tg(method, fields, files=None):
     return j["result"]
 
 
+def repondre(q, texte):
+    """Bulle de confirmation sur le bouton. Telegram la refuse passé quelques secondes et le bot ne passe que toutes les 10 min :
+    ce refus ne doit jamais faire échouer le run (le clic serait relu sans fin et plus rien ne serait publié)."""
+    try: tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": texte})
+    except RuntimeError as e: print("bulle non affichée :", e)
+
+
 def chat(): return os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 def say(text):
@@ -98,17 +105,18 @@ def lire():
         action, n = (q.get("data") or ":").split(":", 1)
         posts = C.load(C.POSTS, {"posts": []})["posts"]
         x = next((p for p in posts if p["id"].startswith(n + "-")), None)
-        if not x: tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": "Post introuvable"}); continue
+        if not x: repondre(q, "Post introuvable"); continue
         statut, texte = {"ok": ("valide", "✅ Validé : part au prochain créneau"),
                          "non": ("refuse", "❌ Écarté"),
                          "effet": ("refuse", "🎨 Noté : effet raté, je corrige la recette"),
                          "titre": ("refuse", "🏷️ Noté : titre à revoir")}.get(action, (None, None))
         if not statut: continue
         if x["status"] not in ("a_valider", "valide"):
-            tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": f"Déjà {x['status']}"}); continue
+            repondre(q, f"Déjà {x['status']}"); continue
         update(x["id"], {"status": statut, "decision": action, "decision_utc": C.iso(C.now())}, f"bot: #{n} {action}")
         retour(x, action)
-        tg("answerCallbackQuery", {"callback_query_id": q["id"], "text": texte})
+        repondre(q, texte)
+        if action == "ok": say(f"✅ #{n} validé : il part au prochain créneau ({' ou '.join(C.cfg()['creneaux_paris'])}, heure de Paris).")
         if action in ("non", "effet", "titre"):      # une phrase d'Alix vaut mieux qu'un bouton : le juge en fera une consigne
             try:
                 r = tg("sendMessage", {"chat_id": chat(), "text": f"#{n} : en une phrase, qu'est-ce qui ne va pas ? (facultatif, "
@@ -192,7 +200,7 @@ def publier(essai=False):
     jour = t.astimezone(C.PARIS).date().isoformat()
     if sum(1 for p in posts if (p.get("creneau") or "").startswith(jour)) >= c["max_posts_jour"]: return print("plafond du jour")
     prets = sorted((p for p in posts if p["status"] == "valide" and C.parse(p["expires_utc"]) > t),
-                   key=lambda p: -float(p["action"].get("note", 0)))
+                   key=lambda p: (-float(p["action"].get("note", 0)), (p.get("top50") or {}).get("rang", 99)))
     if not prets: return print("aucun post validé")
     x = prets[0]; acc = c["zernio_accounts"]
     plats = [k for k in ("instagram", "tiktok") if acc.get(k)]
