@@ -2532,7 +2532,7 @@
   },
   {
    "id": "0023-21_12_2026-Sport",
-   "status": "a_valider",
+   "status": "v2_demandee",
    "format": "top50",
    "titre": "FINALE 98 ZIDANE DE LA TÊTE DEUX FOIS",
    "mot": "ZIDANE DE LA TÊTE",
@@ -2710,7 +2710,7 @@
    "telegram_msg": 28,
    "envoi_utc": "2026-12-22T04:00:54Z",
    "consignes_v2": {
-    "raison": "Alix (22/12) : remonter le match de 98 avec le nouveau cadrage",
+    "raison": "Alix (22/12) : phrase culte « mourir tranquille » à l'écran",
     "plan": [
      {
       "i": 0,
