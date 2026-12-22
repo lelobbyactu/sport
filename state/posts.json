@@ -3104,6 +3104,425 @@
    "telegram_msg": 27,
    "envoi_utc": "2026-12-22T03:11:24Z",
    "rejet": "doublon : produit par un run parti d'un état périmé, remplacé par 0023"
+  },
+  {
+   "id": "0025-22_12_2026-Sport",
+   "status": "a_valider",
+   "format": "top50",
+   "titre": "FINALE 2006 LE COUP DE TÊTE DE ZIDANE",
+   "mot": "LE COUP DE TÊTE",
+   "legende": "N°2/50 des moments marquants du sport français : Finale de la Coupe du monde Italie-France, coup de tête de Zidane sur Materazzi (09/07/2006). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "action": {
+    "type": "top50",
+    "joueur": "",
+    "note": 10,
+    "fr": true,
+    "impact": 5.0
+   },
+   "actions": [
+    {
+     "debut": 0.0,
+     "fin": 20.5,
+     "impact": 5.0,
+     "note": 10,
+     "cadre": "serre",
+     "description": "Zidane assène un violent coup de tête au thorax de Materazzi en pleine prolongation, provoquant la détresse de Thierry Gilardi.",
+     "zone": [
+      [
+       "00:01.0",
+       0.35,
+       0.95
+      ],
+      [
+       "00:02.0",
+       0.35,
+       0.95
+      ],
+      [
+       "00:03.0",
+       0.35,
+       0.95
+      ],
+      [
+       "00:04.0",
+       0.35,
+       0.9
+      ],
+      [
+       "00:05.0",
+       0.35,
+       0.85
+      ],
+      [
+       "00:06.0",
+       0.35,
+       0.85
+      ],
+      [
+       "00:07.0",
+       0.35,
+       0.85
+      ],
+      [
+       "00:08.0",
+       0.35,
+       0.85
+      ],
+      [
+       "00:09.0",
+       0.35,
+       0.8
+      ],
+      [
+       "00:10.0",
+       0.35,
+       0.8
+      ],
+      [
+       "00:10.8",
+       0.25,
+       0.85
+      ],
+      [
+       "00:11.0",
+       0.25,
+       0.85
+      ],
+      [
+       "00:12.0",
+       0.25,
+       0.85
+      ],
+      [
+       "00:13.0",
+       0.3,
+       0.85
+      ],
+      [
+       "00:14.0",
+       0.3,
+       0.85
+      ],
+      [
+       "00:15.0",
+       0.3,
+       0.85
+      ],
+      [
+       "00:16.0",
+       0.3,
+       0.85
+      ],
+      [
+       "00:17.0",
+       0.3,
+       0.85
+      ],
+      [
+       "00:18.0",
+       0.3,
+       0.85
+      ],
+      [
+       "00:19.0",
+       0.3,
+       0.7
+      ],
+      [
+       "00:20.0",
+       0.3,
+       0.7
+      ]
+     ],
+     "fin_coupe": 21.0,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 480,
+      "raison": "C : trop agrandi (x4.0) ; B : trop agrandi (x2.8)"
+     }
+    },
+    {
+     "debut": 63.5,
+     "fin": 75.5,
+     "impact": 68.0,
+     "note": 10,
+     "cadre": "serre",
+     "description": "L'arbitre Horacio Elizondo brandit un carton rouge direct à Zinédine Zidane, assommant le banc et les supporters français.",
+     "zone": [
+      [
+       "01:03.5",
+       0.3,
+       0.75
+      ],
+      [
+       "01:04.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:05.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:06.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:07.0",
+       0.35,
+       0.9
+      ],
+      [
+       "01:08.0",
+       0.35,
+       0.9
+      ],
+      [
+       "01:09.0",
+       0.35,
+       0.9
+      ],
+      [
+       "01:10.0",
+       0.35,
+       0.9
+      ],
+      [
+       "01:11.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:12.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:13.0",
+       0.3,
+       0.8
+      ],
+      [
+       "01:14.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:15.0",
+       0.25,
+       0.75
+      ]
+     ],
+     "fin_coupe": 78.1,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 480,
+      "raison": "C : trop agrandi (x4.0) ; B : trop agrandi (x2.8)"
+     }
+    },
+    {
+     "debut": 106.5,
+     "fin": 120.0,
+     "impact": 115.0,
+     "note": 9,
+     "cadre": "serre",
+     "description": "Zinédine Zidane retire son brassard de capitaine et tourne le dos à ses coéquipiers dans une atmosphère de désolation.",
+     "zone": [
+      [
+       "01:46.5",
+       0.25,
+       0.65
+      ],
+      [
+       "01:47.0",
+       0.25,
+       0.6
+      ],
+      [
+       "01:48.0",
+       0.3,
+       0.55
+      ],
+      [
+       "01:49.0",
+       0.3,
+       0.55
+      ],
+      [
+       "01:50.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:51.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:52.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:53.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:54.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:55.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:56.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:57.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:58.0",
+       0.35,
+       0.85
+      ],
+      [
+       "01:59.0",
+       0.35,
+       0.85
+      ],
+      [
+       "02:00.0",
+       0.35,
+       0.85
+      ]
+     ],
+     "fin_coupe": 121.0,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 360,
+      "raison": "C : trop agrandi (x5.3) ; B : trop agrandi (x3.8)"
+     }
+    },
+    {
+     "debut": 134.0,
+     "fin": 142.0,
+     "impact": 140.5,
+     "note": 10,
+     "cadre": "serre",
+     "description": "Pour le dernier match de sa carrière, Zinédine Zidane rentre aux vestiaires en passant sans un regard devant le trophée de la Coupe du monde.",
+     "zone": [
+      [
+       "02:14.0",
+       0.25,
+       0.7
+      ],
+      [
+       "02:15.0",
+       0.25,
+       0.7
+      ],
+      [
+       "02:16.0",
+       0.25,
+       0.7
+      ],
+      [
+       "02:17.0",
+       0.25,
+       0.65
+      ],
+      [
+       "02:18.0",
+       0.25,
+       0.65
+      ],
+      [
+       "02:19.0",
+       0.3,
+       0.7
+      ],
+      [
+       "02:20.0",
+       0.35,
+       0.9
+      ],
+      [
+       "02:21.0",
+       0.35,
+       0.9
+      ],
+      [
+       "02:22.0",
+       0.35,
+       0.9
+      ]
+     ],
+     "fin_coupe": 143.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 480,
+      "raison": "C : trop agrandi (x4.0) ; B : trop agrandi (x2.8)"
+     }
+    }
+   ],
+   "accroche": null,
+   "montage": {
+    "format": "top50",
+    "duree": 58.14,
+    "nb_actions": 4,
+    "drops": [],
+    "segments_edit": [
+     [
+      "action",
+      0.0,
+      0.0,
+      1.0,
+      0
+     ],
+     [
+      "action",
+      20.85,
+      63.5,
+      1.0,
+      1
+     ],
+     [
+      "action",
+      35.33,
+      106.5,
+      1.0,
+      2
+     ],
+     [
+      "action",
+      49.72,
+      134.0,
+      1.0,
+      3
+     ]
+    ]
+   },
+   "source": {
+    "id": "AaWfZq3dYXw",
+    "titre": "Finale de la Coupe du monde Italie-France, coup de tête de Zidane sur Materazzi",
+    "url": "https://www.youtube.com/watch?v=AaWfZq3dYXw",
+    "chaine": "top50"
+   },
+   "top50": {
+    "rang": 2
+   },
+   "cree_utc": "2026-12-22T12:14:13Z",
+   "expires_utc": "2026-12-26T06:14:13Z"
   }
  ]
 }
