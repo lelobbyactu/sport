@@ -4,9 +4,10 @@
   bot.py envoyer     -> envoie à Alix les posts « a_valider » pas encore envoyés (vidéo + légende + boutons)
   bot.py lire        -> lit les clics (getUpdates) : ✅ Poster | ❌ Non | 🎨 Effet raté ; /start donne l'id du chat
   bot.py publier [--essai]  -> à un créneau (config creneaux_paris), publie le post validé le mieux noté via Zernio
-  bot.py tout        -> lire + publier + envoyer + ménage
+  bot.py tout        -> lire + publier + envoyer + ménage, puis écoute les clics pendant ECOUTE_S secondes
 
 Secrets : TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ZERNIO_API_KEY. Pas de Worker : on interroge Telegram (getUpdates).
+Le bot reste à l'écoute entre deux lancements : un clic est traité en quelques secondes.
 """
 import datetime as dt, json, os, subprocess, sys, time, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -87,11 +88,18 @@ def envoyer():
 
 
 # ---------- lire les clics ----------
-def lire():
+def rafraichir():
+    """Dans GitHub Actions, repart de main : pendant l'écoute, la production a pu ajouter des posts."""
+    if os.environ.get("GITHUB_ACTIONS"): C.sh("git fetch -q origin main && git reset -q --hard origin/main")
+
+
+def lire(attente=0):
     st = C.load(OFFSET, {"offset": 0})
-    ups = tg("getUpdates", {"offset": st["offset"], "timeout": 0, "allowed_updates": ["message", "callback_query"]})
-    if not ups: return
+    ups = tg("getUpdates", {"offset": st["offset"], "timeout": attente, "allowed_updates": ["message", "callback_query"]})
+    if not ups: return False
+    rafraichir()
     for u in ups:
+        print("reçu :", u["update_id"], (u.get("callback_query") or {}).get("data") or "message", flush=True)
         m = u.get("message") or {}
         if m and str(m.get("chat", {}).get("id")) == chat() and m.get("text") and not m["text"].startswith("/"):
             commentaire(m); continue
@@ -130,6 +138,17 @@ def lire():
         except Exception: pass
     def f(d): d["offset"] = ups[-1]["update_id"] + 1
     C.transact(OFFSET, f, "bot: offset telegram")
+    return True
+
+
+def ecouter(duree):
+    """Attente longue sur Telegram : chaque clic est traité dès qu'il arrive."""
+    fin = time.time() + duree
+    while fin - time.time() > 5:
+        try:
+            if lire(int(min(50, fin - time.time()))): publier()
+        except Exception as e:                      # « Conflict » = un autre programme lit les clics de ce bot
+            print("écoute :", e, flush=True); time.sleep(10)
 
 
 def retour(x, action):
@@ -241,4 +260,4 @@ if __name__ == "__main__":
     if cmd in ("lire", "tout"): lire()
     if cmd in ("publier", "tout"): publier("--essai" in sys.argv)
     if cmd in ("envoyer", "tout"): envoyer()
-    if cmd == "tout": alerte_juge(); menage()
+    if cmd == "tout": alerte_juge(); menage(); ecouter(float(os.environ.get("ECOUTE_S", "0")))
