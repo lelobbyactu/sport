@@ -3110,7 +3110,7 @@
   },
   {
    "id": "0025-22_12_2026-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "FINALE 2006 LE COUP DE TÊTE DE ZIDANE",
    "mot": "LE COUP DE TÊTE",
@@ -3529,7 +3529,10 @@
    "telegram_msg": 30,
    "envoi_utc": "2026-12-22T12:14:28Z",
    "decision": "ok",
-   "decision_utc": "2026-12-22T12:43:38Z"
+   "decision_utc": "2026-12-22T12:43:38Z",
+   "creneau": "2026-12-22 21:30",
+   "publie_utc": "2026-12-22T20:31:04Z",
+   "zernio_id": "6b2ade0978fd64b684de5366"
   }
  ]
 }
