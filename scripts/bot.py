@@ -72,7 +72,9 @@ def envoyer():
         cap = (f"{'🔁 V2 · ' if x.get('v2') else ''}{tete}{son}{juge}"
                f"Source : {x['source']['titre']}\nÀ valider avant le {exp} (Paris)\n\n{x['legende']}")[:1024]
         with open(path, "rb") as f: video = f.read()
-        r = tg("sendVideo", {"chat_id": chat(), "caption": cap, "supports_streaming": "true", "reply_markup": clavier(num(x))},
+        # sans dimensions, Telegram n'analyse pas les vidéos de plus de 10 Mo et les affiche écrasées entre des bandes noires
+        dims = {"width": 1080, "height": 1920, "duration": int(round((x.get("montage") or {}).get("duree") or 0))}
+        r = tg("sendVideo", {"chat_id": chat(), "caption": cap, **dims, "supports_streaming": "true", "reply_markup": clavier(num(x))},
                {"video": (f"{x['id']}.mp4", video, "video/mp4")})
         update(x["id"], {"telegram_msg": r["message_id"], "envoi_utc": C.iso(C.now())}, f"bot: envoi {x['id']}")
 
