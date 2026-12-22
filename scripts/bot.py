@@ -31,7 +31,7 @@ def tg(method, fields, files=None):
         code, j, _ = C.http("POST", url, b"".join(parts), {"Content-Type": f"multipart/form-data; boundary={b}"}, timeout=300)
     else:
         code, j, _ = C.http("POST", url, json.dumps(fields).encode(), {"Content-Type": "application/json"})
-    if code != 200 or not j.get("ok"): raise RuntimeError(f"Telegram {method} : {code} {j.get('description', '')}")
+    if code != 200 or not j.get("ok"): raise RuntimeError(f"Telegram {method} : {code} {j.get('description') or j.get('error', '')}")
     return j["result"]
 
 
