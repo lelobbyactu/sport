@@ -3,36 +3,28 @@ on:
   push:
     branches: ["claude/sources-jo"]
     paths: ["tests/sonde-jo.txt"]
+permissions:
+  contents: write
 jobs:
   sonde:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
-          pip install -q -U "yt-dlp[default]"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q -U "yt-dlp[default]" faster-whisper
           curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; export PATH="$HOME/.deno/bin:$PATH"
-          cat > /tmp/s.py <<'P'
-          import json, os, subprocess
-          open("/tmp/ck.txt", "w").write(os.environ["YT_COOKIES"].strip() + "\n")
-          Y = ["yt-dlp", "-4", "--no-warnings", "--cookies", "/tmp/ck.txt"]
-          def j(*a):
-              r = subprocess.run(Y + list(a), capture_output=True, text=True)
-              if not r.stdout: print("ERR", r.stderr[-300:])
-              return json.loads(r.stdout or "{}")
-          vus = {}
-          for nom, q in [("M", "Léon Marchand 4 titres olympiques Paris 2024 commentaire français"), ("M", "Marchand doublé 200 papillon 200 brasse même soir France TV"),
-                         ("R", "Teddy Riner finale +100kg Paris 2024 commentaire français"), ("R", "Riner ippon or par équipes mixtes France Japon Paris 2024 France TV")]:
-              for e in j("--flat-playlist", "-J", f"ytsearch12:{q}").get("entries", []):
-                  if 40 <= (e.get("duration") or 0) <= 1500: vus.setdefault(e["id"], (nom, e))
-          vus.setdefault("Tdx1OR4kgpg", ("M*", {})); vus.setdefault("pGYssALdFa8", ("R*", {}))
-          top = sorted(vus.items(), key=lambda kv: (not kv[1][0].endswith("*"), -(kv[1][1].get("view_count") or 0)))[:22]
-          for i, (nom, _) in top:
-              d = j("-J", f"https://www.youtube.com/watch?v={i}")
-              v = [f for f in d.get("formats", []) if f.get("vcodec") not in (None, "none") and f.get("height")]
-              b = max(v, key=lambda f: (min(f["height"], 1440), f.get("tbr") or 0), default={})
-              print("RES", nom, i, d.get("duration"), d.get("view_count"), b.get("height"), round(b.get("tbr") or 0), d.get("fps"), d.get("language"), d.get("channel"), "|", d.get("title"), flush=True)
-          P
-          python3 /tmp/s.py
+          echo "$YT_COOKIES" > /tmp/ck.txt
+          yt-dlp -4 --no-warnings -q --cookies /tmp/ck.txt -S res:360 -f "bv*+ba/b" --merge-output-format mp4 -o /tmp/s.mp4 https://www.youtube.com/watch?v=3nox96KbhV0
+          ffmpeg -v error -ss 280 -t 280 -i /tmp/s.mp4 -vf "fps=1/4,scale=256:-2,drawtext=text='%{pts\:hms\:280}':fontcolor=yellow:fontsize=20:x=4:y=4:box=1:boxcolor=black,tile=7x10" -frames:v 1 tests/fly.jpg
+          ffmpeg -v error -ss 280 -t 280 -i /tmp/s.mp4 -vn -ac 1 -ar 16000 /tmp/a.wav
+          python3 -c "
+          from faster_whisper import WhisperModel
+          for s in WhisperModel('small', device='cpu', compute_type='int8').transcribe('/tmp/a.wav', language='fr')[0]:
+              print('SEG', round(s.start+280,1), round(s.end+280,1), s.text, flush=True)
+          "
+          git config user.name sonde && git config user.email bot@users.noreply.github.com
+          git add tests/fly.jpg && git commit -qm "test: planche papillon" && git push -q
