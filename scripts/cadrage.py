@@ -18,8 +18,8 @@ import montage as M
 
 W, H = 1080, 1920
 VIDEO = {"C": (1080, 1920, 0), "B": (1080, 1350, 400), "A": (1080, 608, 656)}      # largeur, hauteur, y dans l'image
-AGRANDI = {"C": 2.4, "B": 2.0}     # agrandissement maximal accepté
-VISIBLE = 0.85                     # part du temps où toute l'action doit être dans le cadre
+AGRANDI = {"C": 3.1, "B": 2.0}     # agrandissement maximal accepté (C : n°3 Marchand à x3,0 jugé bien mieux que le 16:9, Alix 23/12)
+VISIBLE = {"C": 0.7, "B": 0.85}    # part du temps où toute l'action doit être dans le cadre (C : quitte à ne pas tout voir)
 ZOOM_A = 1.2
 PERTE = 0.085                      # au-delà de 8,5 % de détail perdu en réduisant l'image, la définition était utile (calé sur 1080p, 720p, 480p, 360p)
 CONSIGNE_ZONE = ('"zone" : liste de [temps, gauche, droite], une valeur par seconde du début à la fin de la séquence et une juste après chaque '
@@ -126,7 +126,7 @@ def choisir(src, s, a, b):
         if agr > AGRANDI[nom]: notes.append(f"{nom} : trop agrandi (x{agr:.1f})"); continue
         if assez:
             vu = np.mean([position(traj, t) - larg / 2 - 0.02 <= x0 and x1 <= position(traj, t) + larg / 2 + 0.02 for t, x0, x1 in zs])
-            if vu < VISIBLE: notes.append(f"{nom} : action coupée ({vu:.0%} du temps visible)"); continue
+            if vu < VISIBLE[nom]: notes.append(f"{nom} : action coupée ({vu:.0%} du temps visible)"); continue
         elif nom == "C" or s.get("cadre") != "serre": notes.append(f"{nom} : zone d'action inconnue"); continue
         break
     return {"cadrage": nom, "definition": lignes, "raison": " ; ".join(notes) or "net et action entière",

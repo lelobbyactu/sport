@@ -60,6 +60,7 @@ def update(pid, fields, msg):
 # ---------- envoyer ----------
 def clavier(n):
     return {"inline_keyboard": [[{"text": "✅ Poster", "callback_data": f"ok:{n}"}, {"text": "❌ Non", "callback_data": f"non:{n}"}],
+                                [{"text": "🎵 Je poste avec ma musique", "callback_data": f"moi:{n}"}],
                                 [{"text": "🎨 Effet raté", "callback_data": f"effet:{n}"}, {"text": "🏷️ Titre nul", "callback_data": f"titre:{n}"}]]}
 
 def video_telegram(path, duree):
@@ -126,16 +127,26 @@ def lire(attente=0):
         posts = C.load(C.POSTS, {"posts": []})["posts"]
         x = next((p for p in posts if p["id"].startswith(n + "-")), None)
         if not x: repondre(q, "Post introuvable"); continue
+        if action == "poste":                       # Alix a posté à la main depuis Instagram : la série avance
+            if x["status"] != "manuel": repondre(q, f"Déjà {x['status']}"); continue
+            jour = C.now().astimezone(C.PARIS).date().isoformat()
+            update(x["id"], {"status": "publie", "creneau": f"{jour} manuel", "publie_utc": C.iso(C.now())}, f"bot: #{n} posté à la main")
+            serie_publiee(x); repondre(q, "Noté, merci !"); boutons(q, [[{"text": "✅ Posté", "callback_data": "x:0"}]])
+            continue
         statut, texte = {"ok": ("valide", "✅ Validé : part au prochain créneau"),
+                         "moi": ("manuel", "🎵 À toi de poster : rien ne partira tout seul"),
                          "non": ("refuse", "❌ Écarté"),
                          "effet": ("refuse", "🎨 Noté : effet raté, je corrige la recette"),
                          "titre": ("refuse", "🏷️ Noté : titre à revoir")}.get(action, (None, None))
         if not statut: continue
-        if x["status"] not in ("a_valider", "valide"):
+        if x["status"] not in ("a_valider", "valide", "manuel"):
             repondre(q, f"Déjà {x['status']}"); continue
         update(x["id"], {"status": statut, "decision": action, "decision_utc": C.iso(C.now())}, f"bot: #{n} {action}")
-        retour(x, action)
+        retour(x, "ok" if action == "moi" else action)
         repondre(q, texte)
+        if action == "moi":
+            try: a_poster(x, n)
+            except Exception as e: print("message « à poster » non envoyé :", e); say(f"⚠️ #{n} : {C.RAW}/posts/{x['id']}/{x['id']}.mp4")
         if action == "ok": say(f"✅ #{n} validé : il part au prochain créneau ({' ou '.join(C.cfg()['creneaux_paris'])}, heure de Paris).")
         if action in ("non", "effet", "titre"):      # une phrase d'Alix vaut mieux qu'un bouton : le juge en fera une consigne
             try:
@@ -145,12 +156,34 @@ def lire(attente=0):
                 def f(d): d.setdefault("attente", {})[str(r["message_id"])] = x["id"]
                 C.transact(C.RETOURS, f, f"bot: question #{n}")
             except Exception as e: print("question non envoyée :", e)
-        try: tg("editMessageReplyMarkup", {"chat_id": chat(), "message_id": q["message"]["message_id"],
-                                           "reply_markup": {"inline_keyboard": [[{"text": texte, "callback_data": "x:0"}]]}})
-        except Exception: pass
+        boutons(q, [[{"text": texte, "callback_data": "x:0"}]])
     def f(d): d["offset"] = ups[-1]["update_id"] + 1
     C.transact(OFFSET, f, "bot: offset telegram")
     return True
+
+
+def boutons(q, lignes):
+    try: tg("editMessageReplyMarkup", {"chat_id": chat(), "message_id": q["message"]["message_id"], "reply_markup": {"inline_keyboard": lignes}})
+    except Exception: pass
+
+
+def a_poster(x, n):
+    """Instagram ne permet pas de créer un brouillon par l'API : on donne à Alix la vidéo HD et la légende à copier."""
+    tg("sendMessage", {"chat_id": chat(), "text": f"#{n} : 1. enregistre la vidéo HD {C.RAW}/posts/{x['id']}/{x['id']}.mp4 (ou celle du message "
+                       "au-dessus)\n2. dans Instagram, crée le reel, ajoute ta musique, colle la légende ci-dessous\n3. une fois en ligne, "
+                       "touche « C'est posté »",
+                       "reply_markup": {"inline_keyboard": [[{"text": "✅ C'est posté", "callback_data": f"poste:{n}"},
+                                                             {"text": "❌ Finalement non", "callback_data": f"non:{n}"}]]}})
+    say(x["legende"])
+
+
+def serie_publiee(x):
+    """La série Top 50 n'avance qu'à la publication : ce qui est sur le compte fait foi."""
+    if not x.get("top50"): return
+    def f(d):
+        for m in d["moments"]:
+            if m["rang"] == x["top50"]["rang"]: m["statut"] = "publie"; m["post"] = x["id"]
+    C.transact(f"{C.ROOT}/state/top50.json", f, f"bot: Top 50 #{x['top50']['rang']} publié")
 
 
 def ecouter(duree):
@@ -249,11 +282,7 @@ def publier(essai=False):
         return say(f"⚠️ #{num(x)} : Zernio a refusé ({code}) {str(j)[:300]}")
     update(x["id"], {"status": "publie", "creneau": slot, "publie_utc": C.iso(t),
                      "zernio_id": (j.get("post") or j).get("_id") or (j.get("post") or j).get("id")}, f"bot: publié {x['id']}")
-    if x.get("top50"):          # la série n'avance qu'ici : ce qui est sur le compte fait foi
-        def f(d):
-            for m in d["moments"]:
-                if m["rang"] == x["top50"]["rang"]: m["statut"] = "publie"; m["post"] = x["id"]
-        C.transact(f"{C.ROOT}/state/top50.json", f, f"bot: Top 50 #{x['top50']['rang']} publié")
+    serie_publiee(x)
     say(f"🚀 #{num(x)} en ligne : {x['titre']}")
 
 
@@ -262,7 +291,7 @@ def menage():
     t = C.now(); posts = C.load(C.POSTS, {"posts": []})["posts"]; rm = []
     for x in posts:
         f = f"{C.ROOT}/posts/{x['id']}/{x['id']}.mp4"
-        if os.path.exists(f) and (t - C.parse(x["cree_utc"])).days >= 3 and x["status"] != "a_valider":
+        if os.path.exists(f) and (t - C.parse(x["cree_utc"])).days >= 3 and x["status"] not in ("a_valider", "manuel"):
             os.remove(f); rm.append(f)
     if rm: C.commit(f"ménage: {len(rm)} vidéos", ["posts"])
 
