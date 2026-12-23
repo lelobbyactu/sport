@@ -14,7 +14,7 @@ jobs:
       - env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
-          pip install -q -U "yt-dlp[default]"
+          pip install -q -U "yt-dlp[default]" faster-whisper numpy
           curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; export PATH="$HOME/.deno/bin:$PATH"
           echo "$YT_COOKIES" > /tmp/ck.txt
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; GT=${{ github.token }} bash tests/dl.sh
