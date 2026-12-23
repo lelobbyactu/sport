@@ -1,0 +1,37 @@
+{
+ "maj_utc": "2026-12-23T03:59:25Z",
+ "posts": [],
+ "abonnes": {
+  "6b24a8cae4702aebac3645f2": [
+   {
+    "date": "2026-12-18",
+    "followers": 1
+   },
+   {
+    "date": "2026-12-19",
+    "followers": 1
+   },
+   {
+    "date": "2026-12-20",
+    "followers": 1
+   },
+   {
+    "date": "2026-12-21",
+    "followers": 1
+   },
+   {
+    "date": "2026-12-22",
+    "followers": 1
+   }
+  ]
+ },
+ "comptes": [
+  {
+   "_id": "6b24a8cae4702aebac3645f2",
+   "platform": "instagram",
+   "username": "lelobbysport",
+   "currentFollowers": 1,
+   "growth": 0
+  }
+ ]
+}
