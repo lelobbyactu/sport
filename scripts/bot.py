@@ -9,7 +9,7 @@
 Secrets : TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ZERNIO_API_KEY. Pas de Worker : on interroge Telegram (getUpdates).
 Le bot reste à l'écoute entre deux lancements : un clic est traité en quelques secondes.
 """
-import datetime as dt, json, os, subprocess, sys, time, uuid
+import datetime as dt, json, os, shutil, subprocess, sys, tempfile, time, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
@@ -62,6 +62,18 @@ def clavier(n):
     return {"inline_keyboard": [[{"text": "✅ Poster", "callback_data": f"ok:{n}"}, {"text": "❌ Non", "callback_data": f"non:{n}"}],
                                 [{"text": "🎨 Effet raté", "callback_data": f"effet:{n}"}, {"text": "🏷️ Titre nul", "callback_data": f"titre:{n}"}]]}
 
+def video_telegram(path, duree):
+    """Telegram refuse plus de 50 Mo : au-delà, on envoie une copie réencodée (la publication garde l'original)."""
+    if os.path.getsize(path) > 49_000_000:
+        debit = int(44_000_000 * 8 / (duree or 75)) - 160_000
+        if not shutil.which("ffmpeg"): C.sh("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg")
+        with tempfile.TemporaryDirectory() as d:
+            C.sh(f'ffmpeg -v error -y -i "{path}" -c:v libx264 -preset medium -b:v {debit} -maxrate {debit} -bufsize {2 * debit} '
+                 f'-c:a copy -movflags +faststart "{d}/v.mp4"')
+            with open(f"{d}/v.mp4", "rb") as f: return f.read()
+    with open(path, "rb") as f: return f.read()
+
+
 def envoyer():
     if not chat(): return print("TELEGRAM_CHAT_ID manquant : envoie /start au bot")
     posts = C.load(C.POSTS, {"posts": []})["posts"]
@@ -79,7 +91,7 @@ def envoyer():
             tete = f"🏀 #{num(x)} · {x['action']['type']} · {x['action'].get('joueur', '')} · Gemini {x['action'].get('note')}/10\n"
         cap = (f"{'🔁 V2 · ' if x.get('v2') else ''}{tete}{son}{juge}"
                f"Source : {x['source']['titre']}\nÀ valider avant le {exp} (Paris)\n\n{x['legende']}")[:1024]
-        with open(path, "rb") as f: video = f.read()
+        video = video_telegram(path, (x.get("montage") or {}).get("duree"))
         # sans dimensions, Telegram n'analyse pas les vidéos de plus de 10 Mo et les affiche écrasées entre des bandes noires
         dims = {"width": 1080, "height": 1920, "duration": int(round((x.get("montage") or {}).get("duree") or 0))}
         r = tg("sendVideo", {"chat_id": chat(), "caption": cap, **dims, "supports_streaming": "true", "reply_markup": clavier(num(x))},
