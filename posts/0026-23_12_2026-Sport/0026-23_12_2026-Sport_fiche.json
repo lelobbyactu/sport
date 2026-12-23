@@ -15,7 +15,7 @@
  "actions": [
   {
    "debut": 270.5,
-   "fin": 287.0,
+   "fin": 283.0,
    "impact": 276.5,
    "note": 9,
    "cadre": "large",
@@ -97,16 +97,30 @@
      0.58
     ]
    ],
-   "fin_coupe": 290.0,
+   "fin_coupe": 286.0,
    "cadrage_auto": {
     "cadrage": "A",
-    "definition": 645,
+    "definition": 639,
     "raison": "C : trop agrandi (x3.0) ; B : trop agrandi (x2.1)"
    }
   },
   {
+   "debut": 405.0,
+   "fin": 422.0,
+   "impact": 415.0,
+   "note": 10,
+   "cadre": "large",
+   "description": "200 m papillon : Marchand revient sur Milak et remporte son deuxième titre.",
+   "fin_coupe": 425.0,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 679,
+    "raison": "C : trop agrandi (x2.8) ; B : zone d'action inconnue"
+   }
+  },
+  {
    "debut": 556.0,
-   "fin": 574.0,
+   "fin": 572.0,
    "impact": 562.0,
    "note": 10,
    "cadre": "large",
@@ -208,16 +222,16 @@
      0.7
     ]
    ],
-   "fin_coupe": 577.0,
+   "fin_coupe": 575.0,
    "cadrage_auto": {
     "cadrage": "A",
-    "definition": 671,
-    "raison": "C : trop agrandi (x2.9) ; B : trop agrandi (x2.0)"
+    "definition": 655,
+    "raison": "C : trop agrandi (x2.9) ; B : trop agrandi (x2.1)"
    }
   },
   {
    "debut": 720.0,
-   "fin": 736.0,
+   "fin": 735.0,
    "impact": 723.5,
    "note": 10,
    "cadre": "serre",
@@ -309,19 +323,19 @@
      0.65
     ]
    ],
-   "fin_coupe": 739.0,
+   "fin_coupe": 738.0,
    "cadrage_auto": {
-    "cadrage": "B",
-    "definition": 675,
-    "raison": "C : trop agrandi (x2.8)"
+    "cadrage": "A",
+    "definition": 662,
+    "raison": "C : trop agrandi (x2.9) ; B : trop agrandi (x2.0)"
    }
   }
  ],
  "accroche": null,
  "montage": {
   "format": "top50",
-  "duree": 59.3,
-  "nb_actions": 3,
+  "duree": 72.18,
+  "nb_actions": 4,
   "drops": [],
   "segments_edit": [
    [
@@ -333,17 +347,24 @@
    ],
    [
     "action",
-    19.38,
-    556.0,
+    15.38,
+    405.0,
     1.0,
     1
    ],
    [
     "action",
-    40.27,
-    720.0,
+    35.27,
+    556.0,
     1.0,
     2
+   ],
+   [
+    "action",
+    54.15,
+    720.0,
+    1.0,
+    3
    ]
   ]
  },
@@ -356,6 +377,11 @@
  "top50": {
   "rang": 3
  },
- "cree_utc": "2026-12-23T03:10:24Z",
- "expires_utc": "2026-12-26T21:10:24Z"
+ "cree_utc": "2026-12-23T03:36:57Z",
+ "expires_utc": "2026-12-26T21:36:57Z",
+ "consignes_v2": {
+  "raison": "ajout du 200 m papillon (4e titre manquant)"
+ },
+ "v2": true,
+ "telegram_msg": null
 }
