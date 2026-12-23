@@ -15,6 +15,12 @@ jobs:
       # main et non le commit du déclenchement : un run mis en file repartirait sinon d'un état périmé
       - uses: actions/checkout@v4
         with: {ref: main}
+      # stats Zernio → state/stats.json (toutes les 6 h au plus) ; une panne ici ne doit jamais bloquer le bot
+      - continue-on-error: true
+        timeout-minutes: 2
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: python3 scripts/stats.py
       - env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
