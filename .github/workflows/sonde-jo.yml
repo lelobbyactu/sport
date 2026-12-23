@@ -14,18 +14,7 @@ jobs:
       - env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
-          pip install -q -U "yt-dlp[default]" faster-whisper
+          pip install -q -U "yt-dlp[default]"
           curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; export PATH="$HOME/.deno/bin:$PATH"
           echo "$YT_COOKIES" > /tmp/ck.txt
-          yt-dlp -4 --no-warnings -q --cookies /tmp/ck.txt -S res:360 -f "bv*+ba/b" --merge-output-format mp4 -o /tmp/s.mp4 https://www.youtube.com/watch?v=3nox96KbhV0
-          ffmpeg -v error -ss 280 -t 280 -i /tmp/s.mp4 -vf "fps=1/4,scale=256:-2,drawtext=text='%{pts\:hms\:280}':fontcolor=yellow:fontsize=20:x=4:y=4:box=1:boxcolor=black,tile=7x10" -frames:v 1 tests/fly.jpg
-          ffmpeg -v error -ss 280 -t 280 -i /tmp/s.mp4 -vn -ac 1 -ar 16000 -f s16le /tmp/a.raw
-          python3 -c "
-          import numpy as np
-          from faster_whisper import WhisperModel
-          for s in WhisperModel('small', device='cpu', compute_type='int8').transcribe(np.fromfile('/tmp/a.raw', np.int16).astype(np.float32)/32768, language='fr')[0]:
-              print('SEG', round(s.start+280,1), round(s.end+280,1), s.text, flush=True)
-          "
-          git config user.name sonde && git config user.email bot@users.noreply.github.com
-          git add tests/fly.jpg && git commit -qm "test: planche papillon" && git push -q
+          python3 tests/sonde.py
