@@ -3536,7 +3536,7 @@
   },
   {
    "id": "0026-23_12_2026-Sport",
-   "status": "a_valider",
+   "status": "v2_demandee",
    "format": "top50",
    "titre": "PARIS 2024 MARCHAND 4 FOIS CHAMPION OLYMPIQUE",
    "mot": "MARCHAND",
@@ -3551,7 +3551,7 @@
    "actions": [
     {
      "debut": 270.5,
-     "fin": 287.0,
+     "fin": 283.0,
      "impact": 276.5,
      "note": 9,
      "cadre": "large",
@@ -3632,17 +3632,19 @@
        0.35,
        0.58
       ]
-     ],
-     "fin_coupe": 290.0,
-     "cadrage_auto": {
-      "cadrage": "A",
-      "definition": 645,
-      "raison": "C : trop agrandi (x3.0) ; B : trop agrandi (x2.1)"
-     }
+     ]
+    },
+    {
+     "debut": 405.0,
+     "fin": 422.0,
+     "impact": 415.0,
+     "note": 10,
+     "cadre": "large",
+     "description": "200 m papillon : Marchand revient sur Milak et remporte son deuxième titre."
     },
     {
      "debut": 556.0,
-     "fin": 574.0,
+     "fin": 572.0,
      "impact": 562.0,
      "note": 10,
      "cadre": "large",
@@ -3743,17 +3745,11 @@
        0.35,
        0.7
       ]
-     ],
-     "fin_coupe": 577.0,
-     "cadrage_auto": {
-      "cadrage": "A",
-      "definition": 671,
-      "raison": "C : trop agrandi (x2.9) ; B : trop agrandi (x2.0)"
-     }
+     ]
     },
     {
      "debut": 720.0,
-     "fin": 736.0,
+     "fin": 735.0,
      "impact": 723.5,
      "note": 10,
      "cadre": "serre",
@@ -3844,13 +3840,7 @@
        0.4,
        0.65
       ]
-     ],
-     "fin_coupe": 739.0,
-     "cadrage_auto": {
-      "cadrage": "B",
-      "definition": 675,
-      "raison": "C : trop agrandi (x2.8)"
-     }
+     ]
     }
    ],
    "accroche": null,
@@ -3893,7 +3883,10 @@
     "rang": 3
    },
    "cree_utc": "2026-12-23T03:10:24Z",
-   "expires_utc": "2026-12-26T21:10:24Z"
+   "expires_utc": "2026-12-26T21:10:24Z",
+   "consignes_v2": {
+    "raison": "ajout du 200 m papillon (4e titre manquant)"
+   }
   }
  ]
 }
