@@ -1,5 +1,5 @@
 {
- "maj_utc": "2026-12-23T10:01:04Z",
+ "maj_utc": "2026-12-23T16:01:07Z",
  "posts": [
   {
    "post": "0025-22_12_2026-Sport",
@@ -17,7 +17,7 @@
    "reelsSkipRate": 0,
    "completionRate": 0,
    "videoDurationSeconds": 58,
-   "lastUpdated": "2026-12-23T08:13:40Z",
+   "lastUpdated": "2026-12-23T14:09:27Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -29,17 +29,17 @@
    "publie_utc": "2026-12-22T17:33:28.000Z",
    "url": "https://www.instagram.com/reel/DhQmLu0sMjV/",
    "legende": "N°1/50 des moments marquants du sport français : Finale de la Coupe du monde, France-Brésil 3-0, doublé de tête de Zidan",
-   "views": 2,
-   "reach": 2,
+   "views": 3,
+   "reach": 3,
    "likes": 1,
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "igReelsAvgWatchTime": 31616,
+   "igReelsAvgWatchTime": 27010,
    "reelsSkipRate": 0,
    "completionRate": 0,
    "videoDurationSeconds": 64,
-   "lastUpdated": "2026-12-23T08:13:40Z",
+   "lastUpdated": "2026-12-23T14:09:27Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -67,6 +67,10 @@
    {
     "date": "2026-12-22",
     "followers": 1
+   },
+   {
+    "date": "2026-12-23",
+    "followers": 3
    }
   ]
  },
@@ -75,8 +79,8 @@
    "_id": "6b24a8cae4702aebac3645f2",
    "platform": "instagram",
    "username": "lelobbysport",
-   "currentFollowers": 1,
-   "growth": 0
+   "currentFollowers": 3,
+   "growth": 2
   }
  ]
 }
