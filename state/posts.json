@@ -3870,39 +3870,11 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 72.18,
+    "duree": 39.3,
     "nb_actions": 4,
     "drops": [],
-    "segments_edit": [
-     [
-      "action",
-      0.0,
-      270.5,
-      1.0,
-      0
-     ],
-     [
-      "action",
-      15.38,
-      405.0,
-      1.0,
-      1
-     ],
-     [
-      "action",
-      35.27,
-      556.0,
-      1.0,
-      2
-     ],
-     [
-      "action",
-      54.15,
-      720.0,
-      1.0,
-      3
-     ]
-    ]
+    "segments_edit": [],
+    "manuel": true
    },
    "source": {
     "id": "3nox96KbhV0",
@@ -3919,7 +3891,7 @@
     "raison": "ajout du 200 m papillon (4e titre manquant)"
    },
    "v2": true,
-   "telegram_msg": 34,
+   "telegram_msg": null,
    "envoi_utc": "2026-12-23T03:38:13Z"
   }
  ]
