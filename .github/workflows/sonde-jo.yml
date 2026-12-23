@@ -8,7 +8,7 @@ permissions:
 jobs:
   sonde:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - env:
@@ -17,4 +17,4 @@ jobs:
           pip install -q -U "yt-dlp[default]"
           curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; export PATH="$HOME/.deno/bin:$PATH"
           echo "$YT_COOKIES" > /tmp/ck.txt
-          python3 tests/sonde.py
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; GT=${{ github.token }} bash tests/dl.sh
