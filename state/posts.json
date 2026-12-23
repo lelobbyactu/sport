@@ -3919,7 +3919,8 @@
     "raison": "ajout du 200 m papillon (4e titre manquant)"
    },
    "v2": true,
-   "telegram_msg": null
+   "telegram_msg": 34,
+   "envoi_utc": "2026-12-23T03:38:13Z"
   }
  ]
 }
