@@ -3536,7 +3536,7 @@
   },
   {
    "id": "0026-23_12_2026-Sport",
-   "status": "a_valider",
+   "status": "manuel",
    "format": "top50",
    "titre": "PARIS 2024 MARCHAND 4 FOIS CHAMPION OLYMPIQUE",
    "mot": "MARCHAND",
@@ -3892,7 +3892,9 @@
    },
    "v2": true,
    "telegram_msg": 38,
-   "envoi_utc": "2026-12-23T11:03:11Z"
+   "envoi_utc": "2026-12-23T11:03:11Z",
+   "decision": "moi",
+   "decision_utc": "2026-12-23T11:05:50Z"
   }
  ]
 }
