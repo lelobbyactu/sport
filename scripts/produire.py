@@ -200,7 +200,7 @@ def prochain_moment():
     posts = [p for p in C.load(C.POSTS, {"posts": []})["posts"] if p.get("top50")]
     attente = sorted(p["top50"]["rang"] for p in posts if p["status"] in EN_ATTENTE)
     if attente: print(f"série Top 50 : le n°{attente[0]} attend ta décision sur Telegram, rien à produire"); return None
-    pris = {p["top50"]["rang"] for p in posts if p["status"] == "valide"}
+    pris = {p["top50"]["rang"] for p in posts if p["status"] in ("valide", "manuel")}
     return next((m for m in sorted(ms, key=lambda m: m["rang"])
                  if m.get("statut") != "publie" and m["rang"] not in pris and m.get("titre")), None)
 

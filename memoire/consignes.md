@@ -8,8 +8,9 @@ Mémoire du montage, réécrite par le juge Claude. Les retours d'Alix priment. 
 - [E3] Les edits sortent sans musique (Alix ajoute le son tendance dans l'app) : le son d'ambiance du match suffit. (Alix, 18/12)
 
 ## Série Top 50 (exemples validés par Alix : n°1 et n°2)
-- [P1] Ouvre sur le moment clé en entier (15 à 20 s : naissance, geste, réaction), puis ajoute 2 ou 3 séquences de 8 à 19 s qui racontent la suite dans l'ordre : 4 séquences, environ 60 s. (0023 et 0025, ✅ Alix 22/12 ; vue 2 fois)
-- [P2] Termine sur l'image la plus forte de l'histoire (Deschamps et la Coupe, Zidane qui rentre au vestiaire devant le trophée), pas sur un plan de jeu. Garde les gros plans de visages entre les actions. (0023 et 0025, ✅ Alix 22/12 ; vue 2 fois)
+- [P1] Ouvre sur le moment clé en entier, puis raconte la suite dans l'ordre (3 ou 4 séquences, 60 à 70 s). Termine sur l'image la plus forte (trophée, médaille, visage). (✅ Alix 22 et 23/12)
+- [P2] Chaque action reste AU MOINS 5 s, plus s'il faut du contexte : on doit la comprendre et voir l'écart avec l'adversaire. Trop de coupes rapides = illisible. (Alix, 23/12)
+- [P3] Peu de public : une réaction courte qui prolonge l'action, jamais un enchaînement de supporters. Pas d'effet d'impact (« boum ») sur le geste. (Alix, 23/12)
 
 ## Choix des actions
 - [S1] Ne jamais choisir un moment des 25 dernières secondes d'un résumé : c'est le tableau du score final, pas une action. (post 0004, 18/12 : edit de 0,9 s sur le tableau « FINAL 122-115 » ; vue 1 fois)
@@ -34,6 +35,7 @@ Mémoire du montage, réécrite par le juge Claude. Les retours d'Alix priment. 
 ## Cadrage et rendu
 - [C1] La vidéo doit occuper l'écran : pas de grande bande noire vide sous la vidéo. (posts 0001-0005, 17-18/12)
 - [C2] Éviter que les bandeaux de la chaîne TV (score, tweets défilants) soient au centre de l'image.
+- [C4] Plein écran 9:16 de préférence, même si toute l'action n'y tient pas. (Alix, 23/12)
 - [C3] Le recadrage vertical doit suivre l'action jusqu'au geste, y compris pendant le ralenti : une action près du cercle au bord gauche ou droit de l'image source doit rester au centre, pas coupée au bord. (posts 0013 et 0016, 19/12 : contre de Wemby coupé au bord gauche ; vue 2 fois)
 
 <!-- fin des consignes -->
