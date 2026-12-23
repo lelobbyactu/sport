@@ -3533,6 +3533,367 @@
    "creneau": "2026-12-22 21:30",
    "publie_utc": "2026-12-22T20:31:04Z",
    "zernio_id": "6b2ade0978fd64b684de5366"
+  },
+  {
+   "id": "0026-23_12_2026-Sport",
+   "status": "a_valider",
+   "format": "top50",
+   "titre": "PARIS 2024 MARCHAND 4 FOIS CHAMPION OLYMPIQUE",
+   "mot": "MARCHAND",
+   "legende": "N°3/50 des moments marquants du sport français : Léon Marchand, 4 titres olympiques individuels dont deux le même soir (28/07 au 02/08/2024). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "action": {
+    "type": "top50",
+    "joueur": "",
+    "note": 10,
+    "fr": true,
+    "impact": 276.5
+   },
+   "actions": [
+    {
+     "debut": 270.5,
+     "fin": 287.0,
+     "impact": 276.5,
+     "note": 9,
+     "cadre": "large",
+     "description": "Léon Marchand décroche son premier titre olympique sur 400m 4 nages en explosant le record olympique.",
+     "zone": [
+      [
+       "04:33.0",
+       0.38,
+       0.62
+      ],
+      [
+       "04:34.0",
+       0.38,
+       0.62
+      ],
+      [
+       "04:35.0",
+       0.38,
+       0.62
+      ],
+      [
+       "04:36.0",
+       0.36,
+       0.6
+      ],
+      [
+       "04:37.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:38.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:39.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:40.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:41.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:42.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:43.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:44.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:45.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:46.0",
+       0.35,
+       0.58
+      ],
+      [
+       "04:47.0",
+       0.35,
+       0.58
+      ]
+     ],
+     "fin_coupe": 290.0,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 645,
+      "raison": "C : trop agrandi (x3.0) ; B : trop agrandi (x2.1)"
+     }
+    },
+    {
+     "debut": 556.0,
+     "fin": 574.0,
+     "impact": 562.0,
+     "note": 10,
+     "cadre": "large",
+     "description": "L'exploit historique : deuxième médaille d'or le même soir en s'imposant sur le 200m brasse.",
+     "zone": [
+      [
+       "09:16.0",
+       0.38,
+       0.65
+      ],
+      [
+       "09:17.0",
+       0.38,
+       0.65
+      ],
+      [
+       "09:18.0",
+       0.38,
+       0.65
+      ],
+      [
+       "09:19.0",
+       0.38,
+       0.65
+      ],
+      [
+       "09:20.0",
+       0.38,
+       0.65
+      ],
+      [
+       "09:21.0",
+       0.38,
+       0.65
+      ],
+      [
+       "09:22.0",
+       0.38,
+       0.65
+      ],
+      [
+       "09:23.0",
+       0.35,
+       0.62
+      ],
+      [
+       "09:24.0",
+       0.35,
+       0.62
+      ],
+      [
+       "09:25.0",
+       0.35,
+       0.62
+      ],
+      [
+       "09:26.0",
+       0.35,
+       0.62
+      ],
+      [
+       "09:27.0",
+       0.35,
+       0.62
+      ],
+      [
+       "09:28.0",
+       0.35,
+       0.62
+      ],
+      [
+       "09:29.0",
+       0.3,
+       0.65
+      ],
+      [
+       "09:30.0",
+       0.3,
+       0.65
+      ],
+      [
+       "09:31.0",
+       0.3,
+       0.65
+      ],
+      [
+       "09:32.0",
+       0.3,
+       0.65
+      ],
+      [
+       "09:33.0",
+       0.35,
+       0.7
+      ],
+      [
+       "09:34.0",
+       0.35,
+       0.7
+      ]
+     ],
+     "fin_coupe": 577.0,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 671,
+      "raison": "C : trop agrandi (x2.9) ; B : trop agrandi (x2.0)"
+     }
+    },
+    {
+     "debut": 720.0,
+     "fin": 736.0,
+     "impact": 723.5,
+     "note": 10,
+     "cadre": "serre",
+     "description": "Quatrième titre olympique sur 200m 4 nages pour couronner des Jeux Olympiques légendaires.",
+     "zone": [
+      [
+       "12:00.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:01.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:02.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:03.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:04.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:05.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:06.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:07.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:08.0",
+       0.38,
+       0.62
+      ],
+      [
+       "12:09.0",
+       0.4,
+       0.65
+      ],
+      [
+       "12:10.0",
+       0.4,
+       0.65
+      ],
+      [
+       "12:11.0",
+       0.4,
+       0.65
+      ],
+      [
+       "12:12.0",
+       0.4,
+       0.65
+      ],
+      [
+       "12:13.0",
+       0.4,
+       0.65
+      ],
+      [
+       "12:14.0",
+       0.4,
+       0.65
+      ],
+      [
+       "12:15.0",
+       0.4,
+       0.65
+      ],
+      [
+       "12:16.0",
+       0.4,
+       0.65
+      ]
+     ],
+     "fin_coupe": 739.0,
+     "cadrage_auto": {
+      "cadrage": "B",
+      "definition": 675,
+      "raison": "C : trop agrandi (x2.8)"
+     }
+    }
+   ],
+   "accroche": null,
+   "montage": {
+    "format": "top50",
+    "duree": 59.3,
+    "nb_actions": 3,
+    "drops": [],
+    "segments_edit": [
+     [
+      "action",
+      0.0,
+      270.5,
+      1.0,
+      0
+     ],
+     [
+      "action",
+      19.38,
+      556.0,
+      1.0,
+      1
+     ],
+     [
+      "action",
+      40.27,
+      720.0,
+      1.0,
+      2
+     ]
+    ]
+   },
+   "source": {
+    "id": "3nox96KbhV0",
+    "titre": "Léon Marchand, 4 titres olympiques individuels dont deux le même soir",
+    "url": "https://www.youtube.com/watch?v=3nox96KbhV0",
+    "chaine": "top50"
+   },
+   "top50": {
+    "rang": 3
+   },
+   "cree_utc": "2026-12-23T03:10:24Z",
+   "expires_utc": "2026-12-26T21:10:24Z"
   }
  ]
 }
