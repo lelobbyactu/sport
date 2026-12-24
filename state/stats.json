@@ -1,22 +1,43 @@
 {
- "maj_utc": "2026-12-24T10:11:07Z",
+ "maj_utc": "2026-12-24T16:11:12Z",
  "posts": [
+  {
+   "post": null,
+   "plateforme": "instagram",
+   "publie_utc": "2026-12-24T11:17:56.000Z",
+   "url": "https://www.instagram.com/reel/DhVErX4zPpm/",
+   "legende": "N°4/50 des moments marquants du sport français : Teddy Riner, 3e titre olympique individuel puis or par équipes mixtes. ",
+   "views": 138,
+   "reach": 118,
+   "likes": 7,
+   "comments": 1,
+   "shares": 2,
+   "saves": 1,
+   "igReelsAvgWatchTime": 9977,
+   "reelsSkipRate": 58.5,
+   "completionRate": 0,
+   "lastUpdated": "2026-12-24T14:21:17Z",
+   "retentionCurve": {},
+   "impressionSources": {},
+   "audienceCountries": {},
+   "audienceTypes": {}
+  },
   {
    "post": null,
    "plateforme": "instagram",
    "publie_utc": "2026-12-23T17:32:52.000Z",
    "url": "https://www.instagram.com/reel/DhTK1VMTDs-/",
    "legende": "N°3/50 des moments marquants du sport français : Léon Marchand, 4 titres olympiques individuels dont deux le même soir. ",
-   "views": 182,
-   "reach": 151,
+   "views": 191,
+   "reach": 160,
    "likes": 13,
    "comments": 1,
    "shares": 3,
    "saves": 1,
-   "igReelsAvgWatchTime": 15343,
-   "reelsSkipRate": 55.6,
+   "igReelsAvgWatchTime": 14784,
+   "reelsSkipRate": 55.9,
    "completionRate": 0,
-   "lastUpdated": "2026-12-24T08:11:13Z",
+   "lastUpdated": "2026-12-24T14:21:17Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -34,11 +55,11 @@
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "igReelsAvgWatchTime": 17571,
+   "igReelsAvgWatchTime": 15227,
    "reelsSkipRate": 0,
    "completionRate": 0,
    "videoDurationSeconds": 58,
-   "lastUpdated": "2026-12-24T08:11:13Z",
+   "lastUpdated": "2026-12-24T14:21:17Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -50,17 +71,17 @@
    "publie_utc": "2026-12-22T17:33:28.000Z",
    "url": "https://www.instagram.com/reel/DhQmLu0sMjV/",
    "legende": "N°1/50 des moments marquants du sport français : Finale de la Coupe du monde, France-Brésil 3-0, doublé de tête de Zidan",
-   "views": 5,
-   "reach": 4,
+   "views": 6,
+   "reach": 5,
    "likes": 1,
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "igReelsAvgWatchTime": 21323,
-   "reelsSkipRate": 25,
+   "igReelsAvgWatchTime": 17697,
+   "reelsSkipRate": 40,
    "completionRate": 0,
    "videoDurationSeconds": 64,
-   "lastUpdated": "2026-12-24T08:11:13Z",
+   "lastUpdated": "2026-12-24T14:21:17Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -92,6 +113,10 @@
    {
     "date": "2026-12-23",
     "followers": 3
+   },
+   {
+    "date": "2026-12-24",
+    "followers": 5
    }
   ]
  },
@@ -100,8 +125,8 @@
    "_id": "6b24a8cae4702aebac3645f2",
    "platform": "instagram",
    "username": "lelobbysport",
-   "currentFollowers": 3,
-   "growth": 2
+   "currentFollowers": 5,
+   "growth": 4
   }
  ]
 }
