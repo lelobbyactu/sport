@@ -4588,8 +4588,8 @@
    },
    "cree_utc": "2026-12-24T04:01:00Z",
    "expires_utc": "2026-12-27T22:01:00Z",
-   "telegram_msg": null,
-   "envoi_utc": "2026-12-24T03:16:33Z",
+   "telegram_msg": 46,
+   "envoi_utc": "2026-12-24T04:01:16Z",
    "consignes_v2": {
     "raison": "Même montage que le premier n°4, avec la phrase du commentateur à l'écran et le combat contre Kim de nouveau en grand (4:5).",
     "plan": [
