@@ -4879,7 +4879,7 @@
   },
   {
    "id": "0029-24_12_2026-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "FINALE 2018 LA 2E ÉTOILE DES BLEUS",
    "mot": "LA 2E ÉTOILE",
@@ -5085,7 +5085,10 @@
    "telegram_msg": 51,
    "envoi_utc": "2026-12-24T13:04:52Z",
    "decision": "ok",
-   "decision_utc": "2026-12-24T17:19:12Z"
+   "decision_utc": "2026-12-24T17:19:12Z",
+   "creneau": "2026-12-24 18:30",
+   "publie_utc": "2026-12-24T17:31:10Z",
+   "zernio_id": "6b2d56dfbc22c93f7e9fa3ef"
   }
  ]
 }
