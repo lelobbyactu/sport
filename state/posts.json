@@ -4244,6 +4244,369 @@
    "envoi_utc": "2026-12-23T12:11:54Z",
    "decision": "non",
    "decision_utc": "2026-12-23T17:41:04Z"
+  },
+  {
+   "id": "0028-24_12_2026-Sport",
+   "status": "a_valider",
+   "format": "top50",
+   "titre": "PARIS 2024 RINER 3E TITRE OLYMPIQUE",
+   "mot": "RINER",
+   "legende": "N°4/50 des moments marquants du sport français : Teddy Riner, 3e titre olympique individuel puis or par équipes mixtes (02 et 03/08/2024). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "action": {
+    "type": "top50",
+    "joueur": "",
+    "note": 10,
+    "fr": true,
+    "impact": 46.0
+   },
+   "actions": [
+    {
+     "debut": 39.5,
+     "fin": 64.5,
+     "impact": 46.0,
+     "note": 9.8,
+     "cadre": "serre",
+     "description": "Teddy Riner terrasse le Sud-Coréen Kim Min-jong d'un sublime ippon en finale et célèbre son 3e titre olympique individuel avec 3 doigts levés.",
+     "zone": [
+      [
+       "00:42.0",
+       0.35,
+       0.7
+      ],
+      [
+       "00:43.0",
+       0.35,
+       0.7
+      ],
+      [
+       "00:44.0",
+       0.3,
+       0.75
+      ],
+      [
+       "00:45.0",
+       0.25,
+       0.75
+      ],
+      [
+       "00:46.0",
+       0.25,
+       0.75
+      ],
+      [
+       "00:47.0",
+       0.4,
+       0.85
+      ],
+      [
+       "00:48.0",
+       0.4,
+       0.85
+      ],
+      [
+       "00:49.0",
+       0.25,
+       0.85
+      ],
+      [
+       "00:50.0",
+       0.25,
+       0.85
+      ],
+      [
+       "00:51.0",
+       0.3,
+       0.75
+      ],
+      [
+       "00:52.0",
+       0.3,
+       0.75
+      ],
+      [
+       "00:53.0",
+       0.3,
+       0.75
+      ],
+      [
+       "00:54.0",
+       0.35,
+       0.7
+      ],
+      [
+       "00:55.0",
+       0.45,
+       0.75
+      ],
+      [
+       "00:56.0",
+       0.45,
+       0.75
+      ],
+      [
+       "00:57.0",
+       0.45,
+       0.75
+      ],
+      [
+       "00:58.0",
+       0.45,
+       0.75
+      ],
+      [
+       "00:59.0",
+       0.45,
+       0.75
+      ],
+      [
+       "01:00.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:01.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:02.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:03.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:04.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:04.5",
+       0.3,
+       0.75
+      ]
+     ],
+     "fin_coupe": 65.3,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 835,
+      "raison": "C : action coupée (29% du temps visible) ; B : action coupée (79% du temps visible)"
+     }
+    },
+    {
+     "debut": 110.0,
+     "fin": 140.5,
+     "impact": 121.0,
+     "note": 10.0,
+     "cadre": "serre",
+     "description": "Lors du combat décisif par équipes mixtes contre le Japon, Teddy Riner inflige un ippon historique à Tatsuru Saito pour offrir l'or à la France.",
+     "zone": [
+      [
+       "01:50.0",
+       0.25,
+       0.65
+      ],
+      [
+       "01:51.0",
+       0.35,
+       0.75
+      ],
+      [
+       "01:52.0",
+       0.35,
+       0.75
+      ],
+      [
+       "01:53.0",
+       0.35,
+       0.75
+      ],
+      [
+       "01:54.0",
+       0.35,
+       0.75
+      ],
+      [
+       "01:55.0",
+       0.35,
+       0.75
+      ],
+      [
+       "01:56.0",
+       0.35,
+       0.75
+      ],
+      [
+       "01:57.0",
+       0.35,
+       0.75
+      ],
+      [
+       "01:58.0",
+       0.35,
+       0.75
+      ],
+      [
+       "01:59.0",
+       0.35,
+       0.75
+      ],
+      [
+       "02:00.0",
+       0.3,
+       0.75
+      ],
+      [
+       "02:01.0",
+       0.2,
+       0.7
+      ],
+      [
+       "02:02.0",
+       0.3,
+       0.75
+      ],
+      [
+       "02:03.0",
+       0.3,
+       0.75
+      ],
+      [
+       "02:04.0",
+       0.35,
+       0.85
+      ],
+      [
+       "02:05.0",
+       0.35,
+       0.85
+      ],
+      [
+       "02:06.0",
+       0.35,
+       0.85
+      ],
+      [
+       "02:07.0",
+       0.35,
+       0.85
+      ],
+      [
+       "02:08.0",
+       0.35,
+       0.85
+      ],
+      [
+       "02:09.0",
+       0.35,
+       0.85
+      ],
+      [
+       "02:10.0",
+       0.15,
+       0.85
+      ],
+      [
+       "02:11.0",
+       0.3,
+       0.9
+      ],
+      [
+       "02:12.0",
+       0.3,
+       0.9
+      ],
+      [
+       "02:13.0",
+       0.3,
+       0.9
+      ],
+      [
+       "02:14.0",
+       0.3,
+       0.9
+      ],
+      [
+       "02:15.0",
+       0.2,
+       0.8
+      ],
+      [
+       "02:16.0",
+       0.2,
+       0.8
+      ],
+      [
+       "02:17.0",
+       0.2,
+       0.8
+      ],
+      [
+       "02:18.0",
+       0.2,
+       0.8
+      ],
+      [
+       "02:19.0",
+       0.2,
+       0.8
+      ],
+      [
+       "02:20.0",
+       0.2,
+       0.8
+      ],
+      [
+       "02:20.5",
+       0.2,
+       0.8
+      ]
+     ],
+     "fin_coupe": 143.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 683,
+      "raison": "C : action coupée (0% du temps visible) ; B : action coupée (38% du temps visible)"
+     }
+    }
+   ],
+   "accroche": null,
+   "montage": {
+    "format": "top50",
+    "duree": 59.22,
+    "nb_actions": 2,
+    "drops": [],
+    "segments_edit": [
+     [
+      "action",
+      0.0,
+      39.5,
+      1.0,
+      0
+     ],
+     [
+      "action",
+      25.68,
+      110.0,
+      1.0,
+      1
+     ]
+    ]
+   },
+   "source": {
+    "id": "zW-ELjJvXJw",
+    "titre": "Teddy Riner, 3e titre olympique individuel puis or par équipes mixtes",
+    "url": "https://www.youtube.com/watch?v=zW-ELjJvXJw",
+    "chaine": "top50"
+   },
+   "top50": {
+    "rang": 4
+   },
+   "cree_utc": "2026-12-24T03:16:17Z",
+   "expires_utc": "2026-12-27T21:16:17Z"
   }
  ]
 }
