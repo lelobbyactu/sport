@@ -25,4 +25,5 @@ jobs:
           yt-dlp -4 -q --no-warnings --no-playlist --cookies /tmp/cookies.txt -f "ba/b" --print-to-file "%(title)s | %(channel)s | %(duration)s s" /tmp/info.txt -o "/tmp/a.%(ext)s" "$U"
           rm -f /tmp/cookies.txt; echo "INFO $(cat /tmp/info.txt)"
       - env: {WHISPER_MODELE: "${{ matrix.modele }}"}
-        run: python3 scripts/citation.py /tmp/a.* 2>/dev/null | awk '{if($1-p>1.2||n>25){printf "\nTXT %s: ",$1;n=0} printf "%s ",$3;p=$2;n++} END{print "\nFIN"}'
+        run: |
+          python3 scripts/citation.py /tmp/a.* 2>/dev/null | awk '{if($1-p>1.2||n>25){printf "\nTXT %s: ",$1;n=0} printf "%s ",$3;p=$2;n++} END{print "\nFIN"}'
