@@ -4247,7 +4247,7 @@
   },
   {
    "id": "0028-24_12_2026-Sport",
-   "status": "a_valider",
+   "status": "manuel",
    "format": "top50",
    "titre": "PARIS 2024 RINER 3E TITRE OLYMPIQUE",
    "mot": "RINER",
@@ -4873,7 +4873,9 @@
      }
     ]
    },
-   "v2": true
+   "v2": true,
+   "decision": "moi",
+   "decision_utc": "2026-12-24T08:24:45Z"
   }
  ]
 }
