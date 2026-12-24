@@ -7,18 +7,18 @@ Mémoire du montage, réécrite par le juge Claude. Les retours d'Alix priment. 
 - [E2] Public français : à spectacle égal, préférer un joueur français. (Alix, 17/12)
 - [E3] Les edits sortent sans musique (Alix ajoute le son tendance dans l'app) : le son d'ambiance du match suffit. (Alix, 18/12)
 
-## Série Top 50 (exemples validés par Alix : n°1, n°2 et n°3, le n°3 Marchand étant la référence)
-- [P1] Ouvre sur le moment le plus fort en entier (le duel le plus serré, même s'il n'est pas le premier dans le temps) ; si la vidéo montre le visage concentré de l'athlète juste avant, commence dessus. Enchaîne avec 2 ou 3 autres séquences (60 à 70 s en tout). Termine sur l'image la plus forte, de préférence un gros plan du visage ou la médaille. (✅ Alix n°1, n°2, n°3, 22 et 23/12 ; vue 3 fois)
+## Série Top 50 (validés par Alix : n°1 à n°4 ; références : n°3 Marchand, n°4 Riner)
+- [P1] Ouvre sur le moment le plus fort en entier (le duel le plus serré, même s'il n'est pas le premier dans le temps) ; si la vidéo montre le visage concentré de l'athlète juste avant, commence dessus. Enchaîne avec 2 ou 3 autres séquences, ou une seule si les deux durent 25 à 30 s chacune, du geste à l'émotion (55 à 70 s en tout). Termine sur l'image la plus forte, de préférence un gros plan du visage ou la médaille. (✅ Alix n°1 à n°4, 22 au 24/12 ; vue 4 fois)
 - [P2] Chaque action reste AU MOINS 5 s (7 à 9 s idéalement), jusqu'au geste final et à la fin de la phrase du commentateur : on doit la comprendre et voir l'écart avec l'adversaire. Trop de coupes rapides = illisible. (Alix, ✅ n°3, 23/12 ; vue 2 fois)
 - [P3] Peu de public : une réaction courte qui prolonge l'action, jamais un enchaînement de supporters. Pas d'effet d'impact (« boum ») sur le geste. (Alix, 23/12)
-- [P4] Choisis des séquences où le commentateur dit une phrase forte, entière et audible : Alix la veut écrite à l'écran. (❌ Alix n°4 Riner, 23/12 : montage bon, sous-titres absents ; vue 1 fois)
+- [P4] Choisis des séquences où le commentateur s'enflamme avec des phrases courtes, entières et audibles, surtout pendant les temps calmes après le geste : elles sont écrites à l'écran. (❌ puis ✅ Alix n°4, 23 et 24/12 ; vue 2 fois)
 
 ## Choix des actions
-- [S1] Ne jamais choisir un moment des 25 dernières secondes d'un résumé : c'est le tableau du score final, pas une action. (post 0004, 18/12 : edit de 0,9 s sur le tableau « FINAL 122-115 » ; vue 1 fois)
+- [S1] Ne jamais choisir un moment des 25 dernières secondes d'un résumé : c'est le tableau du score final, pas une action. (post 0004, 18/12 ; vue 1 fois)
 - [S2] Ne retiens que des actions filmées d'assez près pour voir le joueur et le geste. En best-of, la caméra principale NBA (tribune, terrain entier) est un plan LARGE : marque-la "cadre": "large" et préfère un plan serré ou un angle proche (au-dessus du cercle, bord de terrain). Pas de tir à 3 points en plan large : préfère dunks, contres, alley-oops. (posts 0005, 0012, 0021, 0022 ; vue 4 fois)
 - [S4] Vérifie l'action au tableau de score avant de la nommer : un dunk ou un alley-oop doit faire monter le score de l'équipe du joueur juste après, sinon ne l'invente pas. Vérifie que le joueur nommé joue dans ce match et pour cette équipe (maillot, numéro). (posts 0015, 0021 ; vue 2 fois)
 - [S6] Best-of : l'accroche (ralenti x0,65 en ouverture) doit être un plan SERRÉ où le geste occupe le centre de l'image ; un dunk filmé de loin, au bord haut de l'image, ne fait pas une accroche. Sans au moins 3 actions en plan serré dans le match, ne fais pas de best-of de ce match. (best-of 0021 et 0022, 20/12 ; vue 2 fois)
-- [S5] Ne propose jamais deux fois la même action (même match, même chrono) depuis deux résumés différents : garde la source où l'action est la mieux cadrée. (posts 0013 et 0016, 19/12 : même contre de Wemby sur Buzelis ; vue 1 fois)
+- [S5] Ne propose jamais deux fois la même action (même match, même chrono) depuis deux résumés différents : garde la source où l'action est la mieux cadrée. (posts 0013 et 0016, 19/12 ; vue 1 fois)
 
 ## Timings
 - [T1] Le direct doit montrer le geste final en entier (ballon dans le cercle), jamais une coupe juste avant. Pour un tir, le direct va jusqu'au ballon dans le filet, pas seulement jusqu'au lâcher. Un crossover suivi d'un tir décisif : le direct va jusqu'au panier, c'est lui qui fait l'émotion. (17/12, posts 0012 et 0014 19/12 ; vue 3 fois)
@@ -33,9 +33,9 @@ Mémoire du montage, réécrite par le juge Claude. Les retours d'Alix priment. 
 - [L2] Pas de hashtag d'un joueur absent de l'action (#Wemby sur un match Hawks-Nuggets). (post 0005, 18/12 ; vue 1 fois)
 
 ## Cadrage et rendu
-- [C1] La vidéo doit occuper l'écran : pas de grande bande noire vide sous la vidéo. (posts 0001-0005, 17-18/12)
+- [C1] Pas de grande bande noire vide sous la vidéo. (posts 0001-0005)
 - [C2] Éviter que les bandeaux de la chaîne TV (score, tweets défilants) soient au centre de l'image.
-- [C4] Plein écran 9:16 de préférence, même si toute l'action n'y tient pas : serre `zone` sur l'athlète principal. (Alix, 23/12)
+- [C4] Plein écran 9:16 de préférence, même si toute l'action n'y tient pas : serre `zone` sur l'athlète principal et suis-le. (Alix, 23/12 ; ✅ n°4, 24/12 ; vue 2 fois)
 - [C3] Le recadrage vertical doit suivre l'action jusqu'au geste, y compris pendant le ralenti : une action près du cercle au bord gauche ou droit de l'image source doit rester au centre, pas coupée au bord. (posts 0013 et 0016, 19/12 : contre de Wemby coupé au bord gauche ; vue 2 fois)
 
 <!-- fin des consignes -->
@@ -52,3 +52,4 @@ Mode d'emploi : tout ce qui est au-dessus du marqueur est envoyé tel quel à Ge
 - TOP 50 (Alix, 21/12/2026) : chaque clip dure 40 s à 1 min 10 ; on garde le moment clé EN ENTIER (6-10 s avant le geste jusqu'à la réaction, jamais seulement les 3 s du but/de l'essai) + les meilleurs moments de la vidéo ; commentateur français fort, phrase finie avant la coupe ; la 1re séquence est prolongée de 2,5 s avant (le titre la cache 2,5 s) ; pas de ralenti, pas de flash, pas de musique.
 - 23/12 : aucun post à juger. ✅ d'Alix digéré sur le n°3 Marchand (0026, version 2 montée à la main, 64 s, plein écran) : visage sur le plot en ouverture, duel du 200 papillon d'abord, puis 3 courses avec compteur « OR 1/4 » à « 4/4 », fin sur la médaille annoncée puis le visage en gros plan. P1 et P2 précisées ; S3 fusionnée dans S2, S4 raccourcie pour rester sous 6 000 caractères.
 - 24/12 : aucun post à juger. ❌ d'Alix digéré sur le n°4 Riner (0027) : « Je veux ajouter les sous-titres mais refais le même ». Le montage (Kim puis Saito, 57 s) lui convient, il manque le texte du commentaire. Le n°4 refait (0028) est sorti toujours sans texte : le rang 4 n'a pas de champ `citation` dans state/top50.json (hors de portée du juge). De plus le combat contre Kim est passé du cadrage B au A, donc plus petit à l'écran. Ajout P4 ; C4 précisée.
+- 24/12 (soir) : aucun post à juger. ✅ d'Alix digéré sur le n°4 Riner (0028, retouché à la main, 57 s) : mêmes 2 séquences que le 0027 (Kim puis Saito, 28 s chacune), mais plein écran 9:16 qui suit Riner, phrases du commentateur sous-titrées (mot fort en vert, plus gros sur les phrases fortes), zooms légers. Alix avait demandé ce plein écran, ces sous-titres et un rythme à peine plus vif. P1, P4 et C4 précisées ; C1, S1 et S5 raccourcies pour rester sous 6 000 caractères. À savoir : la planche du 0028 date d'avant la retouche, regarder le mp4.
