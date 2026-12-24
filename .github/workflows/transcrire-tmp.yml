@@ -6,19 +6,10 @@ on:
     paths: [".github/workflows/transcrire-tmp.yml"]
 permissions: {contents: read}
 jobs:
-  cherche:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - run: pip install -q -U "yt-dlp[default]"
-      - run: |
-          for q in "France Italie 2000 finale euro Wiltord Trezeguet commentaire TF1 Thierry Roland" "but en or Trezeguet Thierry Roland Larqué commentaire" "Wiltord égalisation 94e France Italie Euro 2000 commentateur français" "France Italie Euro 2000 résumé TF1" "OM Milan 1993 but Boli commentaire Thierry Roland TF1" "OM Milan AC 1993 résumé finale commentaire français"; do
-            echo "TXT == $q"; yt-dlp -4 -q --no-warnings --flat-playlist --print "TXT %(id)s | %(title)s | %(channel)s | %(duration)s s | %(view_count)s vues" "ytsearch12:$q" || true
-          done
   om:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: {fail-fast: false, matrix: {modele: [medium, large-v3], part: ["but 2520 900", "fin 5400 700", "court 0 100"]}}
+    strategy: {fail-fast: false, matrix: {modele: [medium, large-v3], part: ["Givr41pIUKI", "cwFTjvq7sGA", "gTKjgpArbac", "HAWpyS31QFE", "gKkRJ4dMTTQ"]}}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "scripts", sparse-checkout-cone-mode: false}
@@ -29,11 +20,13 @@ jobs:
       - name: Audio
         env: {YT_COOKIES: "${{ secrets.YT_COOKIES }}", PART: "${{ matrix.part }}"}
         run: |
-          set -- $PART; V=IEhudQY0ijw; [ "$1" = court ] && V=0jnHC3xttpU
+          V=$PART
           printf '%s\n' "$YT_COOKIES" > /tmp/cookies.txt
-          yt-dlp -4 -q --no-warnings --no-playlist --cookies /tmp/cookies.txt -f "ba/b" --print-to-file "%(title)s | %(channel)s | %(duration)s s" /tmp/info.txt -o "/tmp/a.%(ext)s" "https://www.youtube.com/watch?v=$V"
+          yt-dlp -4 -q --no-warnings --no-playlist --cookies /tmp/cookies.txt -S "res:1080,tbr" -f "bv*+ba/b" --merge-output-format mp4 --print-to-file "%(title)s | %(channel)s | %(duration)s s | %(width)sx%(height)s %(fps)s %(tbr)s kb/s" /tmp/info.txt -o "/tmp/a.%(ext)s" "https://www.youtube.com/watch?v=$V"
           rm -f /tmp/cookies.txt; echo "INFO $PART $(cat /tmp/info.txt)"
-          ffmpeg -v error -y -ss $2 -t $3 -i /tmp/a.* -ac 1 -ar 16000 /tmp/x.wav
+          ffmpeg -v error -y -i /tmp/a.mp4 -ac 1 -ar 16000 /tmp/x.wav
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/a.mp4)
+          ffmpeg -v error -y -i /tmp/a.mp4 -vf "fps=30/$D,scale=256:-2,tile=6x5" -frames:v 1 -q:v 6 /tmp/s.jpg; echo "IMG $(base64 -w0 /tmp/s.jpg)"
       - env: {WHISPER_MODELE: "${{ matrix.modele }}"}
         run: |
           python3 scripts/citation.py /tmp/x.wav 2>/dev/null | awk '{if($1-p>1.2||n>25){printf "\nTXT %s: ",$1;n=0} printf "%s ",$3;p=$2;n++} END{print "\nFIN"}'
