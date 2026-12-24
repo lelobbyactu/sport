@@ -4557,7 +4557,7 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 56.92,
+    "duree": 56.85,
     "nb_actions": 2,
     "drops": [],
     "segments_edit": [
@@ -4575,7 +4575,8 @@
       1.0,
       1
      ]
-    ]
+    ],
+    "retouche": "plein écran 9:16, sous-titres, zooms légers (demande d'Alix, 24/12)"
    },
    "source": {
     "id": "zW-ELjJvXJw",
@@ -4588,7 +4589,7 @@
    },
    "cree_utc": "2026-12-24T04:01:00Z",
    "expires_utc": "2026-12-27T22:01:00Z",
-   "telegram_msg": 46,
+   "telegram_msg": null,
    "envoi_utc": "2026-12-24T04:01:16Z",
    "consignes_v2": {
     "raison": "Même montage que le premier n°4, avec la phrase du commentateur à l'écran et le combat contre Kim de nouveau en grand (4:5).",
