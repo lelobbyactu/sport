@@ -4876,6 +4876,212 @@
    "v2": true,
    "decision": "moi",
    "decision_utc": "2026-12-24T08:24:45Z"
+  },
+  {
+   "id": "0029-24_12_2026-Sport",
+   "status": "a_valider",
+   "format": "top50",
+   "titre": "FINALE 2018 LA 2E ÉTOILE DES BLEUS",
+   "mot": "LA 2E ÉTOILE",
+   "legende": "N°5/50 des moments marquants du sport français : Finale de la Coupe du monde France-Croatie 4-2, deuxième étoile (15/07/2018). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "action": {
+    "type": "top50",
+    "joueur": "",
+    "note": 10,
+    "fr": true,
+    "impact": 224.0
+   },
+   "actions": [
+    {
+     "debut": 211.5,
+     "fin": 230.5,
+     "impact": 224.0,
+     "note": 9.5,
+     "cadre": "large",
+     "description": "Paul Pogba marque le troisième but français d'une frappe du pied gauche à l'entrée de la surface.",
+     "zone": [
+      [
+       "03:34.0",
+       0.35,
+       0.65
+      ],
+      [
+       "03:37.0",
+       0.45,
+       0.75
+      ],
+      [
+       "03:40.0",
+       0.4,
+       0.7
+      ],
+      [
+       "03:43.0",
+       0.2,
+       0.5
+      ],
+      [
+       "03:44.0",
+       0.15,
+       0.45
+      ],
+      [
+       "03:47.0",
+       0.3,
+       0.7
+      ],
+      [
+       "03:50.5",
+       0.3,
+       0.7
+      ]
+     ],
+     "fin_coupe": 233.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 360,
+      "raison": "C : trop agrandi (x5.3) ; B : trop agrandi (x3.8)"
+     }
+    },
+    {
+     "debut": 247.5,
+     "fin": 268.0,
+     "impact": 249.5,
+     "note": 9.8,
+     "cadre": "serre",
+     "description": "Kylian Mbappé aggrave le score d'une frappe soudaine à ras de terre pour porter le score à 4-1.",
+     "zone": [
+      [
+       "04:07.5",
+       0.6,
+       0.95
+      ],
+      [
+       "04:09.5",
+       0.15,
+       0.5
+      ],
+      [
+       "04:11.0",
+       0.35,
+       0.75
+      ],
+      [
+       "04:14.0",
+       0.3,
+       0.7
+      ],
+      [
+       "04:16.0",
+       0.15,
+       0.85
+      ],
+      [
+       "04:24.0",
+       0.15,
+       0.85
+      ],
+      [
+       "04:26.0",
+       0.3,
+       0.7
+      ],
+      [
+       "04:28.0",
+       0.35,
+       0.65
+      ]
+     ],
+     "fin_coupe": 269.3,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 360,
+      "raison": "C : trop agrandi (x5.3) ; B : trop agrandi (x3.8)"
+     }
+    },
+    {
+     "debut": 328.5,
+     "fin": 340.5,
+     "impact": 335.0,
+     "note": 10.0,
+     "cadre": "large",
+     "description": "Coup de sifflet final : la France est sacrée championne du monde pour la deuxième fois de son histoire.",
+     "zone": [
+      [
+       "05:28.5",
+       0.0,
+       1.0
+      ],
+      [
+       "05:31.0",
+       0.2,
+       0.8
+      ],
+      [
+       "05:34.0",
+       0.25,
+       0.75
+      ],
+      [
+       "05:36.0",
+       0.3,
+       0.8
+      ],
+      [
+       "05:40.5",
+       0.3,
+       0.8
+      ]
+     ],
+     "fin_coupe": 341.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 360,
+      "raison": "C : trop agrandi (x5.3) ; B : trop agrandi (x3.8)"
+     }
+    }
+   ],
+   "accroche": null,
+   "montage": {
+    "format": "top50",
+    "duree": 56.6,
+    "nb_actions": 3,
+    "drops": [],
+    "segments_edit": [
+     [
+      "action",
+      0.0,
+      211.5,
+      1.0,
+      0
+     ],
+     [
+      "action",
+      21.88,
+      247.5,
+      1.0,
+      1
+     ],
+     [
+      "action",
+      43.57,
+      328.5,
+      1.0,
+      2
+     ]
+    ]
+   },
+   "source": {
+    "id": "hRF_s_RC23g",
+    "titre": "Finale de la Coupe du monde France-Croatie 4-2, deuxième étoile",
+    "url": "https://www.youtube.com/watch?v=hRF_s_RC23g",
+    "chaine": "top50"
+   },
+   "top50": {
+    "rang": 5
+   },
+   "cree_utc": "2026-12-24T13:04:37Z",
+   "expires_utc": "2026-12-28T07:04:37Z"
   }
  ]
 }
