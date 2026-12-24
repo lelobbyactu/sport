@@ -59,18 +59,52 @@ def propre(a):
     return a
 
 
-# Quota gratuit Gemini Flash : ~20 requêtes par jour et par projet (jour du Pacifique). Une fois épuisé, inutile de
-# réessayer jusqu'au lendemain : on arrête net la session (la vidéo reste « nouveau » pour la prochaine).
+# Quota gratuit Gemini Flash : ~20 requêtes par jour, PAR MODÈLE (jour du Pacifique). Modèle saturé (503), muet ou à court de
+# quota : on passe au modèle Flash suivant (jamais Flash Lite, trop faible pour choisir des séquences). Si tous ont épuisé leur
+# quota du jour, on arrête net la session (la vidéo reste « nouveau » pour la prochaine).
 QUOTA_JOUR_EPUISE = False
+MODELES_MAX, ESSAIS_PAR_MODELE = 4, 2
+_MODELES = None
+_HORS = {}                                               # modèles écartés pour ce passage : {nom: "quota" ou "panne"}
 
 class QuotaJour(RuntimeError):
     pass
 
-def _quota_jour(code, j):
+
+def modeles(prefere):
+    """Le modèle préféré, puis les autres modèles Flash visibles par la clé, du plus récent au plus ancien."""
+    global _MODELES
+    if _MODELES is None:
+        code, j, _ = C.http("GET", f"{API}?pageSize=200", headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=60)
+        noms = [m["name"].split("/", 1)[1] for m in j.get("models", [])
+                if "generateContent" in m.get("supportedGenerationMethods", [])] if code == 200 else []
+        flash = [n for n in noms if re.match(r"^gemini-[\d.]+-flash(-preview)?(-\d\d-\d{4})?$", n)]
+        _MODELES = sorted(flash, key=lambda n: (-float(re.search(r"gemini-(\d+(?:\.\d+)?)", n).group(1)), "preview" in n))
+    return ([prefere] + [n for n in _MODELES if n != prefere])[:MODELES_MAX]
+
+
+def appeler(body, prefere, timeout=300):
+    """Réponse brute de Gemini, en changeant de modèle si besoin. Lève QuotaJour si tous les modèles ont épuisé leur quota."""
     global QUOTA_JOUR_EPUISE
-    if code == 429 and "PerDay" in json.dumps(j):
+    liste, derniere = modeles(prefere), ""
+    for model in liste:
+        if model in _HORS: continue
+        for essai in range(ESSAIS_PAR_MODELE):
+            code, j, _ = C.http("POST", f"{API}/{model}:generateContent", json.dumps(body).encode(),
+                                {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=timeout)
+            if code == 200:
+                if model != prefere: print(f"Gemini : réponse de {model} (modèle de secours)")
+                return j
+            derniere = f"{model} {code}"
+            print(f"Gemini {derniere} : {str(j)[:300]}")
+            if code == 429 and "PerDay" in json.dumps(j): _HORS[model] = "quota"; break
+            if code not in (429, 500, 503): break        # muet (0), inconnu (404), refusé : inutile d'insister
+            if essai + 1 < ESSAIS_PAR_MODELE: time.sleep(30)
+        _HORS.setdefault(model, "panne")
+    if all(_HORS.get(m) == "quota" for m in liste):
         QUOTA_JOUR_EPUISE = True
-    return QUOTA_JOUR_EPUISE
+        raise QuotaJour("quota Gemini du jour épuisé")
+    raise RuntimeError(f"Gemini indisponible sur {len(liste)} modèles (dernier : {derniere or 'déjà écartés'})")
 
 
 def analyser(url, n=None):
@@ -90,15 +124,7 @@ def analyser(url, n=None):
 
 def _analyser(body, model):
     c = C.cfg()
-    for essai in range(4):
-        code, j, _ = C.http("POST", f"{API}/{model}:generateContent", json.dumps(body).encode(),
-                            {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=600)
-        if code == 200: break
-        print(f"Gemini {code} : {str(j)[:300]}")
-        if _quota_jour(code, j): raise QuotaJour("quota Gemini du jour épuisé")
-        if code in (429, 500, 503): time.sleep(30 * (essai + 1)); continue
-        raise RuntimeError(f"Gemini {code}")
-    else: raise RuntimeError("Gemini indisponible (quota ?)")
+    j = appeler(body, model)
     txt = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
     out = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()))
     fr = [n.lower() for n in c.get("joueurs_fr", [])]
@@ -151,14 +177,7 @@ def affiner(src, action, duree_src=None):
                                         {"text": PROMPT_FIN.format(desc=desc, zone=CONSIGNE_ZONE) + bloc_consignes()}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}
         model = c.get("gemini_model", "gemini-flash-latest")
-        for essai in range(3):
-            code, j, _ = C.http("POST", f"{API}/{model}:generateContent", json.dumps(body).encode(),
-                                {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=300)
-            if code == 200: break
-            print(f"Gemini (affinage) {code} : {str(j)[:200]}")
-            if _quota_jour(code, j): return action
-            time.sleep(20 * (essai + 1))
-        else: return action
+        j = appeler(body, model)
         txt = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
         r = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()))
     except Exception as e:
