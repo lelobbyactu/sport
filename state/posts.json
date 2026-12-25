@@ -5089,6 +5089,350 @@
    "creneau": "2026-12-24 18:30",
    "publie_utc": "2026-12-24T17:31:10Z",
    "zernio_id": "6b2d56dfbc22c93f7e9fa3ef"
+  },
+  {
+   "id": "0030-25_12_2026-Sport",
+   "status": "a_valider",
+   "format": "top50",
+   "titre": "EURO 2000 WILTORD ÉGALISE À LA 94E",
+   "mot": "WILTORD ÉGALISE",
+   "legende": "N°6/50 des moments marquants du sport français : Finale de l’Euro France-Italie 2-1, égalisation de Wiltord à la 94e puis but en or de Trezeguet (02/07/2000). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "action": {
+    "type": "top50",
+    "joueur": "",
+    "note": 10,
+    "fr": true,
+    "impact": 115.0
+   },
+   "actions": [
+    {
+     "debut": 109.0,
+     "fin": 125.0,
+     "impact": 115.0,
+     "note": 8,
+     "cadre": "large",
+     "description": "Delvecchio reprend le centre de Pessotto au second poteau et ouvre le score pour l'Italie.",
+     "zone": [
+      [
+       "01:51.5",
+       0.55,
+       0.95
+      ],
+      [
+       "01:53.0",
+       0.5,
+       0.9
+      ],
+      [
+       "01:54.0",
+       0.3,
+       0.75
+      ],
+      [
+       "01:55.0",
+       0.35,
+       0.65
+      ],
+      [
+       "01:56.0",
+       0.45,
+       0.85
+      ],
+      [
+       "01:57.0",
+       0.5,
+       0.9
+      ],
+      [
+       "01:58.0",
+       0.4,
+       0.8
+      ],
+      [
+       "01:59.0",
+       0.2,
+       0.8
+      ],
+      [
+       "02:01.0",
+       0.3,
+       0.75
+      ],
+      [
+       "02:03.0",
+       0.45,
+       0.85
+      ],
+      [
+       "02:05.0",
+       0.5,
+       0.9
+      ]
+     ],
+     "fin_coupe": 127.4,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 353,
+      "raison": "C : trop agrandi (x5.4) ; B : trop agrandi (x3.8)"
+     }
+    },
+    {
+     "debut": 192.0,
+     "fin": 209.5,
+     "impact": 196.0,
+     "note": 10,
+     "cadre": "large",
+     "description": "Sylvain Wiltord arrache l'égalisation miraculeuse pour la France à la 94e minute.",
+     "zone": [
+      [
+       "03:12.0",
+       0.2,
+       0.6
+      ],
+      [
+       "03:13.0",
+       0.15,
+       0.55
+      ],
+      [
+       "03:14.0",
+       0.2,
+       0.6
+      ],
+      [
+       "03:15.0",
+       0.4,
+       0.85
+      ],
+      [
+       "03:16.0",
+       0.55,
+       0.95
+      ],
+      [
+       "03:17.0",
+       0.3,
+       0.75
+      ],
+      [
+       "03:18.0",
+       0.35,
+       0.85
+      ],
+      [
+       "03:19.0",
+       0.3,
+       0.8
+      ],
+      [
+       "03:20.0",
+       0.25,
+       0.75
+      ],
+      [
+       "03:21.0",
+       0.2,
+       0.6
+      ],
+      [
+       "03:22.0",
+       0.35,
+       0.8
+      ],
+      [
+       "03:24.0",
+       0.4,
+       0.85
+      ],
+      [
+       "03:26.0",
+       0.45,
+       0.9
+      ],
+      [
+       "03:28.0",
+       0.3,
+       0.75
+      ],
+      [
+       "03:29.5",
+       0.3,
+       0.75
+      ]
+     ],
+     "fin_coupe": 212.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 325,
+      "raison": "C : trop agrandi (x5.9) ; B : trop agrandi (x4.2)"
+     }
+    },
+    {
+     "debut": 230.5,
+     "fin": 244.5,
+     "impact": 235.5,
+     "note": 10,
+     "cadre": "large",
+     "description": "Robert Pirès centre pour la demi-volée sous la barre de David Trezeguet qui offre le but en or à la France.",
+     "zone": [
+      [
+       "03:50.5",
+       0.15,
+       0.55
+      ],
+      [
+       "03:51.5",
+       0.25,
+       0.65
+      ],
+      [
+       "03:52.5",
+       0.35,
+       0.75
+      ],
+      [
+       "03:53.5",
+       0.45,
+       0.85
+      ],
+      [
+       "03:54.5",
+       0.4,
+       0.8
+      ],
+      [
+       "03:55.5",
+       0.3,
+       0.7
+      ],
+      [
+       "03:56.5",
+       0.4,
+       0.85
+      ],
+      [
+       "03:57.5",
+       0.45,
+       0.9
+      ],
+      [
+       "03:59.0",
+       0.35,
+       0.8
+      ],
+      [
+       "04:01.0",
+       0.3,
+       0.75
+      ],
+      [
+       "04:03.0",
+       0.3,
+       0.8
+      ],
+      [
+       "04:04.5",
+       0.3,
+       0.8
+      ]
+     ],
+     "fin_coupe": 247.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 349,
+      "raison": "C : trop agrandi (x5.5) ; B : trop agrandi (x3.9)"
+     }
+    },
+    {
+     "debut": 257.5,
+     "fin": 261.619229,
+     "impact": 259.0,
+     "note": 9,
+     "cadre": "serre",
+     "description": "Didier Deschamps soulève le trophée de l'Euro 2000 avec l'équipe de France.",
+     "zone": [
+      [
+       "04:17.5",
+       0.25,
+       0.75
+      ],
+      [
+       "04:18.5",
+       0.3,
+       0.7
+      ],
+      [
+       "04:19.5",
+       0.3,
+       0.7
+      ],
+      [
+       "04:21.0",
+       0.25,
+       0.75
+      ],
+      [
+       "04:22.0",
+       0.3,
+       0.7
+      ]
+     ],
+     "fin_coupe": 263.12,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 322,
+      "raison": "C : trop agrandi (x6.0) ; B : trop agrandi (x4.2)"
+     }
+    }
+   ],
+   "accroche": null,
+   "montage": {
+    "format": "top50",
+    "duree": 59.67,
+    "nb_actions": 4,
+    "drops": [],
+    "segments_edit": [
+     [
+      "action",
+      0.0,
+      109.0,
+      1.0,
+      0
+     ],
+     [
+      "action",
+      18.28,
+      192.0,
+      1.0,
+      1
+     ],
+     [
+      "action",
+      38.67,
+      230.5,
+      1.0,
+      2
+     ],
+     [
+      "action",
+      55.55,
+      257.5,
+      1.0,
+      3
+     ]
+    ]
+   },
+   "source": {
+    "id": "Givr41pIUKI",
+    "titre": "Finale de l’Euro France-Italie 2-1, égalisation de Wiltord à la 94e puis but en or de Trezeguet",
+    "url": "https://www.youtube.com/watch?v=Givr41pIUKI",
+    "chaine": "top50"
+   },
+   "top50": {
+    "rang": 6
+   },
+   "cree_utc": "2026-12-25T03:18:33Z",
+   "expires_utc": "2026-12-28T21:18:33Z"
   }
  ]
 }
