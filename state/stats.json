@@ -1,5 +1,5 @@
 {
- "maj_utc": "2026-12-25T10:21:10Z",
+ "maj_utc": "2026-12-25T16:21:21Z",
  "posts": [
   {
    "post": "0029-24_12_2026-Sport",
@@ -17,7 +17,7 @@
    "reelsSkipRate": 100,
    "completionRate": 0,
    "videoDurationSeconds": 56,
-   "lastUpdated": "2026-12-25T09:00:23Z",
+   "lastUpdated": "2026-12-25T12:58:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -29,16 +29,16 @@
    "publie_utc": "2026-12-24T11:17:56.000Z",
    "url": "https://www.instagram.com/reel/DhVErX4zPpm/",
    "legende": "N°4/50 des moments marquants du sport français : Teddy Riner, 3e titre olympique individuel puis or par équipes mixtes. ",
-   "views": 138,
-   "reach": 118,
+   "views": 139,
+   "reach": 119,
    "likes": 7,
    "comments": 1,
    "shares": 2,
    "saves": 1,
-   "igReelsAvgWatchTime": 9899,
-   "reelsSkipRate": 58.5,
+   "igReelsAvgWatchTime": 9854,
+   "reelsSkipRate": 58,
    "completionRate": 0,
-   "lastUpdated": "2026-12-25T09:00:23Z",
+   "lastUpdated": "2026-12-25T12:58:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -50,16 +50,16 @@
    "publie_utc": "2026-12-23T17:32:52.000Z",
    "url": "https://www.instagram.com/reel/DhTK1VMTDs-/",
    "legende": "N°3/50 des moments marquants du sport français : Léon Marchand, 4 titres olympiques individuels dont deux le même soir. ",
-   "views": 197,
-   "reach": 167,
+   "views": 198,
+   "reach": 169,
    "likes": 13,
    "comments": 1,
    "shares": 3,
    "saves": 1,
    "igReelsAvgWatchTime": 14685,
-   "reelsSkipRate": 56.3,
+   "reelsSkipRate": 56.5,
    "completionRate": 0,
-   "lastUpdated": "2026-12-25T09:00:23Z",
+   "lastUpdated": "2026-12-25T12:58:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -81,7 +81,7 @@
    "reelsSkipRate": 0,
    "completionRate": 0,
    "videoDurationSeconds": 58,
-   "lastUpdated": "2026-12-25T09:00:23Z",
+   "lastUpdated": "2026-12-25T12:58:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -103,7 +103,7 @@
    "reelsSkipRate": 40,
    "completionRate": 0,
    "videoDurationSeconds": 64,
-   "lastUpdated": "2026-12-25T09:00:23Z",
+   "lastUpdated": "2026-12-25T12:58:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -139,6 +139,10 @@
    {
     "date": "2026-12-24",
     "followers": 5
+   },
+   {
+    "date": "2026-12-25",
+    "followers": 6
    }
   ]
  },
@@ -147,8 +151,8 @@
    "_id": "6b24a8cae4702aebac3645f2",
    "platform": "instagram",
    "username": "lelobbysport",
-   "currentFollowers": 5,
-   "growth": 4
+   "currentFollowers": 6,
+   "growth": 5
   }
  ]
 }
