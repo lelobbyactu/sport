@@ -85,7 +85,15 @@
    "date": "26/07/2024",
    "url": "https://www.youtube.com/watch?v=2rrte3MKa6o",
    "statut": "a_faire",
-   "rang_origine": 9
+   "rang_origine": 9,
+   "titre": [
+    "PARIS 2024",
+    "LA VASQUE S'ENVOLE",
+    "RINER ET PÉREC"
+   ],
+   "citation": "Quel honneur pour la Guadeloupe",
+   "claque": "la Guadeloupe",
+   "hl": 1
   },
   {
    "rang": 7,
@@ -93,7 +101,15 @@
    "date": "05/06/1983",
    "url": "https://www.youtube.com/watch?v=4cS-f-nJtnY",
    "statut": "a_faire",
-   "rang_origine": 12
+   "rang_origine": 12,
+   "titre": [
+    "ROLAND-GARROS 1983",
+    "NOAH",
+    "LE DERNIER FRANÇAIS TITRÉ"
+   ],
+   "citation": "Deuxième balle de match pour Yannick, c'est la bonne",
+   "claque": "la bonne",
+   "hl": 1
   },
   {
    "rang": 8,
@@ -101,7 +117,15 @@
    "date": "01/12/1991",
    "url": "https://www.youtube.com/watch?v=Pa4OlPKJp5g",
    "statut": "a_faire",
-   "rang_origine": 17
+   "rang_origine": 17,
+   "titre": [
+    "COUPE DAVIS 1991",
+    "NOAH ET FORGET",
+    "59 ANS D'ATTENTE"
+   ],
+   "citation": "Ça n'est plus un rêve",
+   "claque": "un rêve",
+   "hl": 1
   },
   {
    "rang": 9,
@@ -109,7 +133,15 @@
    "date": "29/07 et 01/08/1996",
    "url": "https://www.youtube.com/watch?v=iEGUjSazDZI",
    "statut": "a_faire",
-   "rang_origine": 18
+   "rang_origine": 18,
+   "titre": [
+    "ATLANTA 1996",
+    "PÉREC",
+    "LE DOUBLÉ 200 ET 400 M"
+   ],
+   "citation": "Marie-José Pérec vient de réussir l'impossible",
+   "claque": "l'impossible",
+   "hl": 1
   },
   {
    "rang": 10,
@@ -125,7 +157,15 @@
    "date": "19/08/1998",
    "url": "https://www.youtube.com/watch?v=ArMrPomguKk",
    "statut": "a_faire",
-   "rang_origine": 20
+   "rang_origine": 20,
+   "titre": [
+    "BUDAPEST 1998",
+    "CHRISTINE ARRON",
+    "RECORD D'EUROPE"
+   ],
+   "citation": "Christine Arron, nouveau record d'Europe",
+   "claque": "record d'Europe",
+   "hl": 1
   },
   {
    "rang": 12,
