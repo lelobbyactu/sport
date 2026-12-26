@@ -5438,6 +5438,157 @@
    "telegram_msg": 54,
    "envoi_utc": "2026-12-25T03:18:50Z",
    "rejet": "foot retiré de la série (Alix, 26/12/2026)"
+  },
+  {
+   "id": "0031-26_12_2026-Sport",
+   "status": "a_juger",
+   "format": "top50",
+   "titre": "PARIS 2024 LA VASQUE S'ENVOLE RINER ET PÉREC",
+   "mot": "LA VASQUE S'ENVOLE",
+   "legende": "N°6/50 des moments marquants du sport français : Cérémonie d’ouverture de Paris 2024, vasque allumée par Teddy Riner et Marie-José Pérec (26/07/2024). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "action": {
+    "type": "top50",
+    "joueur": "",
+    "note": 10,
+    "fr": true,
+    "impact": 21.0
+   },
+   "actions": [
+    {
+     "debut": 12.5,
+     "fin": 32.0,
+     "impact": 21.0,
+     "note": 8.5,
+     "cadre": "serre",
+     "description": "Marie-José Pérec et Teddy Riner s'avancent vers la vasque avec la torche sous les acclamations.",
+     "zone": [
+      [
+       15.0,
+       0.25,
+       0.75
+      ],
+      [
+       19.0,
+       0.25,
+       0.75
+      ],
+      [
+       20.0,
+       0.35,
+       0.65
+      ],
+      [
+       32.0,
+       0.35,
+       0.65
+      ]
+     ],
+     "fin_coupe": 35.0,
+     "cadrage_auto": {
+      "cadrage": "B",
+      "definition": 771,
+      "raison": "C : zone d'action inconnue"
+     }
+    },
+    {
+     "debut": 45.0,
+     "fin": 67.5,
+     "impact": 59.5,
+     "note": 10.0,
+     "cadre": "serre",
+     "description": "Marie-José Pérec et Teddy Riner allument ensemble la vasque des Jeux Olympiques de Paris 2024.",
+     "zone": [
+      [
+       45.0,
+       0.2,
+       0.8
+      ],
+      [
+       57.0,
+       0.15,
+       0.85
+      ],
+      [
+       67.5,
+       0.15,
+       0.85
+      ]
+     ],
+     "fin_coupe": 70.5,
+     "cadrage_auto": {
+      "cadrage": "B",
+      "definition": 771,
+      "raison": "C : zone d'action inconnue"
+     }
+    },
+    {
+     "debut": 98.0,
+     "fin": 118.0,
+     "impact": 110.0,
+     "note": 9.0,
+     "cadre": "large",
+     "description": "La vasque-montgolfière prend son envol dans le ciel du jardin des Tuileries.",
+     "zone": [
+      [
+       98.0,
+       0.25,
+       0.75
+      ],
+      [
+       118.0,
+       0.2,
+       0.8
+      ]
+     ],
+     "fin_coupe": 121.0,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 711,
+      "raison": "C : zone d'action inconnue ; B : zone d'action inconnue"
+     }
+    }
+   ],
+   "accroche": null,
+   "montage": {
+    "format": "top50",
+    "duree": 70.77,
+    "nb_actions": 3,
+    "drops": [],
+    "segments_edit": [
+     [
+      "action",
+      0.0,
+      12.5,
+      1.0,
+      0
+     ],
+     [
+      "action",
+      22.38,
+      45.0,
+      1.0,
+      1
+     ],
+     [
+      "action",
+      47.77,
+      98.0,
+      1.0,
+      2
+     ]
+    ]
+   },
+   "source": {
+    "id": "2rrte3MKa6o",
+    "titre": "Cérémonie d’ouverture de Paris 2024, vasque allumée par Teddy Riner et Marie-José Pérec",
+    "url": "https://www.youtube.com/watch?v=2rrte3MKa6o",
+    "chaine": "top50"
+   },
+   "top50": {
+    "rang": 6
+   },
+   "cree_utc": "2026-12-26T11:31:38Z",
+   "expires_utc": "2026-12-30T05:31:38Z"
   }
  ]
 }
