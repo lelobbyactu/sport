@@ -146,14 +146,6 @@
   },
   {
    "rang": 10,
-   "moment": "Luc Alphand remporte le gros globe de cristal à Vail",
-   "date": "13/03/1997",
-   "url": "https://www.youtube.com/watch?v=fe9SCrf6BDE",
-   "statut": "a_faire",
-   "rang_origine": 19
-  },
-  {
-   "rang": 11,
    "moment": "Christine Arron, 10\"73 et record d’Europe du 100 m à Budapest",
    "date": "19/08/1998",
    "url": "https://www.youtube.com/watch?v=ArMrPomguKk",
@@ -169,68 +161,146 @@
    "hl": 1
   },
   {
-   "rang": 12,
+   "rang": 11,
    "moment": "Demi-finale Australie-France 24-30, essai de Blanco à la dernière minute",
    "date": "13/06/1987",
    "url": "https://www.youtube.com/watch?v=GhZqEayR_-A",
    "statut": "a_faire",
-   "rang_origine": 21
+   "rang_origine": 21,
+   "titre": [
+    "MONDIAL 1987",
+    "L'ESSAI DE BLANCO",
+    "À LA DERNIÈRE MINUTE"
+   ],
+   "hl": 1,
+   "citation": "L'équipe de France en finale de la Coupe du Monde",
+   "claque": "la Coupe du Monde"
+  },
+  {
+   "rang": 12,
+   "moment": "« L’essai du bout du monde », Nouvelle-Zélande-France à Auckland",
+   "date": "03/07/1994",
+   "url": "https://www.youtube.com/watch?v=k0BdJsdKdhc",
+   "statut": "a_faire",
+   "rang_origine": 23,
+   "titre": [
+    "AUCKLAND 1994",
+    "80 MÈTRES",
+    "L'ESSAI DU BOUT DU MONDE"
+   ],
+   "hl": 1,
+   "citation": "L'essai venu d'ailleurs",
+   "claque": "venu d'ailleurs"
   },
   {
    "rang": 13,
-   "moment": "Amélie Mauresmo gagne Wimbledon, première Française depuis 1925",
-   "date": "08/07/2006",
-   "url": "https://www.youtube.com/watch?v=WnGrjilVB3k",
-   "statut": "a_faire",
-   "rang_origine": 22
-  },
-  {
-   "rang": 14,
-   "moment": "« L’essai du bout du monde », Nouvelle-Zélande-France à Auckland",
-   "date": "03/07/1994",
-   "url": "https://www.youtube.com/watch?v=22Gaw9mrvcE",
-   "statut": "a_faire",
-   "rang_origine": 23
-  },
-  {
-   "rang": 15,
    "moment": "Duel Prost-Senna, accrochage de Suzuka et titre de Prost",
    "date": "22/10/1989",
    "url": "https://www.youtube.com/watch?v=UMyfuvrQH7g",
    "statut": "a_faire",
-   "rang_origine": 24
+   "rang_origine": 24,
+   "titre": [
+    "SUZUKA 1989",
+    "PROST CONTRE SENNA",
+    "LE TITRE SE JOUE AU CONTACT"
+   ],
+   "hl": 1,
+   "citation": "le Français champion du monde",
+   "claque": "champion du monde"
   },
   {
-   "rang": 16,
-   "moment": "Pierre Durand et Jappeloup, champions olympiques à Séoul",
-   "date": "1988",
-   "url": "https://www.youtube.com/watch?v=8eO0JvR28dk",
-   "statut": "a_faire",
-   "rang_origine": 25
-  },
-  {
-   "rang": 17,
-   "moment": "Mary Pierce gagne Roland-Garros",
-   "date": "10/06/2000",
-   "url": "https://www.youtube.com/watch?v=qGFQ3hFHduQ",
-   "statut": "a_faire",
-   "rang_origine": 26
-  },
-  {
-   "rang": 18,
+   "rang": 14,
    "moment": "Antoine Dupont et le rugby à 7, premier or français de Paris 2024",
    "date": "27/07/2024",
    "url": "https://www.youtube.com/watch?v=HCqEEbALOTE",
    "statut": "a_faire",
-   "rang_origine": 27
+   "rang_origine": 27,
+   "titre": [
+    "PARIS 2024",
+    "DUPONT EN OR",
+    "LE RUGBY À 7 AU SOMMET"
+   ],
+   "hl": 1,
+   "citation": "Ils sont champions olympiques",
+   "claque": "champions olympiques"
   },
   {
-   "rang": 19,
+   "rang": 15,
    "moment": "Triplé français en BMX race, Daudet, André, Mahieu",
    "date": "02/08/2024",
    "url": "https://www.youtube.com/watch?v=zo3kSHFJ60g",
    "statut": "a_faire",
-   "rang_origine": 29
+   "rang_origine": 29,
+   "titre": [
+    "PARIS 2024",
+    "TRIPLÉ FRANÇAIS",
+    "LE BMX EN FEU"
+   ],
+   "hl": 1,
+   "citation": "sur le toit du monde",
+   "claque": "toit du monde"
+  },
+  {
+   "rang": 16,
+   "moment": "Finale du Mondial de handball France-Qatar, record d’audience du handball",
+   "date": "01/02/2015",
+   "url": "https://www.youtube.com/watch?v=oAijuolcaxg",
+   "statut": "a_faire",
+   "rang_origine": 35,
+   "titre": [
+    "MONDIAL 2015",
+    "LES EXPERTS",
+    "LA 5E ÉTOILE DU HAND"
+   ],
+   "hl": 1,
+   "citation": "les Bleus deviennent éternels",
+   "claque": "éternels"
+  },
+  {
+   "rang": 17,
+   "moment": "Les handballeuses championnes du monde",
+   "date": "2003",
+   "url": "https://www.youtube.com/watch?v=se7s9jW-Yng",
+   "statut": "a_faire",
+   "rang_origine": 40,
+   "titre": [
+    "MONDIAL 2003",
+    "LES HANDBALLEUSES",
+    "RENVERSENT LA FINALE"
+   ],
+   "hl": 1,
+   "citation": "Elles sont championnes du monde",
+   "claque": "championnes du monde"
+  },
+  {
+   "rang": 18,
+   "moment": "Jean-Pierre Vidal or et Sébastien Amiez argent en slalom, Salt Lake City",
+   "date": "2002",
+   "url": "https://www.youtube.com/watch?v=8jBeN2wVgWc",
+   "statut": "a_faire",
+   "rang_origine": 44,
+   "titre": [
+    "SALT LAKE 2002",
+    "VIDAL ET AMIEZ",
+    "OR ET ARGENT EN SLALOM"
+   ],
+   "hl": 1,
+   "citation": "Jean-Pierre Vidal, champion olympique",
+   "claque": "champion olympique"
+  },
+  {
+   "rang": 19,
+   "moment": "Amélie Mauresmo gagne Wimbledon, première Française depuis 1925",
+   "date": "08/07/2006",
+   "url": "https://www.youtube.com/watch?v=WnGrjilVB3k",
+   "statut": "a_faire",
+   "rang_origine": 22,
+   "titre": [
+    "WIMBLEDON 2006",
+    "MAURESMO",
+    "81 ANS APRÈS LENGLEN"
+   ],
+   "hl": 1
   },
   {
    "rang": 20,
@@ -238,18 +308,32 @@
    "date": "15/10/2023",
    "url": "https://www.youtube.com/watch?v=ixz90hgjcxM",
    "statut": "a_faire",
-   "rang_origine": 33
+   "rang_origine": 33,
+   "titre": [
+    "MONDIAL 2023",
+    "UN SEUL POINT",
+    "LE QUART QUI FAIT MAL"
+   ],
+   "hl": 1
   },
   {
    "rang": 21,
-   "moment": "Finale du Mondial de handball France-Qatar, record d’audience du handball",
-   "date": "01/02/2015",
-   "url": "https://www.youtube.com/watch?v=oAijuolcaxg",
+   "moment": "Pierre Durand et Jappeloup, champions olympiques à Séoul",
+   "date": "1988",
+   "url": "https://www.youtube.com/watch?v=8eO0JvR28dk",
    "statut": "a_faire",
-   "rang_origine": 35
+   "rang_origine": 25
   },
   {
    "rang": 22,
+   "moment": "Mary Pierce gagne Roland-Garros",
+   "date": "10/06/2000",
+   "url": "https://www.youtube.com/watch?v=qGFQ3hFHduQ",
+   "statut": "a_faire",
+   "rang_origine": 26
+  },
+  {
+   "rang": 23,
    "moment": "Finale de Coupe Davis gagnée à Malmö, « le jour le plus long » (9 h 13 de tennis)",
    "date": "1996",
    "url": "https://www.youtube.com/watch?v=A_GsOw40OEQ",
@@ -257,7 +341,7 @@
    "rang_origine": 36
   },
   {
-   "rang": 23,
+   "rang": 24,
    "moment": "Relais 4 x 100 m nage libre, or à Londres avec Agnel",
    "date": "29/07/2012",
    "url": "https://www.youtube.com/watch?v=8AfURTQCqr8",
@@ -265,20 +349,12 @@
    "rang_origine": 37
   },
   {
-   "rang": 24,
+   "rang": 25,
    "moment": "Les Barjots, premier titre mondial d’un sport collectif français",
    "date": "21/05/1995",
    "url": "https://www.youtube.com/watch?v=SoWRn94qTJI",
    "statut": "a_faire",
    "rang_origine": 39
-  },
-  {
-   "rang": 25,
-   "moment": "Les handballeuses championnes du monde",
-   "date": "2003",
-   "url": "https://www.youtube.com/watch?v=se7s9jW-Yng",
-   "statut": "a_faire",
-   "rang_origine": 40
   },
   {
    "rang": 26,
@@ -306,14 +382,6 @@
   },
   {
    "rang": 29,
-   "moment": "Jean-Pierre Vidal or et Sébastien Amiez argent en slalom, Salt Lake City",
-   "date": "2002",
-   "url": "https://www.youtube.com/watch?v=8jBeN2wVgWc",
-   "statut": "a_faire",
-   "rang_origine": 44
-  },
-  {
-   "rang": 30,
    "moment": "Les Experts champions olympiques à Londres, pose à la Bolt sur le podium",
    "date": "12/08/2012",
    "url": "https://www.youtube.com/watch?v=BIdgsppYEN0",
@@ -321,7 +389,7 @@
    "rang_origine": 45
   },
   {
-   "rang": 31,
+   "rang": 30,
    "moment": "Duel Fignon-Hinault sur le Tour de France",
    "date": "1984",
    "url": "https://www.youtube.com/watch?v=Roec2o_lwxs",
@@ -329,7 +397,7 @@
    "rang_origine": 46
   },
   {
-   "rang": 32,
+   "rang": 31,
    "moment": "Isabelle et Paul Duchesnay révolutionnent la danse sur glace",
    "date": "fin des années 1980",
    "url": "https://www.youtube.com/watch?v=gnvbrhaxJV0",
@@ -337,7 +405,7 @@
    "rang_origine": 47
   },
   {
-   "rang": 33,
+   "rang": 32,
    "moment": "Tsonga remonte deux sets à Federer en quart de finale de Wimbledon",
    "date": "29/06/2011",
    "url": "https://www.youtube.com/watch?v=i9W1FpXNGCc",
@@ -345,7 +413,7 @@
    "rang_origine": 48
   },
   {
-   "rang": 34,
+   "rang": 33,
    "moment": "Demi-finale de Coupe du monde France-Nouvelle-Zélande 43-31",
    "date": "31/10/1999",
    "url": "https://www.youtube.com/watch?v=mlBEI9AcSKk",
@@ -518,6 +586,15 @@
    "statut": "retire",
    "rang_origine": 50,
    "raison": "foot retiré (Alix, 26/12/2026)"
+  },
+  {
+   "rang": 10,
+   "moment": "Luc Alphand remporte le gros globe de cristal à Vail",
+   "date": "13/03/1997",
+   "url": "https://www.youtube.com/watch?v=fe9SCrf6BDE",
+   "statut": "retire",
+   "rang_origine": 19,
+   "raison": "seule vidéo trouvée = émission de radio, aucune image de course"
   }
  ]
 }
