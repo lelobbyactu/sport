@@ -5441,7 +5441,7 @@
   },
   {
    "id": "0031-26_12_2026-Sport",
-   "status": "a_juger",
+   "status": "valide",
    "format": "top50",
    "titre": "PARIS 2024 LA VASQUE S'ENVOLE RINER ET PÉREC",
    "mot": "LA VASQUE S'ENVOLE",
@@ -5551,30 +5551,38 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 70.77,
-    "nb_actions": 3,
+    "duree": 53.7,
+    "nb_actions": 4,
     "drops": [],
+    "monteur": "claude",
     "segments_edit": [
      [
       "action",
       0.0,
-      12.5,
+      33.12,
       1.0,
       0
      ],
      [
       "action",
-      22.38,
-      45.0,
+      11.45,
+      44.72,
       1.0,
       1
      ],
      [
       "action",
-      47.77,
-      98.0,
+      34.18,
+      83.8,
       1.0,
       2
+     ],
+     [
+      "action",
+      41.07,
+      101.45,
+      1.0,
+      3
      ]
     ]
    },
@@ -5588,7 +5596,16 @@
     "rang": 6
    },
    "cree_utc": "2026-12-26T11:31:38Z",
-   "expires_utc": "2026-12-30T05:31:38Z"
+   "expires_utc": "2026-12-30T05:31:38Z",
+   "juge": {
+    "verdict": "monte",
+    "raison": "Bon moment, montage refait : plein écran qui suit Riner et Pérec, ouverture sur les torches levées, temps morts retirés, silhouettes devant le feu et phrases du commentateur ajoutées.",
+    "date": "2026-12-26T13:05:30Z",
+    "decision": "20261226-130445.json"
+   },
+   "decision": "auto",
+   "decision_utc": "2026-12-26T13:05:30Z",
+   "v2": true
   }
  ]
 }
