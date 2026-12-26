@@ -50,6 +50,14 @@ def say(text):
         except Exception as e: print("message non envoyé :", e)
 
 
+def alerter(cle, text):
+    """Alerte Telegram envoyée une seule fois par clé (le bot repasse toutes les 10 min)."""
+    if cle in C.load(OFFSET, {}).get("alertes", []): return
+    say(text)
+    def f(d): d["alertes"] = (d.get("alertes", []) + [cle])[-50:]
+    C.transact(OFFSET, f, f"bot: alerte {cle}")
+
+
 def num(x): return x["id"][:4]
 def update(pid, fields, msg):
     def f(data):
@@ -265,7 +273,13 @@ def publier(essai=False):
     if sum(1 for p in posts if (p.get("creneau") or "").startswith(jour)) >= c["max_posts_jour"]: return print("plafond du jour")
     prets = sorted((p for p in posts if p["status"] == "valide" and C.parse(p["expires_utc"]) > t),
                    key=lambda p: (-float(p["action"].get("note", 0)), (p.get("top50") or {}).get("rang", 99)))
-    if not prets: return print("aucun post validé")
+    if not prets:
+        if slot and C.auto():                              # demande d'Alix (26/12) : prévenu si un post ne part pas
+            bloque = [p for p in posts if p["status"] in ("a_juger", "v2_demandee")]
+            alerter(f"vide {slot}", "⚠️ SPORT : rien ne part ce soir. " + (
+                f"La vidéo #{num(bloque[0])} est montée mais n'a pas été jugée à temps." if bloque else
+                "Aucune vidéo prête : soit le montage n'était pas assez bon, soit la production a raté. Claude vérifie au prochain contrôle."))
+        return print("aucun post validé")
     x = prets[0]; acc = c["zernio_accounts"]
     plats = [k for k in ("instagram", "tiktok") if acc.get(k)]
     url = f"{C.RAW}/posts/{x['id']}/{x['id']}.mp4"
@@ -279,7 +293,8 @@ def publier(essai=False):
     if not plats: return say("⚠️ Comptes Zernio de Le Lobby SPORT pas encore configurés : rien publié.")
     code, j = zr("POST", "/posts", body, {"Idempotency-Key": str(uuid.uuid5(uuid.NAMESPACE_URL, f"sport/{x['id']}"))})
     if code not in (200, 201):
-        return say(f"⚠️ #{num(x)} : Zernio a refusé ({code}) {str(j)[:300]}")
+        print(f"Zernio a refusé ({code}) {str(j)[:300]}")
+        return alerter(f"zernio {slot}", f"⚠️ SPORT : le post #{num(x)} n'est pas parti, Zernio a refusé ({code}) {str(j)[:300]}. Je réessaie toutes les 10 min pendant le créneau.")
     update(x["id"], {"status": "publie", "creneau": slot, "publie_utc": C.iso(t),
                      "zernio_id": (j.get("post") or j).get("_id") or (j.get("post") or j).get("id")}, f"bot: publié {x['id']}")
     serie_publiee(x)
@@ -291,7 +306,7 @@ def menage():
     t = C.now(); posts = C.load(C.POSTS, {"posts": []})["posts"]; rm = []
     for x in posts:
         f = f"{C.ROOT}/posts/{x['id']}/{x['id']}.mp4"
-        if os.path.exists(f) and (t - C.parse(x["cree_utc"])).days >= 3 and x["status"] not in ("a_valider", "manuel"):
+        if os.path.exists(f) and (t - C.parse(x["cree_utc"])).days >= 3 and x["status"] not in ("a_valider", "manuel", "valide", "a_juger"):
             os.remove(f); rm.append(f)
     if rm: C.commit(f"ménage: {len(rm)} vidéos", ["posts"])
 

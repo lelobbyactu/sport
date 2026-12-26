@@ -12,7 +12,8 @@ import glob, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
-VERDICTS = ("ok", "v2", "non")
+VERDICTS = ("ok", "v2", "monte", "non")      # monte : remonté par le monteur Claude (docs/monteur-claude.md)
+TOP50 = f"{C.ROOT}/state/top50.json"
 CHAMPS_V2 = ("raison", "titre", "mot", "legende", "legende_complete", "impact", "direct_force", "replay", "reaction",
              "centre", "options", "plan", "ordre", "accroche")
 CHAMPS_PLAN = ("type", "joueur", "note", "debut", "fin", "impact", "replay", "reaction", "effet", "effet_gemini", "pourquoi",
@@ -26,6 +27,10 @@ def chemins(pid):
                                       ("couverture", "_cover.jpg"), ("fiche", "_fiche.json")) if os.path.exists(f"{C.ROOT}/{b}{s}")}
 
 
+def moment(rang):
+    return next((m for m in C.load(TOP50, {"moments": []})["moments"] if m["rang"] == rang), {})
+
+
 # ---------- dossier ----------
 def dossier():
     posts = C.load(C.POSTS, {"posts": []})["posts"]; j = C.load(C.JUGE, {}); par_id = {p["id"]: p for p in posts}
@@ -33,17 +38,18 @@ def dossier():
                 "action": {k: p["action"].get(k) for k in ("type", "joueur", "note", "debut", "fin", "impact", "replay",
                                                             "reaction", "mot", "fr")},
                 "montage": p.get("montage"), "source": p["source"], "fichiers": chemins(p["id"]),
+                **({"top50": moment(p["top50"]["rang"]), "source_video": f"branche source-du-jour, dossier {p['id']}"} if p.get("top50") else {}),
                 **({"format": p["format"], "plan": [{"i": i, **{k: a.get(k) for k in CHAMPS_PLAN if a.get(k) is not None}}
                                                      for i, a in enumerate(p["actions"])],
                     **({"accroche": p.get("accroche", 0)} if p["format"] == "bestof" else {})}
-                   if p.get("format") in ("compil", "bestof") and p.get("actions") else {})}
+                   if p.get("format") in ("compil", "bestof", "top50") and p.get("actions") else {})}
                for p in posts if p["status"] == "a_juger"]
     retours = [{**r, "titre": par_id.get(r["post"], {}).get("titre"), "fichiers": chemins(r["post"]),
                 "verdict_juge": (par_id.get(r["post"], {}).get("juge") or {}).get("verdict")}
                for r in C.load(C.RETOURS, {}).get("retours", []) if not r.get("traite")]
     calibrage = [{"id": p["id"], "juge": (p.get("juge") or {}).get("verdict"), "alix": p.get("decision"), "statut": p["status"]}
                  for p in posts[-30:] if p.get("juge")]
-    print(json.dumps({"a_juger": a_juger, "retours_alix": retours, "calibrage": calibrage,
+    print(json.dumps({"mode_auto": C.auto(), "a_juger": a_juger, "retours_alix": retours, "calibrage": calibrage,
                       "rejets_auto_recents": j.get("rejets_auto", [])[-10:],
                       "reglages": C.load(C.REGLAGES, {}).get("reglages", {}),
                       "consignes": "memoire/consignes.md"}, ensure_ascii=False, indent=1))
@@ -59,9 +65,40 @@ def borne(nom, v, defs):
     return min(max(v, d.get("min", v)), d.get("max", v)), None
 
 
-def appliquer(dec, nom="manuel"):
+def recuperer_montage(pid, ref):
+    """Vidéo du monteur Claude : juge/montages/<id>.mp4 (et _cover.jpg, _planche.jpg) sur la branche du juge -> posts/<id>/."""
+    d = f"{C.ROOT}/posts/{pid}"; os.makedirs(d, exist_ok=True); recus = {}
+    for s in (".mp4", "_cover.jpg", "_planche.jpg"):
+        r = subprocess.run(["git", "show", f"{ref}:juge/montages/{pid}{s}"], cwd=C.ROOT, capture_output=True)
+        if r.returncode or not r.stdout: raise RuntimeError(f"juge/montages/{pid}{s} absent de {ref}")
+        recus[s] = r.stdout
+    v = recus[".mp4"]
+    if v[4:8] != b"ftyp" or not 2_000_000 < len(v) < 95_000_000: raise RuntimeError(f"vidéo du monteur refusée ({len(v) / 1e6:.1f} Mo)")
+    for s, b in recus.items():
+        with open(f"{d}/{pid}{s}", "wb") as f: f.write(b)
+
+
+def ecarter_moment(rang, raison):
+    """Moment du Top 50 abandonné : il quitte la liste et les suivants avancent d'un cran (numérotation sans trou)."""
+    def f(d):
+        m = next((m for m in d["moments"] if m["rang"] == rang and m.get("statut") != "publie"), None)
+        if not m: return
+        d["moments"].remove(m); d.setdefault("retires", []).append({**m, "statut": "retire", "raison": raison[:300]})
+        for x in d["moments"]:
+            if x["rang"] > rang: x["rang"] -= 1
+    C.transact(TOP50, f, f"juge: Top 50, moment n°{rang} écarté")
+
+
+def appliquer(dec, nom="manuel", ref="HEAD"):
     """Applique une décision du juge. Ne touche qu'aux posts encore « a_juger » : un clic d'Alix passe toujours avant."""
-    t = C.iso(C.now()); journal = []; a_supprimer = []
+    t = C.iso(C.now()); journal = []; a_supprimer = []; abandons = []; montages = {}
+    pret = {"status": "valide", "decision": "auto", "decision_utc": t} if C.auto() else {"status": "a_valider"}
+    attendus = {p["id"] for p in C.load(C.POSTS, {"posts": []})["posts"] if p["status"] == "a_juger"}
+    for v in dec.get("verdicts", []):                                # vidéos du monteur d'abord : absentes ou mauvaises, le post reste à juger
+        if v.get("verdict") != "monte" or v.get("id") not in attendus: continue
+        try: recuperer_montage(v["id"], ref); montages[v["id"]] = v
+        except Exception as e: journal.append(f"montage refusé {v['id']} : {str(e)[:200]}")
+    if montages: C.commit(f"juge: montage Claude {', '.join(montages)}", ["posts"])
 
     def f_posts(d):
         out = []
@@ -69,10 +106,14 @@ def appliquer(dec, nom="manuel"):
             x = next((p for p in d["posts"] if p["id"] == v.get("id")), None)
             if not x or x["status"] != "a_juger" or v.get("verdict") not in VERDICTS: continue
             verdict = v["verdict"]
+            if verdict == "monte" and x["id"] not in montages: continue
             if verdict == "v2" and x.get("v2"): verdict = "non"           # une seule V2, comme pour l'Actu
             x["juge"] = {"verdict": verdict, "raison": (v.get("raison") or "")[:400], "date": t, "decision": nom}
-            if verdict == "ok":
-                x["status"] = "a_valider"
+            if verdict in ("ok", "monte"):
+                x.update(pret)
+                if verdict == "monte":
+                    x["montage"] = {**(v.get("montage") or {}), "format": x.get("format"), "monteur": "claude"}; x["v2"] = True
+                    if v.get("titre"): x["titre"] = " ".join(v["titre"]) if isinstance(v["titre"], list) else v["titre"]
                 if v.get("legende"): x["legende"] = v["legende"][:2000]
             elif verdict == "v2":
                 x["status"] = "v2_demandee"
@@ -80,9 +121,12 @@ def appliquer(dec, nom="manuel"):
                 x["consignes_v2"].setdefault("raison", x["juge"]["raison"])
             else:
                 x["status"] = "rejete_juge"; a_supprimer.append(x["id"])
+                if x.get("top50"): abandons.append((x["top50"]["rang"], x["juge"]["raison"]))
             out.append((x["id"], verdict))
         return out
     faits = C.transact(C.POSTS, f_posts, f"juge: verdicts ({nom})")
+
+    for rang, raison in sorted(abandons, reverse=True): ecarter_moment(rang, raison)
 
     for pid in a_supprimer:                                          # vidéo supprimée, planches et fiche gardées
         f = f"{C.ROOT}/posts/{pid}/{pid}.mp4"
@@ -133,7 +177,7 @@ def relever():
         ref, f = todo[n]
         try: dec = json.loads(C.sh(["git", "show", f"{ref}:{f}"]))
         except Exception as e: print(f"{n} illisible : {e}"); dec = {}
-        v2 |= any(v == "v2" for _, v in appliquer(dec, n))
+        v2 |= any(v == "v2" for _, v in appliquer(dec, n, ref))
     print(f"{len(todo)} décision(s) appliquée(s)")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh: fh.write(f"v2={'oui' if v2 else 'non'}\n")

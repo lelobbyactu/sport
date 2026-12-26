@@ -199,10 +199,26 @@ def prochain_moment():
     ms = C.load(f"{C.ROOT}/state/top50.json", {"moments": []})["moments"]
     posts = [p for p in C.load(C.POSTS, {"posts": []})["posts"] if p.get("top50")]
     attente = sorted(p["top50"]["rang"] for p in posts if p["status"] in EN_ATTENTE)
-    if attente: print(f"série Top 50 : le n°{attente[0]} attend ta décision sur Telegram, rien à produire"); return None
+    if attente: print(f"série Top 50 : le n°{attente[0]} {'attend le juge Claude' if C.auto() else 'attend ta décision sur Telegram'}, rien à produire"); return None
     pris = {p["top50"]["rang"] for p in posts if p["status"] in ("valide", "manuel")}
+    stock = sum(p["status"] == "valide" for p in posts)
+    if C.auto() and stock >= C.cfg()["auto"].get("stock_max", 2): print(f"série Top 50 : {stock} vidéos prêtes d'avance, rien à produire"); return None
     return next((m for m in sorted(ms, key=lambda m: m["rang"])
                  if m.get("statut") != "publie" and m["rang"] not in pris and m.get("titre")), None)
+
+
+def deposer_source(src, pid):
+    """Vidéo d'origine pour le monteur Claude (YouTube lui est fermé) : branche source-du-jour, réécrite à chaque montage, en morceaux
+    de 90 Mo (limite de GitHub). Un échec ne bloque pas la production : le juge peut encore dire ok ou non."""
+    depot, jeton = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN")
+    if not (depot and jeton): return
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(f"{d}/{pid}")
+        r = subprocess.run(f'split -b 90m "{src}" "{d}/{pid}/src.mp4." && cd "{d}" && git init -q && git config user.name lobby-sport-bot '
+                           '&& git config user.email bot@users.noreply.github.com && git add -A && git commit -qm "source du jour" '
+                           '&& git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/source-du-jour',
+                           shell=True, capture_output=True, text=True)
+    print("  source déposée pour le monteur" if not r.returncode else "source non déposée : " + r.stderr.replace(jeton, "***")[-300:])
 
 
 def produire_top50(c):
@@ -220,18 +236,23 @@ def produire_top50(c):
     except analyse.QuotaJour: shutil.rmtree(dossier, ignore_errors=True); raise
     except Exception as e: pb = [f"montage raté : {str(e)[:250]}"]
     if pb:
-        shutil.rmtree(dossier, ignore_errors=True); bot.say(f"⚠️ SPORT Top 50 #{m['rang']} : {' ; '.join(pb)}")
+        shutil.rmtree(dossier, ignore_errors=True); err = " ; ".join(pb)
+        if "yt-dlp" in err and ("Sign in" in err or "cookies" in err):
+            bot.alerter(f"cookies {C.now():%Y-%m-%d}", "⚠️ SPORT : les cookies YouTube ne marchent plus. Réexporte-les depuis youtube.com (compte jetable) et "
+                        "remplace le secret YT_COOKIES : https://github.com/lelobbyactu/sport/settings/secrets/actions/YT_COOKIES")
+        elif not C.auto(): bot.say(f"⚠️ SPORT Top 50 #{m['rang']} : {err}")     # en auto : repris au passage suivant, alerte au créneau si rien n'est prêt
         raise RuntimeError(" ; ".join(pb))
     planches_compil(src, seqs, out, meta, pid)
+    if C.auto(): deposer_source(src, pid)
     titre = " ".join(m["titre"]); mot = m["titre"][m.get("hl", 1)]
     legende_ = f"N°{m['rang']}/50 des moments marquants du sport français : {m['moment']} ({m['date']}). C'est quoi ton moment préféré ?\n\n{c.get('hashtags_top50', c.get('hashtags', ''))}"
-    post = {"id": pid, "status": "a_valider", "format": "top50", "titre": titre, "mot": mot, "legende": legende_,
+    post = {"id": pid, "status": "a_juger" if C.auto() else "a_valider", "format": "top50", "titre": titre, "mot": mot, "legende": legende_,
             "action": {"type": "top50", "joueur": "", "note": 10, "fr": True, "impact": seqs[0]["impact"]}, "actions": seqs, "accroche": None,
             "montage": meta, "source": {"id": m["url"].split("v=")[-1], "titre": m["moment"], "url": m["url"], "chaine": "top50"},
             "top50": {"rang": m["rang"]}, "cree_utc": C.iso(C.now()), "expires_utc": C.iso(C.now() + dt.timedelta(hours=c["expiration_h"] * 3))}
     json.dump(post, open(f"{dossier}/{pid}_fiche.json", "w"), ensure_ascii=False, indent=1)
     C.commit(f"production: Top 50 #{m['rang']}", ["posts"])
-    C.transact(C.POSTS, lambda d: d.setdefault("posts", []).append(post), f"production: Top 50 #{m['rang']} {statut_initial(c)}")
+    C.transact(C.POSTS, lambda d: d.setdefault("posts", []).append(post), f"production: Top 50 #{m['rang']} {'a_juger' if C.auto() else 'a_valider'}")
     def marque(d):
         for x in d["moments"]:
             if x["rang"] == m["rang"]: x["post"] = pid        # statut « publie » posé par bot.py à la publication
@@ -349,7 +370,7 @@ def produire_v2(c):
                 bo = x["format"] == "bestof"
                 plan, meta, pb = {"compil": v2_compil, "bestof": v2_bestof, "top50": v2_top50}[x["format"]](x, cons, src, c)
                 if not pb:
-                    champs = {"status": "a_valider", "v2": True, "actions": plan["actions"],
+                    champs = {"status": "a_juger" if x["format"] == "top50" and C.auto() else "a_valider", "v2": True, "actions": plan["actions"],
                               "action": x["action"] if x["format"] == "top50" else {**resume_compil(plan["actions"]), **({"type": "bestof"} if bo else {})},
                               **({"accroche": plan["accroche"]} if bo else {}),
                               "montage": meta, "titre": plan["titre"], "mot": plan["mot"],

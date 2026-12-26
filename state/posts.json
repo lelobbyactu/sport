@@ -4247,7 +4247,7 @@
   },
   {
    "id": "0028-24_12_2026-Sport",
-   "status": "manuel",
+   "status": "publie",
    "format": "top50",
    "titre": "PARIS 2024 RINER 3E TITRE OLYMPIQUE",
    "mot": "RINER",
@@ -4875,7 +4875,9 @@
    },
    "v2": true,
    "decision": "moi",
-   "decision_utc": "2026-12-24T08:24:45Z"
+   "decision_utc": "2026-12-24T08:24:45Z",
+   "creneau": "2026-12-24 manuel",
+   "publie_utc": "2026-12-24T11:17:56Z"
   },
   {
    "id": "0029-24_12_2026-Sport",
@@ -5092,7 +5094,7 @@
   },
   {
    "id": "0030-25_12_2026-Sport",
-   "status": "a_valider",
+   "status": "retire",
    "format": "top50",
    "titre": "EURO 2000 WILTORD ÉGALISE À LA 94E",
    "mot": "WILTORD ÉGALISE",
@@ -5434,7 +5436,8 @@
    "cree_utc": "2026-12-25T03:18:33Z",
    "expires_utc": "2026-12-28T21:18:33Z",
    "telegram_msg": 54,
-   "envoi_utc": "2026-12-25T03:18:50Z"
+   "envoi_utc": "2026-12-25T03:18:50Z",
+   "rejet": "foot retiré de la série (Alix, 26/12/2026)"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "_doc": "File d'attente de la série Top 50 sport FR (classement : doc Claude Docs du 21/12/2026). La production prend le plus petit rang « a_faire » ayant un titre (3 lignes, `hl` = index de la ligne sur cadre vert) ; Alix valide les titres au fil de l'eau.",
+ "_doc": "File d'attente de la série Top 50 sport FR (classement : doc Claude Docs du 21/12/2026). La production prend le plus petit rang « a_faire » ayant un titre (3 lignes, `hl` = index de la ligne sur cadre vert) ; Alix valide les titres au fil de l'eau. Depuis le 26/12/2026 (Alix) : plus de foot, les moments retirés sont dans « retires », les suivants sont renumérotés sans trou et l'affichage reste « /50 ».",
  "moments": [
   {
    "rang": 1,
@@ -52,7 +52,7 @@
    "moment": "Teddy Riner, 3e titre olympique individuel puis or par équipes mixtes",
    "date": "02 et 03/08/2024",
    "url": "https://www.youtube.com/watch?v=zW-ELjJvXJw",
-   "statut": "a_faire",
+   "statut": "publie",
    "titre": [
     "PARIS 2024",
     "RINER",
@@ -81,10 +81,244 @@
   },
   {
    "rang": 6,
+   "moment": "Cérémonie d’ouverture de Paris 2024, vasque allumée par Teddy Riner et Marie-José Pérec",
+   "date": "26/07/2024",
+   "url": "https://www.youtube.com/watch?v=2rrte3MKa6o",
+   "statut": "a_faire",
+   "rang_origine": 9
+  },
+  {
+   "rang": 7,
+   "moment": "Yannick Noah gagne Roland-Garros, dernier titre français en Grand Chelem masculin",
+   "date": "05/06/1983",
+   "url": "https://www.youtube.com/watch?v=4cS-f-nJtnY",
+   "statut": "a_faire",
+   "rang_origine": 12
+  },
+  {
+   "rang": 8,
+   "moment": "Coupe Davis gagnée à Lyon contre les États-Unis, Noah capitaine, « Saga Africa »",
+   "date": "01/12/1991",
+   "url": "https://www.youtube.com/watch?v=Pa4OlPKJp5g",
+   "statut": "a_faire",
+   "rang_origine": 17
+  },
+  {
+   "rang": 9,
+   "moment": "Marie-José Pérec, doublé 200 m / 400 m aux JO d’Atlanta",
+   "date": "29/07 et 01/08/1996",
+   "url": "https://www.youtube.com/watch?v=iEGUjSazDZI",
+   "statut": "a_faire",
+   "rang_origine": 18
+  },
+  {
+   "rang": 10,
+   "moment": "Luc Alphand remporte le gros globe de cristal à Vail",
+   "date": "13/03/1997",
+   "url": "https://www.youtube.com/watch?v=fe9SCrf6BDE",
+   "statut": "a_faire",
+   "rang_origine": 19
+  },
+  {
+   "rang": 11,
+   "moment": "Christine Arron, 10\"73 et record d’Europe du 100 m à Budapest",
+   "date": "19/08/1998",
+   "url": "https://www.youtube.com/watch?v=ArMrPomguKk",
+   "statut": "a_faire",
+   "rang_origine": 20
+  },
+  {
+   "rang": 12,
+   "moment": "Demi-finale Australie-France 24-30, essai de Blanco à la dernière minute",
+   "date": "13/06/1987",
+   "url": "https://www.youtube.com/watch?v=GhZqEayR_-A",
+   "statut": "a_faire",
+   "rang_origine": 21
+  },
+  {
+   "rang": 13,
+   "moment": "Amélie Mauresmo gagne Wimbledon, première Française depuis 1925",
+   "date": "08/07/2006",
+   "url": "https://www.youtube.com/watch?v=WnGrjilVB3k",
+   "statut": "a_faire",
+   "rang_origine": 22
+  },
+  {
+   "rang": 14,
+   "moment": "« L’essai du bout du monde », Nouvelle-Zélande-France à Auckland",
+   "date": "03/07/1994",
+   "url": "https://www.youtube.com/watch?v=22Gaw9mrvcE",
+   "statut": "a_faire",
+   "rang_origine": 23
+  },
+  {
+   "rang": 15,
+   "moment": "Duel Prost-Senna, accrochage de Suzuka et titre de Prost",
+   "date": "22/10/1989",
+   "url": "https://www.youtube.com/watch?v=UMyfuvrQH7g",
+   "statut": "a_faire",
+   "rang_origine": 24
+  },
+  {
+   "rang": 16,
+   "moment": "Pierre Durand et Jappeloup, champions olympiques à Séoul",
+   "date": "1988",
+   "url": "https://www.youtube.com/watch?v=8eO0JvR28dk",
+   "statut": "a_faire",
+   "rang_origine": 25
+  },
+  {
+   "rang": 17,
+   "moment": "Mary Pierce gagne Roland-Garros",
+   "date": "10/06/2000",
+   "url": "https://www.youtube.com/watch?v=qGFQ3hFHduQ",
+   "statut": "a_faire",
+   "rang_origine": 26
+  },
+  {
+   "rang": 18,
+   "moment": "Antoine Dupont et le rugby à 7, premier or français de Paris 2024",
+   "date": "27/07/2024",
+   "url": "https://www.youtube.com/watch?v=HCqEEbALOTE",
+   "statut": "a_faire",
+   "rang_origine": 27
+  },
+  {
+   "rang": 19,
+   "moment": "Triplé français en BMX race, Daudet, André, Mahieu",
+   "date": "02/08/2024",
+   "url": "https://www.youtube.com/watch?v=zo3kSHFJ60g",
+   "statut": "a_faire",
+   "rang_origine": 29
+  },
+  {
+   "rang": 20,
+   "moment": "Quart de finale du Mondial de rugby France-Afrique du Sud 28-29",
+   "date": "15/10/2023",
+   "url": "https://www.youtube.com/watch?v=ixz90hgjcxM",
+   "statut": "a_faire",
+   "rang_origine": 33
+  },
+  {
+   "rang": 21,
+   "moment": "Finale du Mondial de handball France-Qatar, record d’audience du handball",
+   "date": "01/02/2015",
+   "url": "https://www.youtube.com/watch?v=oAijuolcaxg",
+   "statut": "a_faire",
+   "rang_origine": 35
+  },
+  {
+   "rang": 22,
+   "moment": "Finale de Coupe Davis gagnée à Malmö, « le jour le plus long » (9 h 13 de tennis)",
+   "date": "1996",
+   "url": "https://www.youtube.com/watch?v=A_GsOw40OEQ",
+   "statut": "a_faire",
+   "rang_origine": 36
+  },
+  {
+   "rang": 23,
+   "moment": "Relais 4 x 100 m nage libre, or à Londres avec Agnel",
+   "date": "29/07/2012",
+   "url": "https://www.youtube.com/watch?v=8AfURTQCqr8",
+   "statut": "a_faire",
+   "rang_origine": 37
+  },
+  {
+   "rang": 24,
+   "moment": "Les Barjots, premier titre mondial d’un sport collectif français",
+   "date": "21/05/1995",
+   "url": "https://www.youtube.com/watch?v=SoWRn94qTJI",
+   "statut": "a_faire",
+   "rang_origine": 39
+  },
+  {
+   "rang": 25,
+   "moment": "Les handballeuses championnes du monde",
+   "date": "2003",
+   "url": "https://www.youtube.com/watch?v=se7s9jW-Yng",
+   "statut": "a_faire",
+   "rang_origine": 40
+  },
+  {
+   "rang": 26,
+   "moment": "Gilbert Duclos-Lassalle gagne Paris-Roubaix après 13 tentatives",
+   "date": "1992",
+   "url": "https://www.youtube.com/watch?v=lbzj8fHqlMc",
+   "statut": "a_faire",
+   "rang_origine": 41
+  },
+  {
+   "rang": 27,
+   "moment": "Laura Flessel championne olympique à l’épée à Atlanta",
+   "date": "1996",
+   "url": "https://www.youtube.com/watch?v=6bRf59rFHZY",
+   "statut": "a_faire",
+   "rang_origine": 42
+  },
+  {
+   "rang": 28,
+   "moment": "Laure Manaudou championne olympique du 400 m nage libre à Athènes",
+   "date": "14/08/2004",
+   "url": "https://www.youtube.com/watch?v=CrSQh_sICnA",
+   "statut": "a_faire",
+   "rang_origine": 43
+  },
+  {
+   "rang": 29,
+   "moment": "Jean-Pierre Vidal or et Sébastien Amiez argent en slalom, Salt Lake City",
+   "date": "2002",
+   "url": "https://www.youtube.com/watch?v=8jBeN2wVgWc",
+   "statut": "a_faire",
+   "rang_origine": 44
+  },
+  {
+   "rang": 30,
+   "moment": "Les Experts champions olympiques à Londres, pose à la Bolt sur le podium",
+   "date": "12/08/2012",
+   "url": "https://www.youtube.com/watch?v=BIdgsppYEN0",
+   "statut": "a_faire",
+   "rang_origine": 45
+  },
+  {
+   "rang": 31,
+   "moment": "Duel Fignon-Hinault sur le Tour de France",
+   "date": "1984",
+   "url": "https://www.youtube.com/watch?v=Roec2o_lwxs",
+   "statut": "a_faire",
+   "rang_origine": 46
+  },
+  {
+   "rang": 32,
+   "moment": "Isabelle et Paul Duchesnay révolutionnent la danse sur glace",
+   "date": "fin des années 1980",
+   "url": "https://www.youtube.com/watch?v=gnvbrhaxJV0",
+   "statut": "a_faire",
+   "rang_origine": 47
+  },
+  {
+   "rang": 33,
+   "moment": "Tsonga remonte deux sets à Federer en quart de finale de Wimbledon",
+   "date": "29/06/2011",
+   "url": "https://www.youtube.com/watch?v=i9W1FpXNGCc",
+   "statut": "a_faire",
+   "rang_origine": 48
+  },
+  {
+   "rang": 34,
+   "moment": "Demi-finale de Coupe du monde France-Nouvelle-Zélande 43-31",
+   "date": "31/10/1999",
+   "url": "https://www.youtube.com/watch?v=mlBEI9AcSKk",
+   "statut": "a_faire",
+   "rang_origine": 49
+  }
+ ],
+ "retires": [
+  {
+   "rang": 6,
    "moment": "Finale de l’Euro France-Italie 2-1, égalisation de Wiltord à la 94e puis but en or de Trezeguet",
    "date": "02/07/2000",
    "url": "https://www.youtube.com/watch?v=Givr41pIUKI",
-   "statut": "a_faire",
+   "statut": "retire",
    "titre": [
     "EURO 2000",
     "WILTORD ÉGALISE",
@@ -93,14 +327,16 @@
    "hl": 1,
    "citation": "Wiltord qui égalise à la toute dernière seconde",
    "claque": "toute dernière seconde",
-   "post": "0030-25_12_2026-Sport"
+   "post": "0030-25_12_2026-Sport",
+   "rang_origine": 6,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 7,
    "moment": "L’OM remporte la Ligue des champions contre Milan, tête de Basile Boli",
    "date": "26/05/1993",
    "url": "https://www.youtube.com/watch?v=HAWpyS31QFE",
-   "statut": "a_faire",
+   "statut": "retire",
    "titre": [
     "OM 1993",
     "LA TÊTE DE BOLI",
@@ -108,312 +344,139 @@
    ],
    "hl": 1,
    "citation": "Marseille a remporté la Coupe d'Europe",
-   "claque": "Coupe d'Europe"
+   "claque": "Coupe d'Europe",
+   "rang_origine": 7,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 8,
    "moment": "Finale de l’Euro France-Espagne 2-0, coup franc de Platini, premier titre des Bleus",
    "date": "27/06/1984",
    "url": "https://www.youtube.com/watch?v=qXFLXbuFTbc",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 9,
-   "moment": "Cérémonie d’ouverture de Paris 2024, vasque allumée par Teddy Riner et Marie-José Pérec",
-   "date": "26/07/2024",
-   "url": "https://www.youtube.com/watch?v=2rrte3MKa6o",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 8,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 10,
    "moment": "Finale de la Coupe du monde Argentine-France 3-3, triplé de Mbappé, défaite aux tirs au but",
    "date": "18/12/2022",
    "url": "https://www.youtube.com/watch?v=r4apYb2gsys",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 10,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 11,
    "moment": "Finale de l’Euro France-Portugal 0-1, but d’Eder en prolongation",
    "date": "10/07/2016",
    "url": "https://www.youtube.com/watch?v=W3AQRQ2H4XE",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 12,
-   "moment": "Yannick Noah gagne Roland-Garros, dernier titre français en Grand Chelem masculin",
-   "date": "05/06/1983",
-   "url": "https://www.youtube.com/watch?v=4cS-f-nJtnY",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 11,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 13,
    "moment": "Demi-finale de Coupe du monde France-Croatie 2-1, doublé de Thuram",
    "date": "08/07/1998",
    "url": "https://www.youtube.com/watch?v=iF1cZcAqi5M",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 13,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 14,
    "moment": "Demi-finale de Coupe du monde Portugal-France 0-1, penalty de Zidane",
    "date": "05/07/2006",
    "url": "https://www.youtube.com/watch?v=7Yu0lqc9BkA",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 14,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 15,
    "moment": "Demi-finale de Coupe du monde France-Maroc 2-0",
    "date": "14/12/2022",
    "url": "https://www.youtube.com/watch?v=JoH5fvlzSiI",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 15,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 16,
    "moment": "Huitième de finale Espagne-France 1-3, Zidane renaît",
    "date": "27/06/2006",
    "url": "https://www.youtube.com/watch?v=Lr7ZG2ZuKiA",
-   "statut": "a_faire",
+   "statut": "retire",
    "citation": "Vas-y mon petit",
-   "claque": "mon petit"
-  },
-  {
-   "rang": 17,
-   "moment": "Coupe Davis gagnée à Lyon contre les États-Unis, Noah capitaine, « Saga Africa »",
-   "date": "01/12/1991",
-   "url": "https://www.youtube.com/watch?v=Pa4OlPKJp5g",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 18,
-   "moment": "Marie-José Pérec, doublé 200 m / 400 m aux JO d’Atlanta",
-   "date": "29/07 et 01/08/1996",
-   "url": "https://www.youtube.com/watch?v=iEGUjSazDZI",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 19,
-   "moment": "Luc Alphand remporte le gros globe de cristal à Vail",
-   "date": "13/03/1997",
-   "url": "https://www.youtube.com/watch?v=fe9SCrf6BDE",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 20,
-   "moment": "Christine Arron, 10\"73 et record d’Europe du 100 m à Budapest",
-   "date": "19/08/1998",
-   "url": "https://www.youtube.com/watch?v=ArMrPomguKk",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 21,
-   "moment": "Demi-finale Australie-France 24-30, essai de Blanco à la dernière minute",
-   "date": "13/06/1987",
-   "url": "https://www.youtube.com/watch?v=GhZqEayR_-A",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 22,
-   "moment": "Amélie Mauresmo gagne Wimbledon, première Française depuis 1925",
-   "date": "08/07/2006",
-   "url": "https://www.youtube.com/watch?v=WnGrjilVB3k",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 23,
-   "moment": "« L’essai du bout du monde », Nouvelle-Zélande-France à Auckland",
-   "date": "03/07/1994",
-   "url": "https://www.youtube.com/watch?v=22Gaw9mrvcE",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 24,
-   "moment": "Duel Prost-Senna, accrochage de Suzuka et titre de Prost",
-   "date": "22/10/1989",
-   "url": "https://www.youtube.com/watch?v=UMyfuvrQH7g",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 25,
-   "moment": "Pierre Durand et Jappeloup, champions olympiques à Séoul",
-   "date": "1988",
-   "url": "https://www.youtube.com/watch?v=8eO0JvR28dk",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 26,
-   "moment": "Mary Pierce gagne Roland-Garros",
-   "date": "10/06/2000",
-   "url": "https://www.youtube.com/watch?v=qGFQ3hFHduQ",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 27,
-   "moment": "Antoine Dupont et le rugby à 7, premier or français de Paris 2024",
-   "date": "27/07/2024",
-   "url": "https://www.youtube.com/watch?v=HCqEEbALOTE",
-   "statut": "a_faire"
+   "claque": "mon petit",
+   "rang_origine": 16,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 28,
    "moment": "Grève des Bleus à Knysna",
    "date": "20/06/2010",
    "url": "https://www.youtube.com/watch?v=edEHhgZ692Y",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 29,
-   "moment": "Triplé français en BMX race, Daudet, André, Mahieu",
-   "date": "02/08/2024",
-   "url": "https://www.youtube.com/watch?v=zo3kSHFJ60g",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 28,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 30,
    "moment": "Demi-finale de Coupe du monde RFA-France à Séville, agression de Schumacher sur Battiston",
    "date": "08/07/1982",
    "url": "https://www.youtube.com/watch?v=NauZDjZEim4",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 30,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 31,
    "moment": "Quart de finale de Coupe du monde Brésil-France, victoire aux tirs au but",
    "date": "21/06/1986",
    "url": "https://www.youtube.com/watch?v=V0l1hAYdzHg",
-   "statut": "a_faire",
+   "statut": "retire",
    "citation": "Allez mon petit bonhomme",
-   "claque": "mon petit bonhomme"
+   "claque": "mon petit bonhomme",
+   "rang_origine": 31,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 32,
    "moment": "France-Bulgarie 1-2, but de Kostadinov, Bleus privés du Mondial 1994",
    "date": "17/11/1993",
    "url": "https://www.youtube.com/watch?v=sOk6Ne7nAhc",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 33,
-   "moment": "Quart de finale du Mondial de rugby France-Afrique du Sud 28-29",
-   "date": "15/10/2023",
-   "url": "https://www.youtube.com/watch?v=ixz90hgjcxM",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 32,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 34,
    "moment": "Le PSG gagne sa première Ligue des champions, 5-0 contre l’Inter",
    "date": "31/05/2025",
    "url": "https://www.youtube.com/watch?v=4FqiDFAxCB4",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 35,
-   "moment": "Finale du Mondial de handball France-Qatar, record d’audience du handball",
-   "date": "01/02/2015",
-   "url": "https://www.youtube.com/watch?v=oAijuolcaxg",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 36,
-   "moment": "Finale de Coupe Davis gagnée à Malmö, « le jour le plus long » (9 h 13 de tennis)",
-   "date": "1996",
-   "url": "https://www.youtube.com/watch?v=A_GsOw40OEQ",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 37,
-   "moment": "Relais 4 x 100 m nage libre, or à Londres avec Agnel",
-   "date": "29/07/2012",
-   "url": "https://www.youtube.com/watch?v=8AfURTQCqr8",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 34,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 38,
    "moment": "Le PSG conserve la Ligue des champions aux tirs au but contre Arsenal, deuxième étoile",
    "date": "30/05/2026",
    "url": "https://www.youtube.com/watch?v=DfkiyhEF_vY",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 39,
-   "moment": "Les Barjots, premier titre mondial d’un sport collectif français",
-   "date": "21/05/1995",
-   "url": "https://www.youtube.com/watch?v=SoWRn94qTJI",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 40,
-   "moment": "Les handballeuses championnes du monde",
-   "date": "2003",
-   "url": "https://www.youtube.com/watch?v=se7s9jW-Yng",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 41,
-   "moment": "Gilbert Duclos-Lassalle gagne Paris-Roubaix après 13 tentatives",
-   "date": "1992",
-   "url": "https://www.youtube.com/watch?v=lbzj8fHqlMc",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 42,
-   "moment": "Laura Flessel championne olympique à l’épée à Atlanta",
-   "date": "1996",
-   "url": "https://www.youtube.com/watch?v=6bRf59rFHZY",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 43,
-   "moment": "Laure Manaudou championne olympique du 400 m nage libre à Athènes",
-   "date": "14/08/2004",
-   "url": "https://www.youtube.com/watch?v=CrSQh_sICnA",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 44,
-   "moment": "Jean-Pierre Vidal or et Sébastien Amiez argent en slalom, Salt Lake City",
-   "date": "2002",
-   "url": "https://www.youtube.com/watch?v=8jBeN2wVgWc",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 45,
-   "moment": "Les Experts champions olympiques à Londres, pose à la Bolt sur le podium",
-   "date": "12/08/2012",
-   "url": "https://www.youtube.com/watch?v=BIdgsppYEN0",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 46,
-   "moment": "Duel Fignon-Hinault sur le Tour de France",
-   "date": "1984",
-   "url": "https://www.youtube.com/watch?v=Roec2o_lwxs",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 47,
-   "moment": "Isabelle et Paul Duchesnay révolutionnent la danse sur glace",
-   "date": "fin des années 1980",
-   "url": "https://www.youtube.com/watch?v=gnvbrhaxJV0",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 48,
-   "moment": "Tsonga remonte deux sets à Federer en quart de finale de Wimbledon",
-   "date": "29/06/2011",
-   "url": "https://www.youtube.com/watch?v=i9W1FpXNGCc",
-   "statut": "a_faire"
-  },
-  {
-   "rang": 49,
-   "moment": "Demi-finale de Coupe du monde France-Nouvelle-Zélande 43-31",
-   "date": "31/10/1999",
-   "url": "https://www.youtube.com/watch?v=mlBEI9AcSKk",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 38,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   },
   {
    "rang": 50,
    "moment": "La main de Thierry Henry contre l’Irlande, qualification des Bleus pour le Mondial 2010",
    "date": "18/11/2009",
    "url": "https://www.youtube.com/watch?v=lIMVmlIV6Wo",
-   "statut": "a_faire"
+   "statut": "retire",
+   "rang_origine": 50,
+   "raison": "foot retiré (Alix, 26/12/2026)"
   }
  ]
 }

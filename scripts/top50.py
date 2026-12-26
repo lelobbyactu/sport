@@ -139,7 +139,22 @@ def monter(src, m, seqs, out):
             "segments_edit": [["action", round(starts[i], 2), round(s["debut"], 2), 1.0, i] for i, s in enumerate(seqs)]}
 
 
+def source_en_reserve(vid, dossier):
+    """Vidéo mise de côté par sources-top50.yml (artefact « src-<id> », 90 jours). None si absente : on passe par YouTube."""
+    depot = os.environ.get("GITHUB_REPOSITORY")
+    if not (depot and os.environ.get("GH_TOKEN")): return None
+    r = subprocess.run(["gh", "api", f"repos/{depot}/actions/artifacts?name=src-{vid}&per_page=20"], capture_output=True, text=True)
+    try: a = max((x for x in json.loads(r.stdout)["artifacts"] if not x["expired"]), key=lambda x: x["created_at"])
+    except (ValueError, KeyError): return None
+    r = subprocess.run(["gh", "run", "download", str(a["workflow_run"]["id"]), "-R", depot, "-n", a["name"], "-D", dossier], capture_output=True, text=True)
+    f = f"{dossier}/src.mp4"
+    if r.returncode or not os.path.exists(f): print("réserve illisible :", r.stderr.strip()[:200]); return None
+    print("  source prise dans la réserve"); return f
+
+
 def telecharger(url, dossier):
+    f = source_en_reserve(url.split("v=")[-1], dossier)
+    if f: return f
     cmd = ["yt-dlp", "-4", "-q", "--no-warnings", "--no-playlist", "-S", "res:1440,tbr", "-f", "bv*+ba/b", "--merge-output-format", "mp4", "-o", f"{dossier}/src.%(ext)s", url]
     ck = os.environ.get("YT_COOKIES")
     if ck: open(f"{dossier}/cookies.txt", "w").write(ck.strip() + "\n"); cmd[1:1] = ["--cookies", f"{dossier}/cookies.txt"]

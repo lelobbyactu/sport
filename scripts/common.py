@@ -19,6 +19,7 @@ def save(path, data):
     with open(path, "w") as f: json.dump(data, f, ensure_ascii=False, indent=1)
 
 def cfg(): return load(f"{ROOT}/config.json")
+def auto(): return bool(cfg().get("auto", {}).get("actif"))      # le juge Claude valide à la place d'Alix
 def now(): return dt.datetime.now(dt.timezone.utc)
 def iso(t): return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 def parse(s):
