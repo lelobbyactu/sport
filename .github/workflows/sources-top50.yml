@@ -1,0 +1,57 @@
+# Le Lobby SPORT — met de côté les vidéos sources de la série Top 50 (artefacts de 90 jours) et écrit leur fiche. Sans Gemini.
+# Déclenché quand tests/sources-top50.txt change (un identifiant YouTube par ligne), ou à la main (ids séparés par des espaces).
+name: sources-top50
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tests/sources-top50.txt"]
+  workflow_dispatch:
+    inputs:
+      ids: {description: "Identifiants YouTube, séparés par des espaces", required: true}
+permissions: {contents: write, actions: read}
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: {ids: "${{ steps.l.outputs.ids }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tests}
+      - id: l
+        env: {IDS: "${{ inputs.ids }}"}
+        run: |
+          [ -n "$IDS" ] || IDS=$(cat tests/sources-top50.txt)
+          echo "ids=$(python3 -c 'import json,re,sys; print(json.dumps(re.findall(r"[\w-]{11}", sys.argv[1], re.A)))' "$IDS")" >> "$GITHUB_OUTPUT"
+  source:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3        # mêmes cookies pour tous : ne pas affoler YouTube
+      matrix: {id: "${{ fromJSON(needs.liste.outputs.ids) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "scripts\nmemoire\nconfig.json\nstate", sparse-checkout-cone-mode: false}
+      - name: Outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -U "yt-dlp[default]" pillow numpy faster-whisper
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null; echo "$HOME/.deno/bin" >> $GITHUB_PATH
+      - name: Vidéo et fiche
+        env: {YT_COOKIES: "${{ secrets.YT_COOKIES }}", ID: "${{ matrix.id }}"}
+        run: python3 scripts/fiche_source.py "$ID" /tmp/s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "src-${{ matrix.id }}", path: /tmp/s/src.mp4, retention-days: 90, compression-level: 0, overwrite: true}
+      - name: Fiche sur claude/fiches-top50
+        env: {ID: "${{ matrix.id }}", JETON: "${{ github.token }}"}
+        run: |
+          U="https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git"
+          for i in 1 2 3 4 5 6; do
+            rm -rf /tmp/f; mkdir /tmp/f; cd /tmp/f; git init -q
+            git fetch -q --depth 1 "$U" claude/fiches-top50 2>/dev/null && git checkout -q FETCH_HEAD || true
+            git config user.name lobby-sport-bot; git config user.email bot@users.noreply.github.com
+            rm -rf "$ID"; cp -r /tmp/s/fiche "$ID"; git add -A; git commit -qm "fiche $ID" || exit 0
+            git push -q "$U" HEAD:refs/heads/claude/fiches-top50 && exit 0
+            sleep $((RANDOM % 8 + 3))
+          done; exit 1

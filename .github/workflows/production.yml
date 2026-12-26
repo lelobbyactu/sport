@@ -6,7 +6,7 @@ on:
     inputs:
       video: {description: "ID YouTube à monter (facultatif)", required: false, default: ""}
       n: {description: "Nombre de vidéos", required: false, default: "2"}
-permissions: {contents: write}
+permissions: {contents: write, actions: read}
 concurrency: {group: production, cancel-in-progress: false}
 jobs:
   produire:
@@ -27,6 +27,7 @@ jobs:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
           VIDEO: ${{ inputs.video }}
           N: ${{ inputs.n }}
         run: |

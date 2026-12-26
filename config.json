@@ -227,12 +227,16 @@
   "actions_par_video": 2,
   "videos_par_session": 1,
   "note_min_action": 7,
+  "_doc_auto": "Mode auto (demande d'Alix du 26/12/2026, au moins jusqu'au 6 janvier) : le juge Claude valide à la place d'Alix, plus rien à cliquer sur Telegram. actif=false : retour à la validation Telegram. stock_max : vidéos prêtes d'avance au plus.",
+  "auto": {
+    "actif": true,
+    "stock_max": 2
+  },
   "creneaux_paris": [
-    "18:30",
-    "21:30"
+    "20:00"
   ],
-  "creneau_fenetre_min": 50,
-  "max_posts_jour": 2,
+  "creneau_fenetre_min": 110,
+  "max_posts_jour": 1,
   "expiration_h": 30,
   "zernio_accounts": {
     "instagram": "6b24a8cae4702aebac3645f2",

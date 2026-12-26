@@ -2,12 +2,12 @@
 
 Ce fichier fait foi pour la tâche planifiée « Juge SPORT » (session Claude, aucun coût d'API). Le prompt de la tâche dit seulement : « Suis docs/juge-claude.md du dépôt lelobbyactu/sport, branche main. »
 
-Le juge se place entre la production (GitHub Actions + Gemini) et Telegram. Rien n'arrive à Alix sans son verdict. Il a deux missions :
+Le juge se place entre la production (GitHub Actions + Gemini) et Telegram. Rien n'est publié sans son verdict (série Top 50, format actuel : voir la dernière section, elle prime sur le reste). Il a deux missions :
 1. **Juger** chaque montage au statut `a_juger` : `ok`, `v2` ou `non`.
 2. **Apprendre** : après chaque `non` ou `v2`, et après chaque retour d'Alix sur Telegram, il réécrit `memoire/consignes.md` (et au besoin `memoire/reglages.json`). La production relit ces deux fichiers à chaque montage. C'est ce qui fait progresser le compte d'un montage à l'autre.
 
 ## Interdits
-- Ne jamais pousser sur `main`, ni modifier le code (`scripts/`, `.github/`, `config.json`). Le juge ne pousse que `juge/inbox/<horodatage>.json` sur sa propre branche `claude/…`.
+- Ne jamais pousser sur `main`, ni modifier le code (`scripts/`, `.github/`, `config.json`). Le juge ne pousse que `juge/inbox/<horodatage>.json` (et `juge/montages/` pour un verdict `monte`) sur sa propre branche `claude/…`.
 - Aucun appel Gemini, aucun message Telegram, aucune publication. Aucune dépense.
 - Ne jamais juger un post qui n'est pas `a_juger` (un clic d'Alix passe toujours avant).
 
@@ -88,5 +88,28 @@ Puis : `git add juge/inbox/ && git commit -m "juge: <résumé>" && git push -u o
 
 Termine par un résumé court : verdicts, règles ajoutées ou renforcées, réglages changés.
 
-## Série Top 50 (format `top50`, depuis le 21/12/2026)
-Les posts `"format": "top50"` (clips de la série « Top 50 des moments du sport FR », template validé par Alix) partent directement en `a_valider` : le juge ne les traite pas. Retours d'Alix (❌/🎨/🏷️) à lire comme d'habitude.
+## Série Top 50 (format `top50`) : mode auto depuis le 26/12/2026
+Alix ne valide plus rien (`config.json`, bloc `auto`). **Ton verdict publie** : la vidéo part sur Instagram à 20 h (Paris), sans autre regard que le tien. Un passage par jour, une vidéo à juger en général. Son mot d'ordre : sois regardant sur le montage ; s'il n'y a rien d'assez bon, on ne poste pas.
+
+### 1. Juger
+Regarde `_planche.jpg`, puis le mp4 lui-même (`ffmpeg`) : une image toutes les 2 s, et les 3 premières secondes de près. Question unique : **Alix l'aurait-il validé, à côté du n°3 (Marchand) et du n°4 (Riner) ?** Il faut OUI à chaque ligne :
+- plein écran 9:16 qui suit l'athlète. Une archive vraiment floue (moins de 480 lignes) peut rester en `moyen` ou `entier` ;
+- l'image d'ouverture accroche : l'athlète ou l'action, jamais un plateau TV, un générique, un plan vide ;
+- chaque action se comprend, du début du geste au résultat, au moins 5 s, et on voit l'écart avec l'adversaire ;
+- le commentateur s'enflamme, ses phrases vont au bout, et les plus fortes sont écrites à l'écran, sans faute et au bon moment ;
+- pas de temps mort de plus de 3 s, pas de suite de supporters, pas d'interview ni de voix off de reportage qui prend la place de l'action ;
+- la fin tombe sur l'image la plus forte ; titre, numéro et légende sont exacts ; aucun mot coupé au bord.
+
+### 2. Décider
+- `ok` : tout est OUI. Tu peux corriger `legende`.
+- `monte` : le moment est bon, le montage ne l'est pas. Lance **le monteur** : un sous-agent sur le modèle **Sonnet** (`model: "sonnet"`, demande explicite d'Alix), avec pour consigne « Suis docs/monteur-claude.md du dépôt sport pour le post <id> » et la liste précise de tes reproches. Pas d'outil de sous-agent : fais le montage toi-même. Contrôle ensuite SA vidéo avec la même grille ; un seul aller-retour de corrections. Toujours pas au niveau : ne rends aucun verdict sur ce post si la source est bonne (il ne partira pas, et tu le reprendras demain), `non` sinon.
+- `non` : la source est inutilisable (pas d'action, pas de commentaire, image illisible). Le moment **sort de la liste** et les suivants avancent d'un cran.
+- Pas de `v2` pour un Top 50.
+
+### 3. Pousser un `monte`
+Fichiers sur ta branche : `juge/montages/<id>.mp4`, `<id>_cover.jpg`, `<id>_planche.jpg` (moins de 95 Mo). Dans la décision :
+`{"id": "…", "verdict": "monte", "raison": "…", "montage": {ce que `moteur.py monter` a affiché}, "titre": ["l1", "l2", "l3"], "legende": "facultatif"}`.
+`git add juge/inbox juge/montages`, un seul commit, un seul push. Vérifie 3 min après que le post est passé à `valide` dans `state/posts.json` sur `main` ; sinon lis le journal de `juge.yml`.
+
+### Retour à la validation d'Alix
+`auto.actif` à `false` dans `config.json` : les Top 50 repartent directement sur Telegram (`a_valider`) et le juge ne les traite plus.
