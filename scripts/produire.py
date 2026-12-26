@@ -221,6 +221,23 @@ def deposer_source(src, pid):
     print("  source déposée pour le monteur" if not r.returncode else "source non déposée : " + r.stderr.replace(jeton, "***")[-300:])
 
 
+def compter_echec(m):
+    """Mode auto : au 2e montage raté d'un moment, il passe en fin de liste et les suivants avancent d'un cran, pour ne pas bloquer
+    la série. Rien ne bouge si un numéro plus loin est déjà monté : son rang est incrusté dans la vidéo."""
+    plus_loin = any(p.get("top50") and p["top50"]["rang"] > m["rang"] and p["status"] in (*EN_ATTENTE, "valide", "manuel")
+                    for p in C.load(C.POSTS, {"posts": []})["posts"])
+    def f(d):
+        x = next((x for x in d["moments"] if x["url"] == m["url"] and x.get("statut") != "publie"), None)
+        if not x: return
+        x["echecs"] = x.get("echecs", 0) + 1
+        if x["echecs"] < 2 or plus_loin: return
+        for y in d["moments"]:
+            if y["rang"] > x["rang"]: y["rang"] -= 1
+        x["rang"] = len(d["moments"]); x["echecs"] = 0
+        d["moments"].sort(key=lambda y: y["rang"]); print(f"  -> repoussé en fin de liste (n°{x['rang']})")
+    C.transact(f"{C.ROOT}/state/top50.json", f, f"production: Top 50 #{m['rang']} montage raté")
+
+
 def produire_top50(c):
     """Format top50 (config "format": "top50", choix d'Alix du 21/12/2026) : 1 clip de 40 s à 1 min 10 par moment de la série,
     template Top 50 (bandeau, numéro /50, titre qui part en pop à 2,5 s), séquences choisies par Gemini sur la vidéo FR du moment."""
@@ -241,6 +258,7 @@ def produire_top50(c):
             bot.alerter(f"cookies {C.now():%Y-%m-%d}", "⚠️ SPORT : les cookies YouTube ne marchent plus. Réexporte-les depuis youtube.com (compte jetable) et "
                         "remplace le secret YT_COOKIES : https://github.com/lelobbyactu/sport/settings/secrets/actions/YT_COOKIES")
         elif not C.auto(): bot.say(f"⚠️ SPORT Top 50 #{m['rang']} : {err}")     # en auto : repris au passage suivant, alerte au créneau si rien n'est prêt
+        if C.auto(): compter_echec(m)
         raise RuntimeError(" ; ".join(pb))
     planches_compil(src, seqs, out, meta, pid)
     if C.auto(): deposer_source(src, pid)
