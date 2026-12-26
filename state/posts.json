@@ -5441,7 +5441,7 @@
   },
   {
    "id": "0031-26_12_2026-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "PARIS 2024 LA VASQUE S'ENVOLE RINER ET PÉREC",
    "mot": "LA VASQUE S'ENVOLE",
@@ -5605,7 +5605,10 @@
    },
    "decision": "auto",
    "decision_utc": "2026-12-26T13:05:30Z",
-   "v2": true
+   "v2": true,
+   "creneau": "2026-12-26 20:00",
+   "publie_utc": "2026-12-26T19:01:03Z",
+   "zernio_id": "6b300ef0ccc7a72b64aab854"
   }
  ]
 }
