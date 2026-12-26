@@ -69,6 +69,11 @@
    "id": "0022-20_12_2026-Sport",
    "verdict": "non",
    "date": "2026-12-21T03:52:19Z"
+  },
+  {
+   "id": "0031-26_12_2026-Sport",
+   "verdict": "monte",
+   "date": "2026-12-26T13:05:30Z"
   }
  ],
  "inbox_traites": [
@@ -80,7 +85,8 @@
   "20261223-125224.json",
   "20261224-035124.json",
   "20261224-125157.json",
-  "20261225-035109.json"
+  "20261225-035109.json",
+  "20261226-130445.json"
  ],
  "journal": [
   "2026-12-19T11:36:18Z consignes réécrites",
@@ -91,7 +97,8 @@
   "2026-12-23T12:53:38Z consignes réécrites",
   "2026-12-24T03:51:57Z consignes réécrites",
   "2026-12-24T12:52:34Z consignes réécrites",
-  "2026-12-25T03:51:43Z consignes réécrites"
+  "2026-12-25T03:51:43Z consignes réécrites",
+  "2026-12-26T13:05:30Z consignes réécrites"
  ],
  "rejets_auto": [
   {
