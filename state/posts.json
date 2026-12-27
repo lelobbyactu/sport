@@ -5612,11 +5612,11 @@
   },
   {
    "id": "0032-27_12_2026-Sport",
-   "status": "a_juger",
+   "status": "valide",
    "format": "top50",
    "titre": "ROLAND-GARROS 1983 NOAH LE DERNIER FRANÇAIS TITRÉ",
    "mot": "NOAH",
-   "legende": "N°7/50 des moments marquants du sport français : Yannick Noah gagne Roland-Garros, dernier titre français en Grand Chelem masculin (05/06/1983). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "legende": "N°7/50 des moments marquants du sport français : Yannick Noah gagne Roland-Garros, dernier titre français en Grand Chelem en simple messieurs (05/06/1983). C'est quoi ton moment préféré ?\n\n#sportfrancais #yannicknoah #rolandgarros #tennis #histoiredusport",
    "action": {
     "type": "top50",
     "joueur": "",
@@ -5972,30 +5972,38 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 57.77,
-    "nb_actions": 3,
+    "duree": 62.5,
+    "nb_actions": 4,
     "drops": [],
+    "monteur": "claude",
     "segments_edit": [
      [
       "action",
       0.0,
-      53.5,
+      187.72,
       1.0,
       0
      ],
      [
       "action",
-      14.58,
-      201.0,
+      50.09,
+      237.8,
       1.0,
       1
      ],
      [
       "action",
-      30.43,
-      221.0,
+      53.74,
+      55.35,
       1.0,
       2
+     ],
+     [
+      "action",
+      58.83,
+      60.45,
+      1.0,
+      3
      ]
     ]
    },
@@ -6009,7 +6017,16 @@
     "rang": 7
    },
    "cree_utc": "2026-12-27T03:08:45Z",
-   "expires_utc": "2026-12-30T21:08:45Z"
+   "expires_utc": "2026-12-30T21:08:45Z",
+   "juge": {
+    "verdict": "monte",
+    "raison": "Bon moment, mauvais montage : ouverture sur la présentatrice puis Noah de dos, coupe avant la balle de match, image en petit, une seule phrase. Refait en 4:5 dans l'ordre de l'histoire.",
+    "date": "2026-12-27T08:12:14Z",
+    "decision": "20261227-081126.json"
+   },
+   "decision": "auto",
+   "decision_utc": "2026-12-27T08:12:14Z",
+   "v2": true
   }
  ]
 }
