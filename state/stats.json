@@ -1,5 +1,5 @@
 {
- "maj_utc": "2026-12-27T11:05:28Z",
+ "maj_utc": "2026-12-27T17:11:02Z",
  "posts": [
   {
    "post": "0031-26_12_2026-Sport",
@@ -17,7 +17,7 @@
    "reelsSkipRate": 62.4,
    "completionRate": 0,
    "videoDurationSeconds": 53,
-   "lastUpdated": "2026-12-27T09:05:54Z",
+   "lastUpdated": "2026-12-27T15:06:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -39,7 +39,7 @@
    "reelsSkipRate": 100,
    "completionRate": 0,
    "videoDurationSeconds": 56,
-   "lastUpdated": "2026-12-27T09:05:54Z",
+   "lastUpdated": "2026-12-27T15:06:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -60,7 +60,7 @@
    "igReelsAvgWatchTime": 9854,
    "reelsSkipRate": 58,
    "completionRate": 0,
-   "lastUpdated": "2026-12-27T09:05:54Z",
+   "lastUpdated": "2026-12-27T15:06:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -81,7 +81,7 @@
    "igReelsAvgWatchTime": 13766,
    "reelsSkipRate": 59.1,
    "completionRate": 0,
-   "lastUpdated": "2026-12-27T09:05:54Z",
+   "lastUpdated": "2026-12-27T15:06:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -103,7 +103,7 @@
    "reelsSkipRate": 33.3,
    "completionRate": 0,
    "videoDurationSeconds": 58,
-   "lastUpdated": "2026-12-27T09:05:54Z",
+   "lastUpdated": "2026-12-27T15:06:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -125,7 +125,7 @@
    "reelsSkipRate": 40,
    "completionRate": 0,
    "videoDurationSeconds": 64,
-   "lastUpdated": "2026-12-27T09:05:54Z",
+   "lastUpdated": "2026-12-27T15:06:53Z",
    "retentionCurve": {},
    "impressionSources": {},
    "audienceCountries": {},
@@ -168,6 +168,10 @@
    },
    {
     "date": "2026-12-26",
+    "followers": 6
+   },
+   {
+    "date": "2026-12-27",
     "followers": 6
    }
   ]
