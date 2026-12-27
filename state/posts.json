@@ -5612,7 +5612,7 @@
   },
   {
    "id": "0032-27_12_2026-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "ROLAND-GARROS 1983 NOAH LE DERNIER FRANÇAIS TITRÉ",
    "mot": "NOAH",
@@ -6026,7 +6026,10 @@
    },
    "decision": "auto",
    "decision_utc": "2026-12-27T08:12:14Z",
-   "v2": true
+   "v2": true,
+   "creneau": "2026-12-27 20:00",
+   "publie_utc": "2026-12-27T19:01:03Z",
+   "zernio_id": "6b31606f5b3fd00a7fb26333"
   }
  ]
 }
