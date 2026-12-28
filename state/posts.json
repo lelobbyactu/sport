@@ -6033,7 +6033,7 @@
   },
   {
    "id": "0033-28_12_2026-Sport",
-   "status": "a_juger",
+   "status": "valide",
    "format": "top50",
    "titre": "COUPE DAVIS 1991 NOAH ET FORGET 59 ANS D'ATTENTE",
    "mot": "NOAH ET FORGET",
@@ -6399,37 +6399,59 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 60.68,
-    "nb_actions": 4,
+    "duree": 60.3,
+    "nb_actions": 7,
     "drops": [],
+    "monteur": "claude",
     "segments_edit": [
      [
       "action",
       0.0,
-      25.0,
+      27.8,
       1.0,
       0
      ],
      [
       "action",
-      14.18,
-      66.0,
+      15.41,
+      43.2,
       1.0,
       1
      ],
      [
       "action",
-      31.63,
-      99.0,
+      21.18,
+      75.16,
       1.0,
       2
      ],
      [
       "action",
-      47.08,
-      133.0,
+      29.11,
+      97.5,
       1.0,
       3
+     ],
+     [
+      "action",
+      40.36,
+      133.6,
+      1.0,
+      4
+     ],
+     [
+      "action",
+      53.29,
+      150.44,
+      1.0,
+      5
+     ],
+     [
+      "action",
+      56.54,
+      156.28,
+      1.0,
+      6
      ]
     ]
    },
@@ -6443,7 +6465,16 @@
     "rang": 8
    },
    "cree_utc": "2026-12-28T03:08:23Z",
-   "expires_utc": "2026-12-31T21:08:23Z"
+   "expires_utc": "2026-12-31T21:08:23Z",
+   "juge": {
+    "verdict": "monte",
+    "raison": "Moment fort, mais montage refusé : présentateur TV en ouverture, image minuscule, action coupée avant l'étreinte Noah-Forget, une seule phrase à l'écran. Refait en 4:5 avec l'action entière et le discours de Noah.",
+    "date": "2026-12-28T08:09:19Z",
+    "decision": "20261228-080834.json"
+   },
+   "decision": "auto",
+   "decision_utc": "2026-12-28T08:09:19Z",
+   "v2": true
   }
  ]
 }
