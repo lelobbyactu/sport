@@ -1,0 +1,414 @@
+{
+ "id": "0033-28_12_2026-Sport",
+ "status": "a_juger",
+ "format": "top50",
+ "titre": "COUPE DAVIS 1991 NOAH ET FORGET 59 ANS D'ATTENTE",
+ "mot": "NOAH ET FORGET",
+ "legende": "N°8/50 des moments marquants du sport français : Coupe Davis gagnée à Lyon contre les États-Unis, Noah capitaine, « Saga Africa » (01/12/1991). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+ "action": {
+  "type": "top50",
+  "joueur": "",
+  "note": 10,
+  "fr": true,
+  "impact": 32.0
+ },
+ "actions": [
+  {
+   "debut": 25.0,
+   "fin": 38.5,
+   "impact": 32.0,
+   "note": 9.5,
+   "cadre": "serre",
+   "description": "Yannick Noah bondit de joie sur le banc puis saute par-dessus le filet sur la balle de match.",
+   "zone": [
+    [
+     "00:27.5",
+     0.2,
+     0.7
+    ],
+    [
+     "00:28.5",
+     0.2,
+     0.7
+    ],
+    [
+     "00:29.5",
+     0.2,
+     0.7
+    ],
+    [
+     "00:31.0",
+     0.25,
+     0.65
+    ],
+    [
+     "00:32.0",
+     0.25,
+     0.65
+    ],
+    [
+     "00:33.0",
+     0.25,
+     0.65
+    ],
+    [
+     "00:34.0",
+     0.3,
+     0.75
+    ],
+    [
+     "00:35.0",
+     0.3,
+     0.75
+    ],
+    [
+     "00:36.0",
+     0.3,
+     0.75
+    ],
+    [
+     "00:37.0",
+     0.2,
+     0.7
+    ],
+    [
+     "00:38.5",
+     0.2,
+     0.7
+    ]
+   ],
+   "fin_coupe": 39.3,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 360,
+    "raison": "C : trop agrandi (x5.3) ; B : trop agrandi (x3.8)"
+   }
+  },
+  {
+   "debut": 66.0,
+   "fin": 82.5,
+   "impact": 78.0,
+   "note": 9.0,
+   "cadre": "serre",
+   "description": "Tour d'honneur des joueurs avec le drapeau français puis chenille sur la musique de Saga Africa.",
+   "zone": [
+    [
+     "01:06.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:07.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:08.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:09.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:10.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:11.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:12.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:13.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:14.0",
+     0.1,
+     0.9
+    ],
+    [
+     "01:15.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:16.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:17.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:18.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:19.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:20.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:21.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:22.5",
+     0.2,
+     0.8
+    ]
+   ],
+   "fin_coupe": 83.6,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 360,
+    "raison": "C : trop agrandi (x5.3) ; B : trop agrandi (x3.8)"
+   }
+  },
+  {
+   "debut": 99.0,
+   "fin": 114.0,
+   "impact": 104.0,
+   "note": 10.0,
+   "cadre": "serre",
+   "description": "L'équipe de France soulève la Coupe Davis sous les acclamations du public lyonnais.",
+   "zone": [
+    [
+     "01:39.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:40.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:41.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:42.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:43.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:44.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:45.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:46.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:47.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:48.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:49.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:50.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:51.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:52.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:53.0",
+     0.2,
+     0.8
+    ],
+    [
+     "01:54.0",
+     0.2,
+     0.8
+    ]
+   ],
+   "fin_coupe": 114.6,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 287,
+    "raison": "C : trop agrandi (x6.7) ; B : trop agrandi (x4.7)"
+   }
+  },
+  {
+   "debut": 133.0,
+   "fin": 145.0,
+   "impact": 143.0,
+   "note": 9.5,
+   "cadre": "serre",
+   "description": "Yannick Noah lit la lettre poignante du fils d'Henri Leconte qui craque de nouveau devant les caméras.",
+   "zone": [
+    [
+     "02:13.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:14.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:15.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:16.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:17.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:18.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:19.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:20.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:21.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:22.0",
+     0.25,
+     0.75
+    ],
+    [
+     "02:23.0",
+     0.2,
+     0.8
+    ],
+    [
+     "02:24.0",
+     0.2,
+     0.8
+    ],
+    [
+     "02:25.0",
+     0.2,
+     0.8
+    ]
+   ],
+   "fin_coupe": 146.6,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 276,
+    "raison": "C : trop agrandi (x7.0) ; B : trop agrandi (x4.9)"
+   }
+  }
+ ],
+ "accroche": null,
+ "montage": {
+  "format": "top50",
+  "duree": 60.68,
+  "nb_actions": 4,
+  "drops": [],
+  "segments_edit": [
+   [
+    "action",
+    0.0,
+    25.0,
+    1.0,
+    0
+   ],
+   [
+    "action",
+    14.18,
+    66.0,
+    1.0,
+    1
+   ],
+   [
+    "action",
+    31.63,
+    99.0,
+    1.0,
+    2
+   ],
+   [
+    "action",
+    47.08,
+    133.0,
+    1.0,
+    3
+   ]
+  ]
+ },
+ "source": {
+  "id": "Pa4OlPKJp5g",
+  "titre": "Coupe Davis gagnée à Lyon contre les États-Unis, Noah capitaine, « Saga Africa »",
+  "url": "https://www.youtube.com/watch?v=Pa4OlPKJp5g",
+  "chaine": "top50"
+ },
+ "top50": {
+  "rang": 8
+ },
+ "cree_utc": "2026-12-28T03:08:23Z",
+ "expires_utc": "2026-12-31T21:08:23Z"
+}
