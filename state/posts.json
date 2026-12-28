@@ -6033,7 +6033,7 @@
   },
   {
    "id": "0033-28_12_2026-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "COUPE DAVIS 1991 NOAH ET FORGET 59 ANS D'ATTENTE",
    "mot": "NOAH ET FORGET",
@@ -6474,7 +6474,10 @@
    },
    "decision": "auto",
    "decision_utc": "2026-12-28T08:09:19Z",
-   "v2": true
+   "v2": true,
+   "creneau": "2026-12-28 20:00",
+   "publie_utc": "2026-12-28T19:00:58Z",
+   "zernio_id": "6b32b1eaec65e4a2588b067a"
   }
  ]
 }
