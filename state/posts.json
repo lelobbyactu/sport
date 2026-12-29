@@ -6481,7 +6481,7 @@
   },
   {
    "id": "0034-29_12_2026-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "ATLANTA 1996 PÉREC LE DOUBLÉ 200 ET 400 M",
    "mot": "PÉREC",
@@ -6867,7 +6867,10 @@
    },
    "decision": "auto",
    "decision_utc": "2026-12-29T08:15:59Z",
-   "v2": true
+   "v2": true,
+   "creneau": "2026-12-29 20:00",
+   "publie_utc": "2026-12-29T19:01:20Z",
+   "zernio_id": "6b3403813d83ad7114295e65"
   }
  ]
 }
