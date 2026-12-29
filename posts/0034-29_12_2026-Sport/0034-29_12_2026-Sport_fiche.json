@@ -1,0 +1,366 @@
+{
+ "id": "0034-29_12_2026-Sport",
+ "status": "a_juger",
+ "format": "top50",
+ "titre": "ATLANTA 1996 PÉREC LE DOUBLÉ 200 ET 400 M",
+ "mot": "PÉREC",
+ "legende": "N°9/50 des moments marquants du sport français : Marie-José Pérec, doublé 200 m / 400 m aux JO d’Atlanta (29/07 et 01/08/1996). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+ "action": {
+  "type": "top50",
+  "joueur": "",
+  "note": 10,
+  "fr": true,
+  "impact": 25.5
+ },
+ "actions": [
+  {
+   "debut": 11.0,
+   "fin": 31.5,
+   "impact": 25.5,
+   "note": 10,
+   "cadre": "serre",
+   "description": "Marie-José Pérec comble son retard sur Merlene Ottey dans la dernière ligne droite pour remporter la médaille d'or du 200 m.",
+   "zone": [
+    [
+     "00:13.5",
+     0.4,
+     0.65
+    ],
+    [
+     "00:14.5",
+     0.4,
+     0.65
+    ],
+    [
+     "00:15.5",
+     0.38,
+     0.63
+    ],
+    [
+     "00:16.5",
+     0.35,
+     0.6
+    ],
+    [
+     "00:17.5",
+     0.35,
+     0.6
+    ],
+    [
+     "00:18.5",
+     0.34,
+     0.59
+    ],
+    [
+     "00:19.5",
+     0.33,
+     0.58
+    ],
+    [
+     "00:20.5",
+     0.32,
+     0.57
+    ],
+    [
+     "00:21.5",
+     0.3,
+     0.55
+    ],
+    [
+     "00:22.5",
+     0.3,
+     0.55
+    ],
+    [
+     "00:23.5",
+     0.3,
+     0.55
+    ],
+    [
+     "00:24.5",
+     0.32,
+     0.57
+    ],
+    [
+     "00:25.5",
+     0.35,
+     0.6
+    ],
+    [
+     "00:26.0",
+     0.42,
+     0.68
+    ],
+    [
+     "00:27.0",
+     0.45,
+     0.7
+    ],
+    [
+     "00:28.0",
+     0.48,
+     0.73
+    ],
+    [
+     "00:29.0",
+     0.5,
+     0.75
+    ],
+    [
+     "00:30.0",
+     0.48,
+     0.73
+    ],
+    [
+     "00:31.0",
+     0.45,
+     0.7
+    ],
+    [
+     "00:31.5",
+     0.45,
+     0.7
+    ]
+   ],
+   "fin_coupe": 34.5,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 425,
+    "raison": "C : trop agrandi (x4.5) ; B : trop agrandi (x3.2)"
+   }
+  },
+  {
+   "debut": 64.5,
+   "fin": 74.0,
+   "impact": 71.5,
+   "note": 9,
+   "cadre": "serre",
+   "description": "Le commentateur s'enflamme pour saluer l'exploit historique de Marie-José Pérec qui vient de réussir l'impossible.",
+   "zone": [
+    [
+     "01:04.5",
+     0.4,
+     0.65
+    ],
+    [
+     "01:05.5",
+     0.38,
+     0.63
+    ],
+    [
+     "01:06.5",
+     0.38,
+     0.63
+    ],
+    [
+     "01:07.5",
+     0.36,
+     0.61
+    ],
+    [
+     "01:08.5",
+     0.38,
+     0.63
+    ],
+    [
+     "01:09.5",
+     0.4,
+     0.65
+    ],
+    [
+     "01:10.5",
+     0.42,
+     0.67
+    ],
+    [
+     "01:11.5",
+     0.4,
+     0.65
+    ],
+    [
+     "01:12.5",
+     0.38,
+     0.63
+    ],
+    [
+     "01:13.5",
+     0.35,
+     0.6
+    ],
+    [
+     "01:14.0",
+     0.35,
+     0.6
+    ]
+   ],
+   "fin_coupe": 76.1,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 398,
+    "raison": "C : trop agrandi (x4.8) ; B : trop agrandi (x3.4)"
+   }
+  },
+  {
+   "debut": 259.5,
+   "fin": 279.0,
+   "impact": 274.5,
+   "note": 9,
+   "cadre": "serre",
+   "description": "Marie-José Pérec célèbre son doublé olympique historique 200 m / 400 m avec le drapeau tricolore.",
+   "zone": [
+    [
+     "04:19.5",
+     0.4,
+     0.68
+    ],
+    [
+     "04:20.5",
+     0.4,
+     0.68
+    ],
+    [
+     "04:21.5",
+     0.42,
+     0.7
+    ],
+    [
+     "04:22.5",
+     0.43,
+     0.71
+    ],
+    [
+     "04:23.5",
+     0.45,
+     0.72
+    ],
+    [
+     "04:24.5",
+     0.45,
+     0.72
+    ],
+    [
+     "04:25.5",
+     0.43,
+     0.7
+    ],
+    [
+     "04:26.5",
+     0.4,
+     0.68
+    ],
+    [
+     "04:27.5",
+     0.38,
+     0.65
+    ],
+    [
+     "04:28.5",
+     0.36,
+     0.63
+    ],
+    [
+     "04:29.5",
+     0.35,
+     0.62
+    ],
+    [
+     "04:30.0",
+     0.4,
+     0.68
+    ],
+    [
+     "04:31.0",
+     0.38,
+     0.65
+    ],
+    [
+     "04:32.0",
+     0.4,
+     0.66
+    ],
+    [
+     "04:33.0",
+     0.4,
+     0.65
+    ],
+    [
+     "04:34.0",
+     0.38,
+     0.63
+    ],
+    [
+     "04:35.0",
+     0.38,
+     0.63
+    ],
+    [
+     "04:36.0",
+     0.38,
+     0.63
+    ],
+    [
+     "04:37.0",
+     0.4,
+     0.65
+    ],
+    [
+     "04:38.0",
+     0.42,
+     0.67
+    ],
+    [
+     "04:39.0",
+     0.42,
+     0.67
+    ]
+   ],
+   "fin_coupe": 282.0,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 378,
+    "raison": "C : trop agrandi (x5.1) ; B : trop agrandi (x3.6)"
+   }
+  }
+ ],
+ "accroche": null,
+ "montage": {
+  "format": "top50",
+  "duree": 57.4,
+  "nb_actions": 3,
+  "drops": [],
+  "segments_edit": [
+   [
+    "action",
+    0.0,
+    11.0,
+    1.0,
+    0
+   ],
+   [
+    "action",
+    23.38,
+    64.5,
+    1.0,
+    1
+   ],
+   [
+    "action",
+    34.87,
+    259.5,
+    1.0,
+    2
+   ]
+  ]
+ },
+ "source": {
+  "id": "iEGUjSazDZI",
+  "titre": "Marie-José Pérec, doublé 200 m / 400 m aux JO d’Atlanta",
+  "url": "https://www.youtube.com/watch?v=iEGUjSazDZI",
+  "chaine": "top50"
+ },
+ "top50": {
+  "rang": 9
+ },
+ "cree_utc": "2026-12-29T03:16:21Z",
+ "expires_utc": "2027-01-01T21:16:21Z"
+}
