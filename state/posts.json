@@ -6481,7 +6481,7 @@
   },
   {
    "id": "0034-29_12_2026-Sport",
-   "status": "a_juger",
+   "status": "valide",
    "format": "top50",
    "titre": "ATLANTA 1996 PÉREC LE DOUBLÉ 200 ET 400 M",
    "mot": "PÉREC",
@@ -6806,30 +6806,45 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 57.4,
-    "nb_actions": 3,
+    "duree": 63.5,
+    "nb_actions": 5,
     "drops": [],
+    "monteur": "claude",
     "segments_edit": [
      [
       "action",
       0.0,
-      11.0,
+      128.75,
       1.0,
       0
      ],
      [
       "action",
-      23.38,
-      64.5,
+      10.21,
+      138.95,
       1.0,
       1
      ],
      [
       "action",
-      34.87,
-      259.5,
+      16.3,
+      12.0,
       1.0,
       2
+     ],
+     [
+      "action",
+      35.11,
+      260.8,
+      1.0,
+      3
+     ],
+     [
+      "action",
+      46.36,
+      272.05,
+      1.0,
+      4
      ]
     ]
    },
@@ -6843,7 +6858,16 @@
     "rang": 9
    },
    "cree_utc": "2026-12-29T03:16:21Z",
-   "expires_utc": "2027-01-01T21:16:21Z"
+   "expires_utc": "2027-01-01T21:16:21Z",
+   "juge": {
+    "verdict": "monte",
+    "raison": "Moment fort, mais montage refusé : image minuscule, ouverture sur un plan large, une seule phrase à l'écran. Refait : visage de Pérec en plein effort, duel avec Ottey, 200 m avec le commentaire, joie en gros plan.",
+    "date": "2026-12-29T08:15:59Z",
+    "decision": "20261229-081441.json"
+   },
+   "decision": "auto",
+   "decision_utc": "2026-12-29T08:15:59Z",
+   "v2": true
   }
  ]
 }
