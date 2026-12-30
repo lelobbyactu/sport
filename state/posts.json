@@ -6874,7 +6874,7 @@
   },
   {
    "id": "0035-30_12_2026-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "BUDAPEST 1998 CHRISTINE ARRON RECORD D'EUROPE",
    "mot": "CHRISTINE ARRON",
@@ -7270,7 +7270,10 @@
    },
    "decision": "auto",
    "decision_utc": "2026-12-30T08:15:51Z",
-   "v2": true
+   "v2": true,
+   "creneau": "2026-12-30 20:00",
+   "publie_utc": "2026-12-30T19:01:18Z",
+   "zernio_id": "6b3554feb4e25c75cd2cc314"
   }
  ]
 }
