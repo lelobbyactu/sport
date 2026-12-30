@@ -1,0 +1,376 @@
+{
+ "id": "0035-30_12_2026-Sport",
+ "status": "a_juger",
+ "format": "top50",
+ "titre": "BUDAPEST 1998 CHRISTINE ARRON RECORD D'EUROPE",
+ "mot": "CHRISTINE ARRON",
+ "legende": "N°10/50 des moments marquants du sport français : Christine Arron, 10\"73 et record d’Europe du 100 m à Budapest (19/08/1998). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+ "action": {
+  "type": "top50",
+  "joueur": "",
+  "note": 10,
+  "fr": true,
+  "impact": 145.0
+ },
+ "actions": [
+  {
+   "debut": 138.5,
+   "fin": 151.0,
+   "impact": 145.0,
+   "note": 8.5,
+   "cadre": "serre",
+   "description": "Gros plan sur Christine Arron dans ses starting-blocks, le regard focalisé et déterminé avant la finale.",
+   "zone": [
+    [
+     "02:21.0",
+     0.35,
+     0.72
+    ],
+    [
+     "02:22.0",
+     0.35,
+     0.72
+    ],
+    [
+     "02:23.0",
+     0.36,
+     0.73
+    ],
+    [
+     "02:24.0",
+     0.36,
+     0.73
+    ],
+    [
+     "02:25.0",
+     0.36,
+     0.73
+    ],
+    [
+     "02:26.0",
+     0.37,
+     0.74
+    ],
+    [
+     "02:27.0",
+     0.37,
+     0.74
+    ],
+    [
+     "02:28.0",
+     0.37,
+     0.74
+    ],
+    [
+     "02:29.0",
+     0.37,
+     0.74
+    ],
+    [
+     "02:30.0",
+     0.37,
+     0.74
+    ],
+    [
+     "02:31.0",
+     0.37,
+     0.74
+    ]
+   ],
+   "fin_coupe": 151.5,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 203,
+    "raison": "C : trop agrandi (x9.5) ; B : trop agrandi (x6.7)"
+   }
+  },
+  {
+   "debut": 156.5,
+   "fin": 177.0,
+   "impact": 168.5,
+   "note": 10.0,
+   "cadre": "large",
+   "description": "Christine Arron réalise une fin de course stratosphérique pour remporter l'or et pulvériser le record d'Europe du 100 m.",
+   "zone": [
+    [
+     "02:36.5",
+     0.45,
+     0.65
+    ],
+    [
+     "02:37.0",
+     0.45,
+     0.65
+    ],
+    [
+     "02:38.0",
+     0.45,
+     0.65
+    ],
+    [
+     "02:39.0",
+     0.35,
+     0.6
+    ],
+    [
+     "02:40.0",
+     0.35,
+     0.6
+    ],
+    [
+     "02:41.0",
+     0.38,
+     0.62
+    ],
+    [
+     "02:42.0",
+     0.4,
+     0.65
+    ],
+    [
+     "02:43.0",
+     0.42,
+     0.68
+    ],
+    [
+     "02:44.0",
+     0.44,
+     0.7
+    ],
+    [
+     "02:45.0",
+     0.45,
+     0.72
+    ],
+    [
+     "02:46.0",
+     0.48,
+     0.75
+    ],
+    [
+     "02:47.0",
+     0.52,
+     0.78
+    ],
+    [
+     "02:48.0",
+     0.55,
+     0.82
+    ],
+    [
+     "02:49.0",
+     0.58,
+     0.85
+    ],
+    [
+     "02:50.0",
+     0.28,
+     0.55
+    ],
+    [
+     "02:51.0",
+     0.32,
+     0.58
+    ],
+    [
+     "02:52.0",
+     0.35,
+     0.6
+    ],
+    [
+     "02:53.0",
+     0.38,
+     0.62
+    ],
+    [
+     "02:54.0",
+     0.4,
+     0.65
+    ],
+    [
+     "02:55.0",
+     0.42,
+     0.68
+    ],
+    [
+     "02:56.0",
+     0.45,
+     0.72
+    ],
+    [
+     "02:57.0",
+     0.45,
+     0.72
+    ]
+   ],
+   "fin_coupe": 179.0,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 249,
+    "raison": "C : trop agrandi (x7.7) ; B : trop agrandi (x5.4)"
+   }
+  },
+  {
+   "debut": 353.0,
+   "fin": 373.0,
+   "impact": 366.0,
+   "note": 9.0,
+   "cadre": "serre",
+   "description": "Christine Arron monte sur la plus haute marche du podium et reçoit sa médaille d'or des mains de Merlene Ottey.",
+   "zone": [
+    [
+     "05:53.0",
+     0.35,
+     0.65
+    ],
+    [
+     "05:54.0",
+     0.38,
+     0.65
+    ],
+    [
+     "05:55.0",
+     0.38,
+     0.65
+    ],
+    [
+     "05:56.0",
+     0.35,
+     0.65
+    ],
+    [
+     "05:57.0",
+     0.35,
+     0.65
+    ],
+    [
+     "05:58.0",
+     0.32,
+     0.68
+    ],
+    [
+     "05:59.0",
+     0.32,
+     0.68
+    ],
+    [
+     "06:00.0",
+     0.32,
+     0.68
+    ],
+    [
+     "06:01.0",
+     0.35,
+     0.65
+    ],
+    [
+     "06:02.0",
+     0.35,
+     0.65
+    ],
+    [
+     "06:03.0",
+     0.3,
+     0.7
+    ],
+    [
+     "06:04.0",
+     0.3,
+     0.7
+    ],
+    [
+     "06:05.0",
+     0.3,
+     0.7
+    ],
+    [
+     "06:06.0",
+     0.3,
+     0.7
+    ],
+    [
+     "06:07.0",
+     0.32,
+     0.68
+    ],
+    [
+     "06:08.0",
+     0.32,
+     0.68
+    ],
+    [
+     "06:09.0",
+     0.35,
+     0.65
+    ],
+    [
+     "06:10.0",
+     0.3,
+     0.7
+    ],
+    [
+     "06:11.0",
+     0.25,
+     0.75
+    ],
+    [
+     "06:12.0",
+     0.25,
+     0.75
+    ],
+    [
+     "06:13.0",
+     0.35,
+     0.65
+    ]
+   ],
+   "fin_coupe": 375.9,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 250,
+    "raison": "C : trop agrandi (x7.7) ; B : trop agrandi (x5.4)"
+   }
+  }
+ ],
+ "accroche": null,
+ "montage": {
+  "format": "top50",
+  "duree": 58.2,
+  "nb_actions": 3,
+  "drops": [],
+  "segments_edit": [
+   [
+    "action",
+    0.0,
+    138.5,
+    1.0,
+    0
+   ],
+   [
+    "action",
+    12.88,
+    156.5,
+    1.0,
+    1
+   ],
+   [
+    "action",
+    35.27,
+    353.0,
+    1.0,
+    2
+   ]
+  ]
+ },
+ "source": {
+  "id": "ArMrPomguKk",
+  "titre": "Christine Arron, 10\"73 et record d’Europe du 100 m à Budapest",
+  "url": "https://www.youtube.com/watch?v=ArMrPomguKk",
+  "chaine": "top50"
+ },
+ "top50": {
+  "rang": 10
+ },
+ "cree_utc": "2026-12-30T03:07:23Z",
+ "expires_utc": "2027-01-02T21:07:23Z"
+}
