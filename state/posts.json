@@ -6874,7 +6874,7 @@
   },
   {
    "id": "0035-30_12_2026-Sport",
-   "status": "a_juger",
+   "status": "valide",
    "format": "top50",
    "titre": "BUDAPEST 1998 CHRISTINE ARRON RECORD D'EUROPE",
    "mot": "CHRISTINE ARRON",
@@ -7209,30 +7209,45 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 58.2,
-    "nb_actions": 3,
+    "duree": 63.1,
+    "nb_actions": 5,
     "drops": [],
+    "monteur": "claude",
     "segments_edit": [
      [
       "action",
       0.0,
-      138.5,
+      141.2,
       1.0,
       0
      ],
      [
       "action",
-      12.88,
-      156.5,
+      6.25,
+      157.2,
       1.0,
       1
      ],
      [
       "action",
-      35.27,
-      353.0,
+      26.3,
+      213.4,
       1.0,
       2
+     ],
+     [
+      "action",
+      50.23,
+      501.9,
+      1.0,
+      3
+     ],
+     [
+      "action",
+      55.2,
+      506.85,
+      1.0,
+      4
      ]
     ]
    },
@@ -7246,7 +7261,16 @@
     "rang": 10
    },
    "cree_utc": "2026-12-30T03:07:23Z",
-   "expires_utc": "2027-01-02T21:07:23Z"
+   "expires_utc": "2027-01-02T21:07:23Z",
+   "juge": {
+    "verdict": "monte",
+    "raison": "Ouverture sur une autre athlète, 13 s de visage immobile, action en petit, têtes coupées au podium, une seule phrase. Remonté : visage, 100 m en direct, ralenti de face, sourire.",
+    "date": "2026-12-30T08:15:51Z",
+    "decision": "20261230-081422.json"
+   },
+   "decision": "auto",
+   "decision_utc": "2026-12-30T08:15:51Z",
+   "v2": true
   }
  ]
 }
