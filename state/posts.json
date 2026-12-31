@@ -7277,11 +7277,11 @@
   },
   {
    "id": "0036-31_12_2026-Sport",
-   "status": "a_juger",
+   "status": "valide",
    "format": "top50",
    "titre": "MONDIAL 1987 L'ESSAI DE BLANCO À LA DERNIÈRE MINUTE",
    "mot": "L'ESSAI DE BLANCO",
-   "legende": "N°11/50 des moments marquants du sport français : Demi-finale Australie-France 24-30, essai de Blanco à la dernière minute (13/06/1987). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "legende": "N°11/50 des moments marquants du sport français : l'essai de Serge Blanco à la dernière minute, en demi-finale de la Coupe du Monde 1987. L'Australie est battue 30-24 chez elle, les Bleus sont en finale (13/06/1987). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #rugby #emotion #legendes",
    "action": {
     "type": "top50",
     "joueur": "",
@@ -7441,23 +7441,45 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 58.92,
-    "nb_actions": 2,
+    "duree": 50.4,
+    "nb_actions": 5,
     "drops": [],
+    "monteur": "claude",
     "segments_edit": [
      [
       "action",
       0.0,
-      44.0,
+      119.2,
       1.0,
       0
      ],
      [
       "action",
-      37.38,
-      234.0,
+      6.05,
+      43.8,
       1.0,
       1
+     ],
+     [
+      "action",
+      29.26,
+      67.0,
+      1.0,
+      2
+     ],
+     [
+      "action",
+      41.03,
+      235.2,
+      1.0,
+      3
+     ],
+     [
+      "action",
+      47.12,
+      245.95,
+      1.0,
+      4
      ]
     ]
    },
@@ -7471,7 +7493,16 @@
     "rang": 11
    },
    "cree_utc": "2026-12-31T07:07:22Z",
-   "expires_utc": "2027-01-04T01:07:22Z"
+   "expires_utc": "2027-01-04T01:07:22Z",
+   "juge": {
+    "verdict": "monte",
+    "raison": "Moment fort, mais montage refusé : image minuscule, ouverture vue de loin, terrain immobile et une seule phrase à l'écran. Refait : Blanco de près, action entière, commentaire à l'écran, joie en gros plan.",
+    "date": "2026-12-31T08:18:44Z",
+    "decision": "20261231-081801.json"
+   },
+   "decision": "auto",
+   "decision_utc": "2026-12-31T08:18:44Z",
+   "v2": true
   }
  ]
 }
