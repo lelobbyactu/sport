@@ -22,10 +22,10 @@ Mémoire du montage, réécrite par le juge Claude. Les retours d'Alix priment. 
 - [S5] Jamais deux fois la même action depuis deux résumés : garde la mieux cadrée. (posts 0013, 0016 ; vue 1 fois)
 
 ## Timings
-- [T1] Le direct doit montrer le geste final en entier (ballon dans le cercle), jamais une coupe juste avant. Pour un tir, le direct va jusqu'au ballon dans le filet, pas seulement jusqu'au lâcher. (17/12, posts 0012 et 0014 19/12 ; vue 3 fois)
+- [T1] Le direct doit montrer le geste final en entier (ballon dans le cercle), jamais une coupe juste avant. Pour un tir, le direct va jusqu'au ballon dans le filet, pas seulement jusqu'au lâcher. (posts 0012 et 0014 ; vue 3 fois)
 - [T2] Le replay doit être un angle plus serré que le direct. Un replay filmé de derrière le panier, de loin, où les joueurs sont minuscules : mets `replay` à null et ralentis le direct. (post 0010, 19/12 ; vue 1 fois)
 - [T4] Le replay d'un duel (crossover, contre, poster) doit montrer les DEUX joueurs : choisis l'instant du replay où l'attaquant et le défenseur sont dans le même plan, pas un gros plan où la victime est hors champ. (post 0014, 19/12 ; vue 1 fois)
-- [T3] La réaction doit venir de la même action (même chrono au tableau, juste après le geste) et être un GROS PLAN d'émotion (auteur du geste, banc, public) ; jamais un autre joueur à un autre moment du match, ni un plan large de la transition qui suit. S'il n'y a pas de gros plan, mets `reaction` à null. (posts 0012, 0013, 0016, 19/12 ; vue 3 fois)
+- [T3] La réaction doit venir de la même action (même chrono au tableau, juste après le geste) et être un GROS PLAN d'émotion (auteur du geste, banc, public) ; jamais un autre joueur à un autre moment du match, ni un plan large de la transition qui suit. S'il n'y a pas de gros plan, mets `reaction` à null. (posts 0012, 0013, 0016 ; vue 3 fois)
 
 ## Titres et légendes
 - [L1] Titre en français correct : verbes conjugués et orthographe exacte (« CLAQUE », pas « CLAC »). (post 0005, 18/12 ; vue 1 fois)
@@ -37,7 +37,7 @@ Mémoire du montage, réécrite par le juge Claude. Les retours d'Alix priment. 
 - [C1] Pas de grande bande noire vide sous la vidéo. (posts 0001-0005)
 - [C2] Éviter que les bandeaux de la chaîne TV (score, tweets défilants) soient au centre de l'image.
 - [C4] Plein écran 9:16 de préférence, même si toute l'action n'y tient pas : serre `zone` sur l'athlète (largeur 0,3 au plus) avec un point par seconde sur TOUTE la séquence, sinon pas de plein écran. Archive floue : plan entier accepté. (Alix, n°4 à n°6, n°9, n°11 ; vue 6 fois)
-- [C3] Le recadrage vertical doit suivre l'action jusqu'au geste, y compris pendant le ralenti : une action près du cercle au bord gauche ou droit de l'image source doit rester au centre, pas coupée au bord. (posts 0013 et 0016, 19/12 : contre de Wemby coupé au bord gauche ; vue 2 fois)
+- [C3] Le recadrage vertical doit suivre l'action jusqu'au geste, y compris pendant le ralenti : une action près du cercle au bord gauche ou droit de l'image source doit rester au centre, pas coupée au bord. (posts 0013 et 0016 ; vue 2 fois)
 
 <!-- fin des consignes -->
 
