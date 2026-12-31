@@ -7277,7 +7277,7 @@
   },
   {
    "id": "0036-31_12_2026-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "MONDIAL 1987 L'ESSAI DE BLANCO À LA DERNIÈRE MINUTE",
    "mot": "L'ESSAI DE BLANCO",
@@ -7502,7 +7502,10 @@
    },
    "decision": "auto",
    "decision_utc": "2026-12-31T08:18:44Z",
-   "v2": true
+   "v2": true,
+   "creneau": "2026-12-31 20:00",
+   "publie_utc": "2026-12-31T19:01:18Z",
+   "zernio_id": "6b36a67e2b87b0e31db3716b"
   }
  ]
 }
