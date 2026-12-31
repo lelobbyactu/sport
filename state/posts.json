@@ -7274,6 +7274,204 @@
    "creneau": "2026-12-30 20:00",
    "publie_utc": "2026-12-30T19:01:18Z",
    "zernio_id": "6b3554feb4e25c75cd2cc314"
+  },
+  {
+   "id": "0036-31_12_2026-Sport",
+   "status": "a_juger",
+   "format": "top50",
+   "titre": "MONDIAL 1987 L'ESSAI DE BLANCO À LA DERNIÈRE MINUTE",
+   "mot": "L'ESSAI DE BLANCO",
+   "legende": "N°11/50 des moments marquants du sport français : Demi-finale Australie-France 24-30, essai de Blanco à la dernière minute (13/06/1987). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "action": {
+    "type": "top50",
+    "joueur": "",
+    "note": 10,
+    "fr": true,
+    "impact": 63.5
+   },
+   "actions": [
+    {
+     "debut": 44.0,
+     "fin": 78.5,
+     "impact": 63.5,
+     "note": 10,
+     "cadre": "large",
+     "description": "L'action légendaire de bout en bout : relance française, renversement, accélération de Blanco dans l'en-but et explosion de joie des Bleus qualifiés en finale.",
+     "zone": [
+      [
+       "00:46.5",
+       0.4,
+       0.7
+      ],
+      [
+       "00:48.0",
+       0.35,
+       0.65
+      ],
+      [
+       "00:51.0",
+       0.45,
+       0.75
+      ],
+      [
+       "00:54.0",
+       0.35,
+       0.65
+      ],
+      [
+       "00:57.0",
+       0.4,
+       0.7
+      ],
+      [
+       "01:00.0",
+       0.5,
+       0.8
+      ],
+      [
+       "01:02.0",
+       0.45,
+       0.75
+      ],
+      [
+       "01:03.5",
+       0.4,
+       0.75
+      ],
+      [
+       "01:06.0",
+       0.3,
+       0.65
+      ],
+      [
+       "01:07.5",
+       0.45,
+       0.85
+      ],
+      [
+       "01:09.5",
+       0.25,
+       0.75
+      ],
+      [
+       "01:11.0",
+       0.4,
+       0.8
+      ],
+      [
+       "01:13.5",
+       0.35,
+       0.65
+      ],
+      [
+       "01:16.0",
+       0.45,
+       0.75
+      ],
+      [
+       "01:18.0",
+       0.4,
+       0.7
+      ]
+     ],
+     "fin_coupe": 81.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 240,
+      "raison": "C : trop agrandi (x8.0) ; B : trop agrandi (x5.6)"
+     }
+    },
+    {
+     "debut": 234.0,
+     "fin": 252.5,
+     "impact": 236.5,
+     "note": 9.5,
+     "cadre": "large",
+     "description": "Dernière touche du match, coup de sifflet final libérateur et célébration historique des joueurs français entourés des supporters.",
+     "zone": [
+      [
+       "03:54.0",
+       0.4,
+       0.7
+      ],
+      [
+       "03:56.5",
+       0.35,
+       0.65
+      ],
+      [
+       "03:58.5",
+       0.3,
+       0.7
+      ],
+      [
+       "04:02.0",
+       0.3,
+       0.7
+      ],
+      [
+       "04:05.0",
+       0.35,
+       0.65
+      ],
+      [
+       "04:07.5",
+       0.4,
+       0.75
+      ],
+      [
+       "04:10.0",
+       0.35,
+       0.75
+      ],
+      [
+       "04:12.5",
+       0.35,
+       0.75
+      ]
+     ],
+     "fin_coupe": 255.5,
+     "cadrage_auto": {
+      "cadrage": "A",
+      "definition": 240,
+      "raison": "C : trop agrandi (x8.0) ; B : trop agrandi (x5.6)"
+     }
+    }
+   ],
+   "accroche": null,
+   "montage": {
+    "format": "top50",
+    "duree": 58.92,
+    "nb_actions": 2,
+    "drops": [],
+    "segments_edit": [
+     [
+      "action",
+      0.0,
+      44.0,
+      1.0,
+      0
+     ],
+     [
+      "action",
+      37.38,
+      234.0,
+      1.0,
+      1
+     ]
+    ]
+   },
+   "source": {
+    "id": "GhZqEayR_-A",
+    "titre": "Demi-finale Australie-France 24-30, essai de Blanco à la dernière minute",
+    "url": "https://www.youtube.com/watch?v=GhZqEayR_-A",
+    "chaine": "top50"
+   },
+   "top50": {
+    "rang": 11
+   },
+   "cree_utc": "2026-12-31T07:07:22Z",
+   "expires_utc": "2027-01-04T01:07:22Z"
   }
  ]
 }
