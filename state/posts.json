@@ -7509,11 +7509,11 @@
   },
   {
    "id": "0037-01_01_2027-Sport",
-   "status": "a_juger",
+   "status": "valide",
    "format": "top50",
    "titre": "AUCKLAND 1994 80 MÈTRES L'ESSAI DU BOUT DU MONDE",
    "mot": "80 MÈTRES",
-   "legende": "N°12/50 des moments marquants du sport français : « L’essai du bout du monde », Nouvelle-Zélande-France à Auckland (03/07/1994). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "legende": "N°12/50 des moments marquants du sport français : « L’essai du bout du monde », Nouvelle-Zélande-France à Auckland (03/07/1994). C'est quoi ton moment préféré ?\n\n#rugby #xvdefrance #sportfrancais #histoiredusport #legendes",
    "action": {
     "type": "top50",
     "joueur": "",
@@ -7909,28 +7909,29 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 69.5,
+    "duree": 46.0,
     "nb_actions": 3,
     "drops": [],
+    "monteur": "claude",
     "segments_edit": [
      [
       "action",
       0.0,
-      29.5,
+      77.0,
       1.0,
       0
      ],
      [
       "action",
-      41.18,
-      71.0,
+      3.37,
+      31.0,
       1.0,
       1
      ],
      [
       "action",
-      63.17,
-      91.5,
+      42.74,
+      91.95,
       1.0,
       2
      ]
@@ -7946,7 +7947,16 @@
     "rang": 12
    },
    "cree_utc": "2027-01-01T03:09:06Z",
-   "expires_utc": "2027-01-04T21:09:06Z"
+   "expires_utc": "2027-01-04T21:09:06Z",
+   "juge": {
+    "verdict": "monte",
+    "raison": "Le moment est bon, mais tout était en petit, avec une ouverture sur un terrain vide, trop de supporters et une seule phrase à l'écran. Remonté en 4:5 : action entière en direct, 15 textes, fin sur Sadourny.",
+    "date": "2027-01-01T08:13:05Z",
+    "decision": "20270101-081226.json"
+   },
+   "decision": "auto",
+   "decision_utc": "2027-01-01T08:13:05Z",
+   "v2": true
   }
  ]
 }
