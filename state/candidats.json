@@ -51,7 +51,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=hSDWLUetang",
-   "vues": 1993081,
+   "vues": 1993160,
    "likes": 17849,
    "duree_s": 459,
    "live": false,
@@ -82,8 +82,8 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=IKDuf3Exar0",
-   "vues": 51564,
-   "likes": 899,
+   "vues": 51686,
+   "likes": 900,
    "duree_s": 531,
    "live": false,
    "buzz_reddit": 0,
@@ -113,7 +113,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=nwbke-_ws5o",
-   "vues": 3389,
+   "vues": 3390,
    "likes": 29,
    "duree_s": 554,
    "live": false,
@@ -290,8 +290,8 @@
    "sport": "multi",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=as2ryEDHVyU",
-   "vues": 19085,
-   "likes": 415,
+   "vues": 19080,
+   "likes": 414,
    "duree_s": 75,
    "live": false,
    "buzz_reddit": 0,
@@ -349,13 +349,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=71V-iwNKNsQ",
-   "vues": 1239290,
-   "likes": 7685,
+   "vues": 1239412,
+   "likes": 7686,
    "duree_s": 1029,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 2.34
+   "note": 2.36
   },
   "Wo7mXmS1ZH8": {
    "statut": "ecarte",
@@ -380,13 +380,13 @@
    "sport": "basket",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=_iewr7oAV3I",
-   "vues": 7371,
+   "vues": 7372,
    "likes": 145,
    "duree_s": 120,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 3.17
+   "note": 3.18
   },
   "4nhR6eY6JYo": {
    "statut": "ecarte",
@@ -425,13 +425,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=NNoLVwN4LG4",
-   "vues": 842450,
+   "vues": 842514,
    "likes": 5573,
    "duree_s": 905,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.36
+   "note": 1.37
   },
   "uwOSDhIGKWY": {
    "statut": "ecarte",
@@ -456,13 +456,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=QKiTnGirLyQ",
-   "vues": 3045449,
-   "likes": 17388,
+   "vues": 3045992,
+   "likes": 17391,
    "duree_s": 1052,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 2.39
+   "note": 2.4
   },
   "q2JluYylezo": {
    "statut": "ecarte",
@@ -487,13 +487,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=z2m7bPGC6eE",
-   "vues": 816196,
+   "vues": 816255,
    "likes": 4596,
    "duree_s": 922,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 1.56
+   "note": 1.57
   },
   "IScVljQGVzg": {
    "statut": "nouveau",
@@ -504,13 +504,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=IScVljQGVzg",
-   "vues": 978991,
+   "vues": 979054,
    "likes": 5244,
    "duree_s": 1028,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.46
+   "note": 1.47
   },
   "1rMXHm_4B68": {
    "statut": "ecarte",
@@ -549,13 +549,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=RkSaxoaogQ0",
-   "vues": 16995,
-   "likes": 951,
+   "vues": 17018,
+   "likes": 952,
    "duree_s": 63,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.35
+   "note": 2.42
   },
   "irHFksqiUZI": {
    "statut": "nouveau",
@@ -566,7 +566,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=irHFksqiUZI",
-   "vues": 12768,
+   "vues": 12773,
    "likes": 72,
    "duree_s": 333,
    "live": false,
@@ -625,13 +625,13 @@
    "sport": "tennis",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=IvKklyysOKk",
-   "vues": 57744,
-   "likes": 317,
+   "vues": 57815,
+   "likes": 318,
    "duree_s": 1014,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.34
+   "note": 1.35
   },
   "jaGjK3ugpXE": {
    "statut": "ecarte",
@@ -656,8 +656,8 @@
    "sport": "moto",
    "poids": 0.9,
    "url": "https://www.youtube.com/watch?v=JrtROBxg62w",
-   "vues": 375626,
-   "likes": 2021,
+   "vues": 376103,
+   "likes": 2025,
    "duree_s": 942,
    "live": false,
    "buzz_reddit": 0,
@@ -673,7 +673,7 @@
    "sport": "multi",
    "poids": 1.1,
    "url": "https://www.youtube.com/watch?v=Cz3zBcZ6R4g",
-   "vues": 5040,
+   "vues": 5045,
    "likes": 27,
    "duree_s": 208,
    "live": false,
@@ -696,7 +696,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.21
+   "note": 2.28
   },
   "oBEN7o1yVaA": {
    "statut": "ecarte",
@@ -721,7 +721,7 @@
    "sport": "volley",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=k_8kzDcZEEg",
-   "vues": 98675,
+   "vues": 98738,
    "likes": 880,
    "duree_s": 597,
    "live": false,
@@ -738,8 +738,8 @@
    "sport": "volley",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=_-auaalDa9g",
-   "vues": 145416,
-   "likes": 1230,
+   "vues": 145534,
+   "likes": 1231,
    "duree_s": 600,
    "live": false,
    "buzz_reddit": 0,
@@ -755,13 +755,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=_0eeoKoweXI",
-   "vues": 464928,
+   "vues": 464961,
    "likes": 2472,
    "duree_s": 921,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.3,
-   "note": 1.5
+   "note": 1.51
   },
   "5vZx_I5VZl4": {
    "statut": "nouveau",
@@ -778,7 +778,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.99
+   "note": 2.0
   },
   "CRb0dZ9Rf30": {
    "statut": "nouveau",
@@ -789,7 +789,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=CRb0dZ9Rf30",
-   "vues": 13766,
+   "vues": 13768,
    "likes": 106,
    "duree_s": 525,
    "live": false,
@@ -806,7 +806,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=R9iF9bnT1mY",
-   "vues": 10172,
+   "vues": 10173,
    "likes": 83,
    "duree_s": 545,
    "live": false,
@@ -829,7 +829,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 0.95
+   "note": 0.96
   },
   "BvpIVwrJEYM": {
    "statut": "nouveau",
@@ -840,7 +840,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=BvpIVwrJEYM",
-   "vues": 7207,
+   "vues": 7217,
    "likes": 37,
    "duree_s": 553,
    "live": false,
@@ -857,7 +857,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=My_qrMhDGQY",
-   "vues": 3868,
+   "vues": 3874,
    "likes": 32,
    "duree_s": 546,
    "live": false,
@@ -874,13 +874,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=fcqQCzqwxOo",
-   "vues": 127004,
+   "vues": 127006,
    "likes": 805,
    "duree_s": 1106,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 0.79
+   "note": 0.8
   },
   "Kyxi2ZmfGtw": {
    "statut": "nouveau",
@@ -891,7 +891,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=Kyxi2ZmfGtw",
-   "vues": 149646,
+   "vues": 149650,
    "likes": 1128,
    "duree_s": 963,
    "live": false,
@@ -908,7 +908,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=jvshclRakYY",
-   "vues": 94109,
+   "vues": 94115,
    "likes": 725,
    "duree_s": 902,
    "live": false,
@@ -925,13 +925,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=PAxT9EJV5UQ",
-   "vues": 205923,
+   "vues": 205928,
    "likes": 1492,
    "duree_s": 894,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 0.99
+   "note": 1.0
   },
   "QZ5JUqKW35U": {
    "statut": "nouveau",
@@ -942,13 +942,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=QZ5JUqKW35U",
-   "vues": 498818,
+   "vues": 498858,
    "likes": 3226,
    "duree_s": 912,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 1.39
+   "note": 1.4
   },
   "IwC7gVRl1Zg": {
    "statut": "nouveau",
@@ -959,7 +959,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=IwC7gVRl1Zg",
-   "vues": 130583,
+   "vues": 130634,
    "likes": 945,
    "duree_s": 1051,
    "live": false,
@@ -990,13 +990,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=IAmRZUuU254",
-   "vues": 26989,
-   "likes": 2561,
+   "vues": 27002,
+   "likes": 2562,
    "duree_s": 60,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.9
+   "note": 2.98
   },
   "d1DSY_y5YFQ": {
    "statut": "nouveau",
@@ -1007,7 +1007,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=d1DSY_y5YFQ",
-   "vues": 63693,
+   "vues": 63864,
    "likes": 322,
    "duree_s": 318,
    "live": false,
@@ -1024,7 +1024,7 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=dLIZthz4qYo",
-   "vues": 54750,
+   "vues": 54836,
    "likes": 1051,
    "duree_s": 685,
    "live": false,
@@ -1058,13 +1058,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=5GVTbjgEr8M",
-   "vues": 77106,
-   "likes": 848,
+   "vues": 77329,
+   "likes": 850,
    "duree_s": 569,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 3.94
+   "note": 4.03
   },
   "wnAaV7dePJ0": {
    "statut": "ecarte",
@@ -1103,13 +1103,13 @@
    "sport": "rugby",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=D93zp5VcZTs",
-   "vues": 242174,
+   "vues": 242216,
    "likes": 2452,
    "duree_s": 125,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 6.39
+   "note": 6.4
   },
   "UCjNL55Ga3c": {
    "statut": "ecarte",
@@ -1134,8 +1134,8 @@
    "sport": "moto",
    "poids": 0.9,
    "url": "https://www.youtube.com/watch?v=RDvqFM1WgPY",
-   "vues": 580267,
-   "likes": 1788,
+   "vues": 581794,
+   "likes": 1793,
    "duree_s": 327,
    "live": false,
    "buzz_reddit": 0,
@@ -1165,7 +1165,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=jBEVxIoDSWM",
-   "vues": 14313,
+   "vues": 14361,
    "likes": 132,
    "duree_s": 486,
    "live": false,
@@ -1188,7 +1188,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.44
+   "note": 2.52
   },
   "0RbHMJ2crjA": {
    "statut": "ecarte",
@@ -1241,7 +1241,7 @@
    "sport": "multi",
    "poids": 1.1,
    "url": "https://www.youtube.com/watch?v=WqqpIYrLPvk",
-   "vues": 3664,
+   "vues": 3668,
    "likes": 114,
    "duree_s": 111,
    "live": false,
@@ -1258,8 +1258,8 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=cD4OSJVGbp8",
-   "vues": 384391,
-   "likes": 2080,
+   "vues": 384700,
+   "likes": 2083,
    "duree_s": 908,
    "live": false,
    "buzz_reddit": 0,
@@ -1275,13 +1275,13 @@
    "sport": "rugby",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=elQTaCUYV5w",
-   "vues": 169596,
+   "vues": 169643,
    "likes": 745,
    "duree_s": 1057,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 6.04
+   "note": 6.05
   },
   "aU6hZCMBUlk": {
    "statut": "ecarte",
@@ -1306,13 +1306,13 @@
    "sport": "rugby",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=dPq5ls6tOiY",
-   "vues": 1068,
+   "vues": 1069,
    "likes": 3,
    "duree_s": 76,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.16
+   "note": 2.17
   },
   "L1W2e7uCfSw": {
    "statut": "ecarte",
@@ -1357,7 +1357,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 3.25
+   "note": 3.26
   },
   "xkAWEgEjmao": {
    "statut": "nouveau",
@@ -1433,7 +1433,7 @@
    "sport": "rugby",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=fUz3rrQ3q1Y",
-   "vues": 356,
+   "vues": 354,
    "likes": 0,
    "duree_s": 65,
    "live": false,
@@ -1487,7 +1487,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 4.35
+   "note": 4.36
   },
   "_R2VrCjGlOU": {
    "statut": "ecarte",
@@ -1526,13 +1526,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=HZxiPq0oLX0",
-   "vues": 594656,
+   "vues": 594701,
    "likes": 4177,
    "duree_s": 1003,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.36
+   "note": 1.37
   },
   "gLZmqhcLfgg": {
    "statut": "nouveau",
@@ -1543,7 +1543,7 @@
    "sport": "multi",
    "poids": 1.1,
    "url": "https://www.youtube.com/watch?v=gLZmqhcLfgg",
-   "vues": 9039,
+   "vues": 9054,
    "likes": 98,
    "duree_s": 605,
    "live": false,
@@ -1560,13 +1560,13 @@
    "sport": "rugby",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=dClKGXUIM_w",
-   "vues": 195874,
+   "vues": 195948,
    "likes": 2250,
    "duree_s": 80,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 6.21
+   "note": 6.22
   },
   "-qhRy7Vjry0": {
    "statut": "nouveau",
@@ -1577,7 +1577,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=-qhRy7Vjry0",
-   "vues": 4036,
+   "vues": 4041,
    "likes": 31,
    "duree_s": 550,
    "live": false,
@@ -1594,7 +1594,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=4YDn_gp-RBI",
-   "vues": 7747,
+   "vues": 7758,
    "likes": 64,
    "duree_s": 551,
    "live": false,
@@ -1611,7 +1611,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=pAmleGeol90",
-   "vues": 8658,
+   "vues": 8702,
    "likes": 93,
    "duree_s": 546,
    "live": false,
@@ -1628,7 +1628,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=BQu6ZjuBvnQ",
-   "vues": 2569,
+   "vues": 2572,
    "likes": 28,
    "duree_s": 545,
    "live": false,
@@ -1651,7 +1651,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 1.17
+   "note": 1.18
   },
   "6zIS7QzvWIk": {
    "statut": "nouveau",
@@ -1662,13 +1662,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=6zIS7QzvWIk",
-   "vues": 202839,
+   "vues": 202869,
    "likes": 1458,
    "duree_s": 1083,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.3,
-   "note": 1.23
+   "note": 1.24
   },
   "NVrpLc-ofVU": {
    "statut": "nouveau",
@@ -1727,13 +1727,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=EATx4YY06K4",
-   "vues": 220956,
+   "vues": 220957,
    "likes": 1543,
    "duree_s": 904,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 1.12
+   "note": 1.13
   },
   "3DsdyNGYTAw": {
    "statut": "nouveau",
@@ -1744,13 +1744,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=3DsdyNGYTAw",
-   "vues": 407257,
+   "vues": 407291,
    "likes": 3202,
    "duree_s": 961,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 1.81
+   "note": 1.82
   },
   "0mYloJXTpYE": {
    "statut": "nouveau",
@@ -1767,7 +1767,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 1.03
+   "note": 1.04
   },
   "RwWGkJF5S_8": {
    "statut": "nouveau",
@@ -1778,13 +1778,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=RwWGkJF5S_8",
-   "vues": 196344,
+   "vues": 196394,
    "likes": 1590,
    "duree_s": 1004,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 0.94
+   "note": 0.95
   },
   "Z57opOnJ8IA": {
    "statut": "nouveau",
@@ -1801,7 +1801,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 4.06
+   "note": 4.08
   },
   "9BGDAuHr2FI": {
    "statut": "nouveau",
@@ -1812,13 +1812,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=9BGDAuHr2FI",
-   "vues": 904660,
+   "vues": 904732,
    "likes": 5368,
    "duree_s": 1006,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 1.79
+   "note": 1.8
   },
   "bQ8o8fLQUL4": {
    "statut": "nouveau",
@@ -1829,13 +1829,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=bQ8o8fLQUL4",
-   "vues": 1034627,
-   "likes": 7314,
+   "vues": 1034684,
+   "likes": 7316,
    "duree_s": 950,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.71
+   "note": 1.72
   },
   "ho7P1UOvl8E": {
    "statut": "nouveau",
@@ -1846,13 +1846,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=ho7P1UOvl8E",
-   "vues": 1380025,
-   "likes": 9285,
+   "vues": 1380372,
+   "likes": 9289,
    "duree_s": 1148,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 2.17
+   "note": 2.19
   },
   "YS3ue4Of69c": {
    "statut": "ecarte",
@@ -1891,13 +1891,13 @@
    "sport": "rugby",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=F8ljXJum0Es",
-   "vues": 34026,
+   "vues": 34050,
    "likes": 816,
    "duree_s": 65,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 4.39
+   "note": 4.4
   },
   "YrGZHcqBpss": {
    "statut": "ecarte",
@@ -1922,8 +1922,8 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=VxDRpdM09TI",
-   "vues": 157489,
-   "likes": 1775,
+   "vues": 158049,
+   "likes": 1777,
    "duree_s": 768,
    "live": false,
    "buzz_reddit": 0,
@@ -1959,7 +1959,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.96
+   "note": 1.97
   },
   "ZlFj0XPulHw": {
    "statut": "nouveau",
@@ -1976,7 +1976,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.39
+   "note": 1.4
   },
   "m0N0aaOLBn0": {
    "statut": "nouveau",
@@ -1993,7 +1993,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.42
+   "note": 1.43
   },
   "kYeGjpCxtuw": {
    "statut": "nouveau",
@@ -2004,13 +2004,13 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=kYeGjpCxtuw",
-   "vues": 403,
+   "vues": 404,
    "likes": 1,
    "duree_s": 341,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.6
+   "note": 1.62
   },
   "b9DaUnJLpa8": {
    "statut": "nouveau",
@@ -2027,7 +2027,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.29
+   "note": 1.3
   },
   "QTG4hhg_sP8": {
    "statut": "nouveau",
@@ -2044,7 +2044,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.62
+   "note": 1.63
   },
   "H6crWtxbbCM": {
    "statut": "nouveau",
@@ -2055,13 +2055,13 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=H6crWtxbbCM",
-   "vues": 480,
+   "vues": 482,
    "likes": 4,
    "duree_s": 354,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.71
+   "note": 1.73
   },
   "urjmoa2Pbns": {
    "statut": "nouveau",
@@ -2078,7 +2078,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.44
+   "note": 1.45
   },
   "8XjSp2muv9I": {
    "statut": "nouveau",
@@ -2089,8 +2089,8 @@
    "sport": "tennis",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=8XjSp2muv9I",
-   "vues": 132139,
-   "likes": 3367,
+   "vues": 132341,
+   "likes": 3371,
    "duree_s": 112,
    "live": false,
    "buzz_reddit": 0,
@@ -2134,13 +2134,13 @@
    "sport": "multi",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=5aYu4w9qbYU",
-   "vues": 8248,
+   "vues": 8355,
    "likes": 0,
    "duree_s": 132,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.08
+   "note": 1.09
   },
   "pg8_O10xtBs": {
    "statut": "ecarte",
@@ -2193,13 +2193,13 @@
    "sport": "multi",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=_nzOsYR4NyQ",
-   "vues": 23026,
+   "vues": 23017,
    "likes": 83,
    "duree_s": 823,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.63
+   "note": 2.64
   },
   "Tj8RlCIFwAs": {
    "statut": "nouveau",
@@ -2210,7 +2210,7 @@
    "sport": "tennis",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=Tj8RlCIFwAs",
-   "vues": 3667,
+   "vues": 3674,
    "likes": 29,
    "duree_s": 224,
    "live": false,
@@ -2241,7 +2241,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=jwnS2G_2h0s",
-   "vues": 15515,
+   "vues": 15553,
    "likes": 123,
    "duree_s": 639,
    "live": false,
@@ -2258,7 +2258,7 @@
    "sport": "moto",
    "poids": 0.9,
    "url": "https://www.youtube.com/watch?v=NIauyjAkXUk",
-   "vues": 159360,
+   "vues": 159843,
    "likes": 1158,
    "duree_s": 1032,
    "live": false,
@@ -2317,13 +2317,13 @@
    "sport": "rugby",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=_vsIYVo7Cns",
-   "vues": 145352,
-   "likes": 888,
+   "vues": 145748,
+   "likes": 891,
    "duree_s": 322,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 6.09
+   "note": 6.1
   },
   "JygTDbPagp4": {
    "statut": "ecarte",
@@ -2348,7 +2348,7 @@
    "sport": "foot",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=7p-LrUr5Qpc",
-   "vues": 20484,
+   "vues": 20481,
    "likes": 169,
    "duree_s": 566,
    "live": false,
@@ -2365,13 +2365,13 @@
    "sport": "rugby",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=8kvDxHEmjlU",
-   "vues": 17969,
+   "vues": 18008,
    "likes": 124,
    "duree_s": 791,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 5.04
+   "note": 5.05
   },
   "KI3lK6ojb4w": {
    "statut": "nouveau",
@@ -2382,7 +2382,7 @@
    "sport": "rugby",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=KI3lK6ojb4w",
-   "vues": 1116,
+   "vues": 1103,
    "likes": 5,
    "duree_s": 122,
    "live": false,
@@ -2399,13 +2399,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=FBU8gL_wagc",
-   "vues": 194017,
+   "vues": 194029,
    "likes": 1330,
    "duree_s": 903,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.01
+   "note": 1.02
   },
   "jdubmMyv2v4": {
    "statut": "nouveau",
@@ -2416,13 +2416,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=jdubmMyv2v4",
-   "vues": 600698,
+   "vues": 600773,
    "likes": 3005,
    "duree_s": 926,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.53
+   "note": 1.54
   },
   "OQNqbLw-ufE": {
    "statut": "nouveau",
@@ -2433,13 +2433,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=OQNqbLw-ufE",
-   "vues": 732760,
+   "vues": 732862,
    "likes": 4944,
    "duree_s": 1087,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.64
+   "note": 1.65
   },
   "2gYxDCWaUQs": {
    "statut": "nouveau",
@@ -2450,13 +2450,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=2gYxDCWaUQs",
-   "vues": 669409,
+   "vues": 669479,
    "likes": 4115,
    "duree_s": 1033,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 1.85
+   "note": 1.86
   },
   "NHvi_shyFAo": {
    "statut": "ecarte",
@@ -2495,7 +2495,7 @@
    "sport": "multi",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=1rv6q5K2DRo",
-   "vues": 50312,
+   "vues": 50333,
    "likes": 534,
    "duree_s": 60,
    "live": false,
@@ -2554,7 +2554,7 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=NyPhoq-KMj0",
-   "vues": 20323,
+   "vues": 20328,
    "likes": 218,
    "duree_s": 562,
    "live": false,
@@ -2571,7 +2571,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=quk5jkTAhGU",
-   "vues": 1000,
+   "vues": 1002,
    "likes": 14,
    "duree_s": 171,
    "live": false,
@@ -2633,7 +2633,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=yo9IMNCPkpQ",
-   "vues": 1202,
+   "vues": 1204,
    "likes": 8,
    "duree_s": 161,
    "live": false,
@@ -2650,7 +2650,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=6H2WV1EsHfc",
-   "vues": 1147,
+   "vues": 1156,
    "likes": 18,
    "duree_s": 169,
    "live": false,
@@ -2765,13 +2765,13 @@
    "sport": "rugby",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=t17uuf7c3R8",
-   "vues": 59576,
-   "likes": 946,
+   "vues": 59614,
+   "likes": 947,
    "duree_s": 63,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 5.39
+   "note": 5.4
   },
   "2HVuX3Y5sg4": {
    "statut": "ecarte",
@@ -2810,13 +2810,13 @@
    "sport": "basket",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=LBFG-zFrf-w",
-   "vues": 74145,
-   "likes": 2805,
+   "vues": 74500,
+   "likes": 2814,
    "duree_s": 118,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 7.94
+   "note": 7.96
   },
   "zjzaJ3v2wY0": {
    "statut": "nouveau",
@@ -2827,8 +2827,8 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=zjzaJ3v2wY0",
-   "vues": 9894,
-   "likes": 66,
+   "vues": 9931,
+   "likes": 67,
    "duree_s": 754,
    "live": false,
    "buzz_reddit": 0,
@@ -2844,7 +2844,7 @@
    "sport": "tennis",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=h4qe5DQTQmQ",
-   "vues": 10536,
+   "vues": 10548,
    "likes": 44,
    "duree_s": 200,
    "live": false,
@@ -2861,13 +2861,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=fkICC03p9ao",
-   "vues": 186663,
-   "likes": 1370,
+   "vues": 186871,
+   "likes": 1372,
    "duree_s": 543,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 3.64
+   "note": 3.63
   },
   "jKyI59lY_uQ": {
    "statut": "nouveau",
@@ -2878,7 +2878,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=jKyI59lY_uQ",
-   "vues": 29551,
+   "vues": 29564,
    "likes": 253,
    "duree_s": 507,
    "live": false,
@@ -2895,7 +2895,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=KG1bGdjCLQs",
-   "vues": 24810,
+   "vues": 24844,
    "likes": 172,
    "duree_s": 554,
    "live": false,
@@ -2926,7 +2926,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=t6dUqD5LGk8",
-   "vues": 65746,
+   "vues": 65814,
    "likes": 450,
    "duree_s": 500,
    "live": false,
@@ -2943,7 +2943,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=vyt4F_QewtI",
-   "vues": 70662,
+   "vues": 70746,
    "likes": 619,
    "duree_s": 548,
    "live": false,
@@ -2960,8 +2960,8 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=v3J7AvMlYPI",
-   "vues": 149215,
-   "likes": 1049,
+   "vues": 149485,
+   "likes": 1053,
    "duree_s": 973,
    "live": false,
    "buzz_reddit": 0,
@@ -3019,7 +3019,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=RqsdIF_Kt9I",
-   "vues": 145363,
+   "vues": 145395,
    "likes": 1223,
    "duree_s": 989,
    "live": false,
@@ -3036,13 +3036,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=5SHSHMKjrSw",
-   "vues": 422419,
+   "vues": 422537,
    "likes": 3156,
    "duree_s": 903,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 2.28
+   "note": 2.29
   },
   "Rhvhyjy2BzE": {
    "statut": "nouveau",
@@ -3053,13 +3053,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=Rhvhyjy2BzE",
-   "vues": 668391,
-   "likes": 3960,
+   "vues": 668910,
+   "likes": 3963,
    "duree_s": 962,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 2.07
+   "note": 2.08
   },
   "WYnvjIrU5BE": {
    "statut": "nouveau",
@@ -3070,7 +3070,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=WYnvjIrU5BE",
-   "vues": 97108,
+   "vues": 97154,
    "likes": 1153,
    "duree_s": 1066,
    "live": false,
@@ -3087,13 +3087,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=_c_VjCpbtSc",
-   "vues": 224903,
-   "likes": 1633,
+   "vues": 224969,
+   "likes": 1634,
    "duree_s": 939,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 1.32
+   "note": 1.33
   },
   "g84IO0Co1Mg": {
    "statut": "nouveau",
@@ -3104,7 +3104,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=g84IO0Co1Mg",
-   "vues": 92173,
+   "vues": 92176,
    "likes": 935,
    "duree_s": 911,
    "live": false,
@@ -3149,13 +3149,13 @@
    "sport": "basket",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=xXPiWGu4tTE",
-   "vues": 6922,
+   "vues": 6923,
    "likes": 96,
    "duree_s": 102,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 4.41
+   "note": 4.42
   },
   "DWuukpjQWaQ": {
    "statut": "nouveau",
@@ -3166,13 +3166,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=DWuukpjQWaQ",
-   "vues": 726263,
-   "likes": 5267,
+   "vues": 726668,
+   "likes": 5272,
    "duree_s": 1055,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 2.06
+   "note": 2.07
   },
   "Igk2zBxQPgw": {
    "statut": "nouveau",
@@ -3183,7 +3183,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=Igk2zBxQPgw",
-   "vues": 153626,
+   "vues": 153715,
    "likes": 1169,
    "duree_s": 967,
    "live": false,
@@ -3228,13 +3228,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=4G3BT_HMTNs",
-   "vues": 1885756,
-   "likes": 11186,
+   "vues": 1886964,
+   "likes": 11191,
    "duree_s": 1035,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.57
+   "note": 2.58
   },
   "RPoo8RfVvXs": {
    "statut": "nouveau",
@@ -3245,13 +3245,13 @@
    "sport": "basket",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=RPoo8RfVvXs",
-   "vues": 49572,
-   "likes": 1752,
+   "vues": 49634,
+   "likes": 1755,
    "duree_s": 61,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 7.51
+   "note": 7.53
   },
   "kyvxSr0upPs": {
    "statut": "ecarte",
@@ -3327,7 +3327,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 0.87
+   "note": 0.86
   },
   "CTvsaOd_TM0": {
    "statut": "nouveau",
@@ -3338,13 +3338,13 @@
    "sport": "multi",
    "poids": 1.1,
    "url": "https://www.youtube.com/watch?v=CTvsaOd_TM0",
-   "vues": 12774,
-   "likes": 58,
+   "vues": 12750,
+   "likes": 57,
    "duree_s": 216,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.24
+   "note": 2.23
   },
   "iFtuVHkh3qs": {
    "statut": "nouveau",
@@ -3372,8 +3372,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=42OzAVN-pf0",
-   "vues": 2197,
-   "likes": 28,
+   "vues": 2206,
+   "likes": 29,
    "duree_s": 109,
    "live": false,
    "buzz_reddit": 0,
@@ -3403,7 +3403,7 @@
    "sport": "tennis",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=QehGVgiHiH0",
-   "vues": 17230,
+   "vues": 17272,
    "likes": 171,
    "duree_s": 523,
    "live": false,
@@ -3434,13 +3434,13 @@
    "sport": "basket",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=C5og7Zb5JO0",
-   "vues": 9788,
+   "vues": 9800,
    "likes": 452,
    "duree_s": 91,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 5.08
+   "note": 5.1
   },
   "5thwPziR0jk": {
    "statut": "ecarte",
@@ -3507,8 +3507,8 @@
    "sport": "moto",
    "poids": 0.9,
    "url": "https://www.youtube.com/watch?v=xeK4ztMl8HU",
-   "vues": 142243,
-   "likes": 1081,
+   "vues": 143542,
+   "likes": 1089,
    "duree_s": 436,
    "live": false,
    "buzz_reddit": 0,
@@ -3552,7 +3552,7 @@
    "sport": "tennis",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=vSvhUe9AfBE",
-   "vues": 11301,
+   "vues": 11356,
    "likes": 565,
    "duree_s": 83,
    "live": false,
@@ -3569,8 +3569,8 @@
    "sport": "tennis",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=K_ZsDrXSceg",
-   "vues": 19971,
-   "likes": 221,
+   "vues": 20074,
+   "likes": 223,
    "duree_s": 489,
    "live": false,
    "buzz_reddit": 0,
@@ -3600,7 +3600,7 @@
    "sport": "multi",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=tdh0onIK3R0",
-   "vues": 6620,
+   "vues": 6662,
    "likes": 0,
    "duree_s": 144,
    "live": false,
@@ -3673,13 +3673,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=D4jaFOb9_ZM",
-   "vues": 9499,
+   "vues": 9550,
    "likes": 113,
    "duree_s": 306,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.89
+   "note": 2.97
   },
   "W26im5oCDN8": {
    "statut": "ecarte",
@@ -3704,7 +3704,7 @@
    "sport": "multi",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=vCn9Xufaq-4",
-   "vues": 9244,
+   "vues": 9263,
    "likes": 65,
    "duree_s": 243,
    "live": false,
@@ -3721,13 +3721,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=EFr02lzCCDo",
-   "vues": 12595,
+   "vues": 12689,
    "likes": 88,
    "duree_s": 992,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 3.2
+   "note": 3.21
   },
   "f5c9LoSXcnQ": {
    "statut": "nouveau",
@@ -3738,8 +3738,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=f5c9LoSXcnQ",
-   "vues": 59464,
-   "likes": 429,
+   "vues": 59657,
+   "likes": 430,
    "duree_s": 558,
    "live": false,
    "buzz_reddit": 0,
@@ -3755,7 +3755,7 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=G0MUh9CnaLg",
-   "vues": 50026,
+   "vues": 50122,
    "likes": 420,
    "duree_s": 507,
    "live": false,
@@ -3772,13 +3772,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=EM_t1C19BhA",
-   "vues": 46691,
+   "vues": 46879,
    "likes": 418,
    "duree_s": 535,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.89
+   "note": 2.88
   },
   "obeNUVzATak": {
    "statut": "nouveau",
@@ -3789,13 +3789,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=obeNUVzATak",
-   "vues": 62205,
-   "likes": 725,
+   "vues": 62547,
+   "likes": 729,
    "duree_s": 491,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 3.12
+   "note": 3.11
   },
   "gopsNiXqg7c": {
    "statut": "nouveau",
@@ -3806,8 +3806,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=gopsNiXqg7c",
-   "vues": 49891,
-   "likes": 481,
+   "vues": 49997,
+   "likes": 482,
    "duree_s": 506,
    "live": false,
    "buzz_reddit": 0,
@@ -3823,8 +3823,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=azkvUkoa2Kw",
-   "vues": 184215,
-   "likes": 1334,
+   "vues": 184476,
+   "likes": 1335,
    "duree_s": 917,
    "live": false,
    "buzz_reddit": 0,
@@ -3840,13 +3840,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=FEWicRHzk0g",
-   "vues": 211916,
-   "likes": 1849,
+   "vues": 212193,
+   "likes": 1850,
    "duree_s": 965,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 1.58
+   "note": 1.59
   },
   "rzyzZ4ZIfd4": {
    "statut": "nouveau",
@@ -3857,8 +3857,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=rzyzZ4ZIfd4",
-   "vues": 547874,
-   "likes": 3148,
+   "vues": 547350,
+   "likes": 3155,
    "duree_s": 941,
    "live": false,
    "buzz_reddit": 0,
@@ -3874,13 +3874,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=taagTe4a6og",
-   "vues": 432514,
-   "likes": 3481,
+   "vues": 432159,
+   "likes": 3486,
    "duree_s": 902,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 2.02
+   "note": 2.03
   },
   "gemiy0LiVR0": {
    "statut": "nouveau",
@@ -3891,8 +3891,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=gemiy0LiVR0",
-   "vues": 161902,
-   "likes": 1231,
+   "vues": 161747,
+   "likes": 1234,
    "duree_s": 1016,
    "live": false,
    "buzz_reddit": 0,
@@ -3908,13 +3908,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=BSvSyElUxLg",
-   "vues": 979996,
-   "likes": 7089,
+   "vues": 983300,
+   "likes": 7111,
    "duree_s": 980,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.47
+   "note": 2.48
   },
   "AGF-zIvNwKU": {
    "statut": "ecarte",
@@ -3973,7 +3973,7 @@
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 1.25
+   "note": 1.24
   },
   "x-iRlxfo3GY": {
    "statut": "ecarte",
@@ -3998,13 +3998,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=v_1e7FaaVM4",
-   "vues": 10358,
-   "likes": 146,
+   "vues": 10522,
+   "likes": 148,
    "duree_s": 777,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 3.34
+   "note": 3.43
   },
   "zvVs7Xeo5dQ": {
    "statut": "nouveau",
@@ -4015,13 +4015,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=zvVs7Xeo5dQ",
-   "vues": 9330,
-   "likes": 1297,
+   "vues": 9409,
+   "likes": 1312,
    "duree_s": 87,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.05,
-   "note": 3.44
+   "note": 3.52
   },
   "MXBp19s_WEI": {
    "statut": "ecarte",
@@ -4091,13 +4091,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=Cx7CVeWD5AM",
-   "vues": 19064,
-   "likes": 152,
+   "vues": 19203,
+   "likes": 154,
    "duree_s": 207,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.53
+   "note": 2.52
   },
   "fzSrrmDOl-Y": {
    "statut": "nouveau",
@@ -4108,13 +4108,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=fzSrrmDOl-Y",
-   "vues": 8077,
-   "likes": 873,
+   "vues": 8183,
+   "likes": 884,
    "duree_s": 84,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 3.27
+   "note": 3.35
   },
   "cDzma73NYlA": {
    "statut": "ecarte",
@@ -4139,13 +4139,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=jUzfd1rvf8E",
-   "vues": 17815,
-   "likes": 135,
+   "vues": 18150,
+   "likes": 136,
    "duree_s": 533,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.5
+   "note": 2.51
   },
   "V3jX0dDMZYE": {
    "statut": "ecarte",
@@ -4184,8 +4184,8 @@
    "sport": "multi",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=ea-7mlJJK-s",
-   "vues": 9530,
-   "likes": 89,
+   "vues": 9640,
+   "likes": 90,
    "duree_s": 608,
    "live": false,
    "buzz_reddit": 0,
@@ -4215,13 +4215,13 @@
    "sport": "rugby",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=um-fyGL6Vv4",
-   "vues": 23225,
-   "likes": 678,
+   "vues": 23906,
+   "likes": 692,
    "duree_s": 79,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 5.61
+   "note": 5.64
   },
   "E_30OtD8Hv8": {
    "statut": "ecarte",
@@ -4260,13 +4260,13 @@
    "sport": "foot",
    "poids": 1.2,
    "url": "https://www.youtube.com/watch?v=3BmnnQxUpXI",
-   "vues": 9449,
-   "likes": 1091,
+   "vues": 9715,
+   "likes": 1132,
    "duree_s": 69,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 3.58
+   "note": 3.68
   },
   "4KetFYywI9c": {
    "statut": "ecarte",
@@ -4305,13 +4305,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=OdMI3lB5rRE",
-   "vues": 474731,
-   "likes": 3489,
+   "vues": 478619,
+   "likes": 3511,
    "duree_s": 903,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 3.53
+   "note": 3.54
   },
   "AVH9cyCCBuU": {
    "statut": "ecarte",
@@ -4336,13 +4336,13 @@
    "sport": "multi",
    "poids": 1.1,
    "url": "https://www.youtube.com/watch?v=71tMPTq9ZMg",
-   "vues": 72424,
-   "likes": 576,
+   "vues": 74365,
+   "likes": 590,
    "duree_s": 613,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.5,
-   "note": 6.98
+   "note": 6.99
   },
   "Gj2N67r9ZcM": {
    "statut": "nouveau",
@@ -4353,7 +4353,7 @@
    "sport": "basket",
    "poids": 1.3,
    "url": "https://www.youtube.com/watch?v=Gj2N67r9ZcM",
-   "vues": 5629,
+   "vues": 5684,
    "likes": 108,
    "duree_s": 140,
    "live": false,
@@ -4370,13 +4370,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=dX_cwzb4IqY",
-   "vues": 65192,
-   "likes": 637,
+   "vues": 65149,
+   "likes": 648,
    "duree_s": 999,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 2.21
+   "note": 2.2
   },
   "FP7QARBgZc4": {
    "statut": "nouveau",
@@ -4387,8 +4387,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=FP7QARBgZc4",
-   "vues": 67950,
-   "likes": 469,
+   "vues": 68751,
+   "likes": 477,
    "duree_s": 906,
    "live": false,
    "buzz_reddit": 0,
@@ -4404,13 +4404,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=15dxgh6-c8Y",
-   "vues": 113902,
-   "likes": 877,
+   "vues": 115309,
+   "likes": 890,
    "duree_s": 1115,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 2.46
+   "note": 2.47
   },
   "esloJAdDv8s": {
    "statut": "nouveau",
@@ -4421,8 +4421,8 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=esloJAdDv8s",
-   "vues": 555390,
-   "likes": 3039,
+   "vues": 562807,
+   "likes": 3074,
    "duree_s": 971,
    "live": false,
    "buzz_reddit": 0,
@@ -4438,13 +4438,13 @@
    "sport": "multi",
    "poids": 1.1,
    "url": "https://www.youtube.com/watch?v=SGbpbQuk5B8",
-   "vues": 12751,
-   "likes": 115,
+   "vues": 13171,
+   "likes": 116,
    "duree_s": 616,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.15,
-   "note": 6.17
+   "note": 6.18
   },
   "HAVCUI_CBn8": {
    "statut": "nouveau",
@@ -4455,13 +4455,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=HAVCUI_CBn8",
-   "vues": 72123,
-   "likes": 550,
+   "vues": 73216,
+   "likes": 561,
    "duree_s": 1094,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 2.45
+   "note": 2.46
   },
   "41ILWtIry6g": {
    "statut": "nouveau",
@@ -4472,13 +4472,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=41ILWtIry6g",
-   "vues": 454391,
-   "likes": 2813,
+   "vues": 467755,
+   "likes": 2876,
    "duree_s": 1081,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 4.46
+   "note": 4.47
   },
   "tA9avSXDVsw": {
    "statut": "nouveau",
@@ -4489,13 +4489,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=tA9avSXDVsw",
-   "vues": 812032,
-   "likes": 5274,
+   "vues": 821687,
+   "likes": 5358,
    "duree_s": 925,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.0,
-   "note": 5.22
+   "note": 5.21
   },
   "418jPa-v7Cg": {
    "statut": "ecarte",
@@ -4520,13 +4520,13 @@
    "sport": "basket",
    "poids": 1.0,
    "url": "https://www.youtube.com/watch?v=qIK1OXaz9Kw",
-   "vues": 157258,
-   "likes": 1225,
+   "vues": 161987,
+   "likes": 1264,
    "duree_s": 947,
    "live": false,
    "buzz_reddit": 0,
    "bonus_fr": 1.1,
-   "note": 3.58
+   "note": 3.59
   },
   "-qiqMottH4o": {
    "statut": "ecarte",
