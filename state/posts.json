@@ -7509,7 +7509,7 @@
   },
   {
    "id": "0037-01_01_2027-Sport",
-   "status": "valide",
+   "status": "publie",
    "format": "top50",
    "titre": "AUCKLAND 1994 80 MÈTRES L'ESSAI DU BOUT DU MONDE",
    "mot": "80 MÈTRES",
@@ -7956,7 +7956,10 @@
    },
    "decision": "auto",
    "decision_utc": "2027-01-01T08:13:05Z",
-   "v2": true
+   "v2": true,
+   "creneau": "2027-01-01 20:00",
+   "publie_utc": "2027-01-01T19:00:57Z",
+   "zernio_id": "6b37f7e985668d4a18ae38fe"
   }
  ]
 }
