@@ -7963,11 +7963,11 @@
   },
   {
    "id": "0038-02_01_2027-Sport",
-   "status": "a_juger",
+   "status": "valide",
    "format": "top50",
    "titre": "SUZUKA 1989 PROST CONTRE SENNA LE TITRE SE JOUE AU CONTACT",
    "mot": "PROST CONTRE SENNA",
-   "legende": "N°13/50 des moments marquants du sport français : Duel Prost-Senna, accrochage de Suzuka et titre de Prost (22/10/1989). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+   "legende": "N°13/50 des moments marquants du sport français : Suzuka 1989, l'accrochage entre Prost et Senna, et le troisième titre mondial d'Alain Prost (22/10/1989). C'est quoi ton moment préféré ?\n\n#sportfrancais #f1 #alainprost #senna #histoiredusport",
    "action": {
     "type": "top50",
     "joueur": "",
@@ -8314,37 +8314,45 @@
    "accroche": null,
    "montage": {
     "format": "top50",
-    "duree": 57.15,
-    "nb_actions": 4,
+    "duree": 58.4,
+    "nb_actions": 5,
     "drops": [],
+    "monteur": "claude",
     "segments_edit": [
      [
       "action",
       0.0,
-      60.5,
+      185.5,
       1.0,
       0
      ],
      [
       "action",
-      16.55,
-      106.0,
+      4.85,
+      160.4,
       1.0,
       1
      ],
      [
       "action",
-      37.4,
-      146.5,
+      19.8,
+      60.9,
       1.0,
       2
      ],
      [
       "action",
-      48.25,
-      225.5,
+      32.92,
+      102.1,
       1.0,
       3
+     ],
+     [
+      "action",
+      54.07,
+      228.35,
+      1.0,
+      4
      ]
     ]
    },
@@ -8358,7 +8366,16 @@
     "rang": 13
    },
    "cree_utc": "2027-01-02T03:13:37Z",
-   "expires_utc": "2027-01-05T21:13:37Z"
+   "expires_utc": "2027-01-05T21:13:37Z",
+   "juge": {
+    "verdict": "monte",
+    "raison": "Ouverture sur un plateau TV, reporter à l'image, tout en petit, piste vide et une seule phrase à l'écran. Refait : visage de Prost, départ, accrochage, ralenti commenté par Prost, panneau de champion du monde.",
+    "date": "2027-01-02T08:08:57Z",
+    "decision": "20270102-080812.json"
+   },
+   "decision": "auto",
+   "decision_utc": "2027-01-02T08:08:57Z",
+   "v2": true
   }
  ]
 }
