@@ -1,0 +1,399 @@
+{
+ "id": "0038-02_01_2027-Sport",
+ "status": "a_juger",
+ "format": "top50",
+ "titre": "SUZUKA 1989 PROST CONTRE SENNA LE TITRE SE JOUE AU CONTACT",
+ "mot": "PROST CONTRE SENNA",
+ "legende": "N°13/50 des moments marquants du sport français : Duel Prost-Senna, accrochage de Suzuka et titre de Prost (22/10/1989). C'est quoi ton moment préféré ?\n\n#sportfrancais #equipedefrance #histoiredusport #emotion #legendes",
+ "action": {
+  "type": "top50",
+  "joueur": "",
+  "note": 10,
+  "fr": true,
+  "impact": 70.5
+ },
+ "actions": [
+  {
+   "debut": 60.5,
+   "fin": 74.2,
+   "impact": 70.5,
+   "note": 10.0,
+   "cadre": "serre",
+   "description": "Caméra embarquée puis accrochage entre Ayrton Senna et Alain Prost à la chicane de Suzuka, qui couronne Prost champion du monde.",
+   "zone": [
+    [
+     "01:03.0",
+     0.42,
+     0.62
+    ],
+    [
+     "01:04.0",
+     0.44,
+     0.64
+    ],
+    [
+     "01:05.0",
+     0.45,
+     0.65
+    ],
+    [
+     "01:06.0",
+     0.45,
+     0.66
+    ],
+    [
+     "01:07.0",
+     0.46,
+     0.67
+    ],
+    [
+     "01:08.0",
+     0.46,
+     0.68
+    ],
+    [
+     "01:09.0",
+     0.47,
+     0.69
+    ],
+    [
+     "01:09.9",
+     0.15,
+     0.65
+    ],
+    [
+     "01:10.5",
+     0.22,
+     0.72
+    ],
+    [
+     "01:11.5",
+     0.35,
+     0.85
+    ],
+    [
+     "01:12.5",
+     0.45,
+     0.95
+    ],
+    [
+     "01:13.5",
+     0.48,
+     0.98
+    ],
+    [
+     "01:14.2",
+     0.48,
+     0.98
+    ]
+   ],
+   "fin_coupe": 77.2,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 336,
+    "raison": "C : trop agrandi (x5.7) ; B : trop agrandi (x4.0)"
+   }
+  },
+  {
+   "debut": 106.0,
+   "fin": 124.0,
+   "impact": 116.5,
+   "note": 9.5,
+   "cadre": "serre",
+   "description": "Ralenti aérien et au ras du sol du choc entre les deux McLaren, Prost contraint à l'abandon.",
+   "zone": [
+    [
+     "01:46.0",
+     0.45,
+     0.78
+    ],
+    [
+     "01:47.0",
+     0.46,
+     0.76
+    ],
+    [
+     "01:48.0",
+     0.45,
+     0.75
+    ],
+    [
+     "01:49.0",
+     0.25,
+     0.68
+    ],
+    [
+     "01:50.0",
+     0.28,
+     0.69
+    ],
+    [
+     "01:51.0",
+     0.3,
+     0.7
+    ],
+    [
+     "01:52.0",
+     0.3,
+     0.72
+    ],
+    [
+     "01:53.0",
+     0.32,
+     0.75
+    ],
+    [
+     "01:54.0",
+     0.33,
+     0.78
+    ],
+    [
+     "01:55.0",
+     0.34,
+     0.82
+    ],
+    [
+     "01:56.0",
+     0.35,
+     0.85
+    ],
+    [
+     "01:57.0",
+     0.35,
+     0.85
+    ],
+    [
+     "01:58.2",
+     0.38,
+     0.72
+    ],
+    [
+     "01:59.0",
+     0.36,
+     0.68
+    ],
+    [
+     "02:00.0",
+     0.35,
+     0.65
+    ],
+    [
+     "02:01.0",
+     0.35,
+     0.65
+    ],
+    [
+     "02:01.8",
+     0.4,
+     0.75
+    ],
+    [
+     "02:02.5",
+     0.42,
+     0.74
+    ],
+    [
+     "02:03.5",
+     0.43,
+     0.72
+    ],
+    [
+     "02:04.0",
+     0.43,
+     0.72
+    ]
+   ],
+   "fin_coupe": 127.0,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 336,
+    "raison": "C : trop agrandi (x5.7) ; B : trop agrandi (x4.0)"
+   }
+  },
+  {
+   "debut": 146.5,
+   "fin": 157.0,
+   "impact": 149.8,
+   "note": 9.0,
+   "cadre": "serre",
+   "description": "Senna force le dépassement sur Nannini à la même chicane avant de franchir la ligne, victoire qui lui sera retirée.",
+   "zone": [
+    [
+     "02:26.5",
+     0.42,
+     0.62
+    ],
+    [
+     "02:27.5",
+     0.3,
+     0.7
+    ],
+    [
+     "02:28.5",
+     0.35,
+     0.75
+    ],
+    [
+     "02:29.5",
+     0.38,
+     0.82
+    ],
+    [
+     "02:30.5",
+     0.38,
+     0.85
+    ],
+    [
+     "02:31.5",
+     0.35,
+     0.75
+    ],
+    [
+     "02:32.5",
+     0.52,
+     0.78
+    ],
+    [
+     "02:33.5",
+     0.45,
+     0.7
+    ],
+    [
+     "02:34.5",
+     0.42,
+     0.68
+    ],
+    [
+     "02:35.5",
+     0.45,
+     0.72
+    ],
+    [
+     "02:36.5",
+     0.46,
+     0.75
+    ],
+    [
+     "02:37.0",
+     0.46,
+     0.75
+    ]
+   ],
+   "fin_coupe": 157.5,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 336,
+    "raison": "C : trop agrandi (x5.7) ; B : trop agrandi (x4.0)"
+   }
+  },
+  {
+   "debut": 225.5,
+   "fin": 233.0,
+   "impact": 228.5,
+   "note": 9.5,
+   "cadre": "serre",
+   "description": "Alain Prost pose fièrement avec le panneau 'World Champion F1 1989' devant les photographes.",
+   "zone": [
+    [
+     "03:45.5",
+     0.4,
+     0.75
+    ],
+    [
+     "03:46.5",
+     0.4,
+     0.75
+    ],
+    [
+     "03:47.5",
+     0.4,
+     0.75
+    ],
+    [
+     "03:48.0",
+     0.38,
+     0.78
+    ],
+    [
+     "03:49.0",
+     0.38,
+     0.78
+    ],
+    [
+     "03:50.0",
+     0.38,
+     0.78
+    ],
+    [
+     "03:51.0",
+     0.18,
+     0.48
+    ],
+    [
+     "03:52.0",
+     0.18,
+     0.48
+    ],
+    [
+     "03:53.0",
+     0.18,
+     0.48
+    ]
+   ],
+   "fin_coupe": 234.4,
+   "cadrage_auto": {
+    "cadrage": "A",
+    "definition": 272,
+    "raison": "C : trop agrandi (x7.1) ; B : trop agrandi (x5.0)"
+   }
+  }
+ ],
+ "accroche": null,
+ "montage": {
+  "format": "top50",
+  "duree": 57.15,
+  "nb_actions": 4,
+  "drops": [],
+  "segments_edit": [
+   [
+    "action",
+    0.0,
+    60.5,
+    1.0,
+    0
+   ],
+   [
+    "action",
+    16.55,
+    106.0,
+    1.0,
+    1
+   ],
+   [
+    "action",
+    37.4,
+    146.5,
+    1.0,
+    2
+   ],
+   [
+    "action",
+    48.25,
+    225.5,
+    1.0,
+    3
+   ]
+  ]
+ },
+ "source": {
+  "id": "UMyfuvrQH7g",
+  "titre": "Duel Prost-Senna, accrochage de Suzuka et titre de Prost",
+  "url": "https://www.youtube.com/watch?v=UMyfuvrQH7g",
+  "chaine": "top50"
+ },
+ "top50": {
+  "rang": 13
+ },
+ "cree_utc": "2027-01-02T03:13:37Z",
+ "expires_utc": "2027-01-05T21:13:37Z"
+}
